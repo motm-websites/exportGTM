@@ -1,0 +1,65 @@
+import { NextResponse } from "next/server";
+import { resend } from "@/lib/resend";
+import { leadFormSchema } from "@/components/forms/LeadForm.schema";
+
+const TO_EMAIL = process.env.LEAD_EMAIL_TO ?? "hello@motm.tech";
+const FROM_EMAIL = process.env.LEAD_EMAIL_FROM ?? "ExportGTM Website <onboarding@resend.dev>";
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export async function POST(request: Request) {
+  const body = await request.json().catch(() => null);
+  const parsed = leadFormSchema.safeParse(body);
+
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
+  }
+
+  const values = parsed.data;
+
+  const rows: [string, string][] = [
+    ["Name", values.name],
+    ["Company", values.company],
+    ["Role", values.role],
+    ["Company Website", values.companyWebsite || "—"],
+    ["Product Category", values.productCategory],
+    ["Target Countries", values.targetCountries || "—"],
+    ["Email", values.email],
+    ["Phone", values.phone],
+    ["Looking For", values.lookingFor],
+  ];
+
+  const html = `
+    <h2>New lead from the ExportGTM website</h2>
+    <table cellpadding="0" cellspacing="0">
+      ${rows
+        .map(
+          ([label, value]) =>
+            `<tr><td style="padding:4px 12px 4px 0;font-weight:600;">${escapeHtml(label)}</td><td style="padding:4px 0;">${escapeHtml(value)}</td></tr>`
+        )
+        .join("")}
+    </table>
+  `;
+
+  const { error } = await resend.emails.send({
+    from: FROM_EMAIL,
+    to: [TO_EMAIL],
+    replyTo: values.email,
+    subject: `New lead: ${values.name} (${values.company})`,
+    html,
+  });
+
+  if (error) {
+    console.error("[Resend API Error]:", JSON.stringify(error));
+    return NextResponse.json({ error: "Failed to send email" }, { status: 502 });
+  }
+
+  return NextResponse.json({ ok: true });
+}

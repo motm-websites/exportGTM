@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { CaseStudyHero } from "@/components/sections/case-studies/CaseStudyHero";
+import { CaseStudyQuote } from "@/components/sections/case-studies/CaseStudyQuote";
+import { CaseStudyClosingCta } from "@/components/sections/case-studies/CaseStudyClosingCta";
+import { ProseBlock } from "@/components/sections/services/ProseBlock";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { caseStudies } from "@/content/caseStudies";
+import { siteMeta } from "@/content/site";
+
+export function generateStaticParams() {
+  return caseStudies.map((s) => ({ slug: s.slug }));
+}
+
+function getStudy(slug: string) {
+  return caseStudies.find((s) => s.slug === slug);
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const study = getStudy(slug);
+  if (!study) return {};
+  return {
+    title: { absolute: study.metaTitle },
+    description: study.metaDescription,
+    alternates: { canonical: `/case-studies/${slug}` },
+  };
+}
+
+export default async function CaseStudyPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const study = getStudy(slug);
+  if (!study) notFound();
+
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: study.h1,
+          description: study.metaDescription,
+          author: { "@type": "Organization", name: siteMeta.name, url: siteMeta.url },
+          reviewedBy: { "@type": "Organization", name: siteMeta.name },
+          publisher: { "@type": "Organization", name: siteMeta.name, url: siteMeta.url },
+          mainEntityOfPage: `${siteMeta.url}/case-studies/${slug}`,
+        }}
+      />
+      <CaseStudyHero study={study} />
+      <ProseBlock heading="The Challenge" body={study.challenge} tone="panel" />
+      <ProseBlock heading="Our Approach" body={study.approach} />
+      <ProseBlock heading="The Outcome" body={study.outcome} tone="panel" />
+      {study.quote && <CaseStudyQuote quote={study.quote} />}
+      <CaseStudyClosingCta />
+    </>
+  );
+}

@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { spaceGrotesk, inter } from "./fonts";
+import { siteMeta, contactInfo, socialLinks } from "@/content/site";
+import { MotionPreferenceProvider } from "@/components/animation/MotionPreferenceProvider";
+import { LenisProvider } from "@/components/animation/LenisProvider";
+import { RouteScrollReset } from "@/components/animation/RouteScrollReset";
+import { ScrollProgressBar } from "@/components/animation/ScrollProgressBar";
+import { GrainOverlay } from "@/components/animation/GrainOverlay";
+import { CursorGlow } from "@/components/animation/CursorGlow";
+import { Navbar } from "@/components/layout/Navbar/Navbar";
+import { Footer } from "@/components/layout/Footer/Footer";
+import { PopupLeadForm } from "@/components/forms/PopupLeadForm";
+import { JsonLd } from "@/components/seo/JsonLd";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteMeta.url),
+  title: {
+    default: "Export Consulting for Indian Companies | Market Entry & Buyer Development",
+    template: `%s | ${siteMeta.name}`,
+  },
+  description:
+    "ExportGTM helps Indian manufacturers and exporters select the right overseas markets, find verified international buyers, and close export sales. Schedule a strategy call.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+      <body
+        className="min-h-screen bg-background font-body text-body antialiased"
+        suppressHydrationWarning
+      >
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: siteMeta.name,
+            description: siteMeta.description,
+            slogan: siteMeta.tagline,
+            url: siteMeta.url,
+            logo: `${siteMeta.url}/logo-mark.svg`,
+            email: contactInfo.email,
+            telephone: contactInfo.phones[0],
+            address: { "@type": "PostalAddress", streetAddress: contactInfo.address },
+            parentOrganization: { "@type": "Organization", name: "MOTM Technologies" },
+            sameAs: socialLinks.filter((s) => s.href !== "#").map((s) => s.href),
+          }}
+        />
+        <MotionPreferenceProvider>
+          <LenisProvider>
+            <RouteScrollReset />
+            <ScrollProgressBar />
+            <GrainOverlay />
+            <CursorGlow />
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+            <PopupLeadForm />
+          </LenisProvider>
+        </MotionPreferenceProvider>
+      </body>
+    </html>
+  );
+}
