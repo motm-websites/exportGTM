@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cog, Shirt, Pill, Factory, FlaskConical, Wheat, type LucideIcon } from "lucide-react";
+import { Factory, Cog, Wrench, Zap, Droplets, Package, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
 import { StaggerGrid, StaggerItem } from "@/components/animation/StaggerGrid";
@@ -9,13 +9,13 @@ import { industries } from "@/content/industries";
 import { siteMeta } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Export [Industry] from India | Industry-Specific Export Guides — ExportGTM" },
+  title: { absolute: "Export Industries | Built for Complex B2B Sales — ExportGTM" },
   description:
-    "Certification, compliance, and buyer-landscape guidance by industry for Indian exporters — auto components, textiles, pharmaceuticals, and more.",
+    "Manufacturing, engineering, machinery, industrial automation, pumps/valves/fluid-handling and packaging/process equipment — export guidance by industry for Indian B2B manufacturers.",
   alternates: { canonical: "/industries" },
 };
 
-const icons: Record<string, LucideIcon> = { Cog, Shirt, Pill, Factory, FlaskConical, Wheat };
+const icons: Record<string, LucideIcon> = { Factory, Cog, Wrench, Zap, Droplets, Package };
 
 export default function IndustriesPage() {
   return (
@@ -36,9 +36,9 @@ export default function IndustriesPage() {
       <DriftingOrbs variant="hero" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="INDUSTRIES"
-          heading="Export Guidance by Industry — What Your Product Category Needs to Succeed Abroad"
-          intro="Every industry faces different certification requirements, buyer expectations, and competitive dynamics in export markets. Browse guidance built for your category, or talk to us if your industry isn't listed yet."
+          eyebrow="BUILT FOR COMPLEX B2B SALES"
+          heading="Built for Complex B2B Sales"
+          intro="Manufacturing and industrial products, engineering components and assemblies, machinery and capital equipment, industrial automation and electrical products, pumps, compressors, valves and fluid-handling equipment, and packaging and process equipment — explore export insights built for the categories where Indian B2B companies compete internationally."
           as="h1"
         />
 

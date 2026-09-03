@@ -1,16 +1,16 @@
-import { Cog, Shirt, Pill, Factory, FlaskConical, Wheat, type LucideIcon } from "lucide-react";
+import { Factory, Cog, Wrench, Zap, Droplets, Package, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
 import { StaggerGrid, StaggerItem } from "@/components/animation/StaggerGrid";
 import { industriesContent } from "@/content/homepage";
 
 const icons: Record<string, LucideIcon> = {
-  Cog,
-  Shirt,
-  Pill,
   Factory,
-  FlaskConical,
-  Wheat,
+  Cog,
+  Wrench,
+  Zap,
+  Droplets,
+  Package,
 };
 
 export function IndustriesGrid() {

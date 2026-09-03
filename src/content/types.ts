@@ -135,11 +135,16 @@ export interface IndustryFullContent {
   metaDescription: string;
   h1: string;
   intro: string;
-  certifications: string[];
-  verifyNote: string;
-  howWeHelp: string;
+  whoWeTarget: string[];
+  whatWeSolve: string[];
+  regionalOpportunities: string;
   faqs: { question: string; answer: string }[];
   ctaLabel: string;
+}
+
+export interface IndustryApproachStep {
+  title: string;
+  description: string;
 }
 
 export interface IndustryCardData {

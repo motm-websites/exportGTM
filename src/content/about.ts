@@ -1,41 +1,48 @@
 export const aboutContent = {
-  metaTitle: "About ExportGTM | Export Consultants for Indian Companies Going Global",
+  metaTitle: "About ExportGTM | India → World B2B Market Expansion",
   metaDescription:
-    "ExportGTM helps Indian manufacturers and exporters select markets, find buyers, and close international sales. Learn about our team, process, and track record.",
+    "Learn how ExportGTM helps Indian manufacturers and B2B industrial companies build repeatable international revenue.",
   eyebrow: "ABOUT EXPORTGTM",
-  h1: "We Exist Because Most Indian Exporters Are Flying Blind",
+  h1: "Build International Revenue Without Guessing Your Way Into New Markets.",
   opening:
-    "Most Indian manufacturers already know their product is competitive internationally. What they don't have is a reliable way to figure out which market to enter first, or how to find buyers who are actually ready to buy — so they either never start, or they burn a year and a budget on the wrong country. ExportGTM was built to close that gap: structured market selection, verified buyer introductions, and hands-on sales support, in one place, sequenced into a single path instead of scattered across vendors who never talk to each other.",
+    "ExportGTM exists for Indian B2B companies that know they can compete internationally but need a clearer path from product-market fit to buyers, partners and revenue.\n\nWe bring market selection, international GTM strategy, buyer acquisition, distributor development and sales execution into one commercial journey. Instead of handing over a market report and stopping there, we help move from evidence to action.",
   whatWeBelieve: {
-    heading: "What We Believe",
-    body: "Exporting shouldn't be a gamble. The information exists to make it a decision — you just need someone who knows where to find it, how to read it, and how to turn it into real buyer conversations and signed orders.",
+    heading: "Our Trust Principle",
+    body: "Case studies and performance claims should be published only when supported by real, sourced and permissioned client evidence.",
   },
   processFramework: {
-    heading: "Our Process Framework",
-    intro:
-      "Market Selection → Buyer Development → Export Sales — a sequential framework, though clients can enter at any stage depending on where they already are. Some come to us with a market already chosen and just need buyers; others have buyers and need help closing. We meet you where you are.",
+    heading: "Our Operating Model",
+    intro: "Assess → Select → Design → Activate → Scale",
     steps: [
       {
-        title: "Market Selection",
-        description: "A data-backed answer to which countries you should export to first.",
+        title: "Assess",
+        description: "Assess your product, capacity, export readiness and current footprint.",
       },
       {
-        title: "Buyer Development",
-        description: "Real, vetted overseas distributors, importers, and B2B buyers.",
+        title: "Select",
+        description: "Select priority regions and commercial segments.",
       },
       {
-        title: "Export Sales",
-        description: "From the first buyer conversation to a signed order.",
+        title: "Design",
+        description: "Design the ICP, positioning, route to market and sales motion.",
+      },
+      {
+        title: "Activate",
+        description: "Activate buyers, partners and opportunities.",
+      },
+      {
+        title: "Scale",
+        description: "Scale what the evidence shows is working.",
       },
     ],
   },
   team: {
-    heading: "Team & Leadership",
-    body: "An export-focused team combining international trade research, buyer development, and B2B sales execution, backed by the wider MOTM Technologies group. Individual team bios will be published here once finalised.",
+    heading: "Who We Work With",
+    body: "Manufacturing, engineering, machinery, industrial automation, industrial products, precision components, process equipment and B2B technology companies with meaningful international growth ambitions.",
   },
   trackRecord: {
-    heading: "Track Record",
-    body: "We're building our published track record transparently — real figures on countries served, industries covered, and buyers connected will appear here as soon as they're verified. Until then, our Case Studies page shows the one engagement we can currently speak to in full, with the metrics behind it.",
+    heading: "What We Measure",
+    body: "Priority markets selected. Target accounts identified. Qualified meetings. Distributor candidates. Active opportunities. Pipeline. Commercial progress.",
   },
-  ctaLabel: "Schedule a Strategy Call",
+  ctaLabel: "Talk to an International GTM Expert",
 };

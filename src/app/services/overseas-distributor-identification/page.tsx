@@ -6,7 +6,7 @@ import { ProcessTimeline } from "@/components/sections/services/ProcessTimeline"
 import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
 import { ServiceProofCta } from "@/components/sections/services/ServiceProofCta";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { exportSales as service } from "@/content/services";
+import { overseasDistributorIdentification as service } from "@/content/services";
 import { siteMeta } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `/services/${service.slug}` },
 };
 
-export default function ExportSalesPage() {
+export default function OverseasDistributorIdentificationPage() {
   return (
     <>
       <JsonLd
@@ -44,16 +44,9 @@ export default function ExportSalesPage() {
 
       <ServiceHero service={service} />
       <WhatThisCovers features={service.covers} />
-      {service.differentiator && (
-        <ProseBlock
-          heading={service.differentiator.heading}
-          body={service.differentiator.body}
-          tone="panel"
-        />
-      )}
-      <ProseBlock heading={service.framework.heading} body={service.framework.body} />
-      <FaqAccordion faqs={service.faqs} tone="panel" />
+      <ProseBlock heading={service.framework.heading} body={service.framework.body} tone="panel" />
       <ProcessTimeline note={service.processNote} />
+      <FaqAccordion faqs={service.faqs} tone="panel" />
       <ServiceProofCta service={service} />
     </>
   );

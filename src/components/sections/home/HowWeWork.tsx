@@ -14,8 +14,6 @@ export function HowWeWork() {
         <div className="mt-16">
           <DrawTimeline steps={howWeWorkContent.steps} />
         </div>
-
-        <p className="mt-12 pl-10 text-sm text-body/70">{howWeWorkContent.note}</p>
       </div>
     </section>
   );

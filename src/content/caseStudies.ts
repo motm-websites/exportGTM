@@ -6,7 +6,7 @@ export const caseStudies: CaseStudyContent[] = [
     clientLabel: "Industrial Belt Manufacturer",
     industry: "Industrial Machinery Components",
     targetCountry: "Multiple export markets",
-    servicesUsed: ["Export Market Selection", "Buyer Development"],
+    servicesUsed: ["Export Market Selection", "International Buyer Acquisition"],
     metaTitle: "Industrial Belt Manufacturer — Export Expansion Case Study | ExportGTM",
     metaDescription:
       "How an Indian industrial belt manufacturer built an international buyer pipeline from zero: 300+ companies researched, 120+ qualified importers identified.",
@@ -26,7 +26,7 @@ export const caseStudies: CaseStudyContent[] = [
     clientLabel: "API Manufacturer",
     industry: "Pharmaceutical — Active Pharmaceutical Ingredients (APIs)",
     targetCountry: "Latin America",
-    servicesUsed: ["Buyer Development", "Export Market Selection"],
+    servicesUsed: ["International Buyer Acquisition", "Export Market Selection"],
     metaTitle: "API Manufacturer — Latin America Market Entry Case Study | ExportGTM",
     metaDescription:
       "How an Indian API manufacturer built credibility with Latin American formulators: localized technical pages, a DMF/dossier request flow, and 7 qualified technical evaluations.",
@@ -50,7 +50,7 @@ export const caseStudies: CaseStudyContent[] = [
     clientLabel: "Automation Components Supplier",
     industry: "Engineering & Industrial Automation",
     targetCountry: "North America",
-    servicesUsed: ["Buyer Development"],
+    servicesUsed: ["International Buyer Acquisition"],
     metaTitle: "Automation Components Supplier — North America OEM Vendor Case Study | ExportGTM",
     metaDescription:
       "How an Indian automation components manufacturer got onto North American OEM vendor shortlists: a vendor-qualification hub, technical RFQ intake, and a signed design-for-manufacture partnership.",
@@ -79,7 +79,7 @@ export const caseStudies: CaseStudyContent[] = [
     clientLabel: "Sheet Metal Fabrication Shop",
     industry: "Engineering & Sheet Metal Fabrication",
     targetCountry: "Western Europe",
-    servicesUsed: ["Buyer Development"],
+    servicesUsed: ["International Buyer Acquisition"],
     metaTitle: "Sheet Metal Fabrication Shop — Western Europe Export Case Study | ExportGTM",
     metaDescription:
       "How an Indian fabrication and welding shop made its capacity visible to cold European sourcing teams: a capability page, process-specific content, and 3 converted trial orders.",
@@ -103,7 +103,7 @@ export const caseStudies: CaseStudyContent[] = [
     clientLabel: "Rubber & Sealing Components Manufacturer",
     industry: "Manufacturing — Rubber & Sealing Components",
     targetCountry: "Middle East",
-    servicesUsed: ["Buyer Development", "Export Market Selection"],
+    servicesUsed: ["International Buyer Acquisition", "Export Market Selection"],
     metaTitle: "Rubber & Sealing Components Manufacturer — Middle East Aftermarket Case Study | ExportGTM",
     metaDescription:
       "How an Indian rubber gaskets and seals manufacturer built a new aftermarket export brand for the Middle East from scratch: a cross-reference catalog, distributor page, and separate lead routing.",
@@ -132,7 +132,7 @@ export const caseStudies: CaseStudyContent[] = [
     clientLabel: "Packaging Machinery Manufacturer",
     industry: "Manufacturing — Packaging Machinery",
     targetCountry: "Africa & South Asia",
-    servicesUsed: ["Buyer Development", "Export Market Selection"],
+    servicesUsed: ["International Buyer Acquisition", "Export Market Selection"],
     metaTitle: "Packaging Machinery Manufacturer — Africa & South Asia Export Case Study | ExportGTM",
     metaDescription:
       "How an Indian packaging machinery manufacturer generated qualified inbound enquiries across Africa and South Asia with buyer-education content, after-sales pages, and country-specific targeting.",

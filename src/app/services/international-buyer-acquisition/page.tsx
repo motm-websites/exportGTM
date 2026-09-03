@@ -6,7 +6,7 @@ import { ProcessTimeline } from "@/components/sections/services/ProcessTimeline"
 import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
 import { ServiceProofCta } from "@/components/sections/services/ServiceProofCta";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buyerDevelopment as service } from "@/content/services";
+import { internationalBuyerAcquisition as service } from "@/content/services";
 import { siteMeta } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `/services/${service.slug}` },
 };
 
-export default function BuyerDevelopmentPage() {
+export default function InternationalBuyerAcquisitionPage() {
   return (
     <>
       <JsonLd
@@ -43,10 +43,10 @@ export default function BuyerDevelopmentPage() {
       />
 
       <ServiceHero service={service} />
-      <ProseBlock heading={service.framework.heading} body={service.framework.body} />
-      <WhatThisCovers features={service.covers} tone="panel" />
-      <ProcessTimeline note={service.processNote} tone="panel" />
-      <FaqAccordion faqs={service.faqs} />
+      <WhatThisCovers features={service.covers} />
+      <ProseBlock heading={service.framework.heading} body={service.framework.body} tone="panel" />
+      <ProcessTimeline note={service.processNote} />
+      <FaqAccordion faqs={service.faqs} tone="panel" />
       <ServiceProofCta service={service} />
     </>
   );

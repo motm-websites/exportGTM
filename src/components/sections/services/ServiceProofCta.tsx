@@ -34,10 +34,13 @@ export function ServiceProofCta({ service }: { service: ServiceContent }) {
           </ul>
         </Card>
 
-        <div className="mt-10">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Button href={service.ctaHref}>
             {service.ctaLabel}
             <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+          <Button href="/contact?intent=proposal" variant="secondary">
+            Talk to an International GTM Expert
           </Button>
         </div>
       </div>

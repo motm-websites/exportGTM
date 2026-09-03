@@ -1,0 +1,440 @@
+export interface RegionCardData {
+  slug: string;
+  name: string;
+  snapshot: string;
+}
+
+export interface RegionFaq {
+  question: string;
+  answer: string;
+}
+
+export interface RegionFullContent {
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  intro: string;
+  whereFit: string[];
+  buyerEvaluation: string[];
+  howWeHelp: string;
+  faqs: RegionFaq[];
+  ctaLabel: string;
+}
+
+export const regionalFramework = {
+  heading: "Regional Market-Entry Framework",
+  steps: [
+    {
+      title: "Identify",
+      description: "Identify the product applications and buyer segments with the strongest fit.",
+    },
+    {
+      title: "Map",
+      description: "Map the relevant industrial clusters and account universe.",
+    },
+    {
+      title: "Compare",
+      description: "Compare direct, distributor and hybrid routes to market.",
+    },
+    {
+      title: "Build",
+      description: "Build positioning around the buyer's technical and commercial criteria.",
+    },
+    {
+      title: "Activate",
+      description: "Activate qualified accounts and partners.",
+    },
+    {
+      title: "Measure",
+      description: "Measure pipeline and refine the regional model before scaling.",
+    },
+  ],
+};
+
+export const regions: RegionCardData[] = [
+  {
+    slug: "middle-east-gcc",
+    name: "Middle East & GCC",
+    snapshot:
+      "Industrial projects, infrastructure, energy, MRO, machinery and regional distribution.",
+  },
+  {
+    slug: "europe",
+    name: "Europe",
+    snapshot: "Engineering, precision components, industrial equipment, OEM and quality-led procurement.",
+  },
+  {
+    slug: "north-america",
+    name: "North America",
+    snapshot:
+      "Industrial supply-chain diversification, specialized manufacturing, engineering products and technology.",
+  },
+  {
+    slug: "southeast-asia",
+    name: "Southeast Asia",
+    snapshot:
+      "Industrial supply chains, machinery, components, electronics and regional manufacturing ecosystems.",
+  },
+  {
+    slug: "asia-pacific",
+    name: "Asia-Pacific",
+    snapshot:
+      "Industrial procurement, technology and specialized B2B opportunities across mature and growth markets.",
+  },
+  {
+    slug: "africa",
+    name: "Africa",
+    snapshot: "Infrastructure, industrial equipment, energy, engineering and distributor-led market development.",
+  },
+];
+
+export const regionFullContent: Record<string, RegionFullContent> = {
+  "middle-east-gcc": {
+    metaTitle: "Export Opportunities in the Middle East & GCC for Indian Manufacturers",
+    metaDescription:
+      "Middle East export market strategy for Indian manufacturers, engineering companies and industrial suppliers—buyer targeting, distributors, channels and sales execution.",
+    h1: "Expand Into the Middle East With a Regional Strategy—Not a Single-Country Bet.",
+    intro:
+      "The Middle East is not one buyer market. Procurement expectations, project structures, distributor models and competitive dynamics vary across the Gulf and wider region. For Indian industrial companies, the opportunity is strongest when market selection, buyer targeting and channel design are treated as one regional system.",
+    whereFit: [
+      "Industrial machinery and equipment",
+      "Engineering components",
+      "Automation and electrical products",
+      "Pumps, valves and fluid-handling equipment",
+      "Industrial services and project supply",
+      "Energy and infrastructure-related products",
+    ],
+    buyerEvaluation: [
+      "Project-driven procurement and structured enterprise buying",
+      "Strong role for distributors, agents and technically capable channel partners",
+      "Importance of local service, response speed and relationship access",
+      "Regional hubs that can provide wider market reach",
+      "Need for credible quality, certifications, delivery reliability and after-sales support",
+    ],
+    howWeHelp:
+      "We combine regional market selection, industry-specific ICP development, buyer and distributor mapping, region-aware messaging and sales execution. The objective is not to create a large contact list; it is to identify the commercial pockets where your product has a defensible reason to win.",
+    faqs: [
+      {
+        question: "Should we enter one market or several markets in this region?",
+        answer:
+          "The Middle East is not one buyer market — procurement expectations, project structures and distributor models vary across the Gulf and wider region, so we sequence entry around where your product applications and buyer segments have the strongest fit rather than launching everywhere at once.",
+      },
+      {
+        question: "Do we need a distributor or can we sell directly?",
+        answer:
+          "Distributors, agents and technically capable channel partners play a strong role here given project-driven procurement and the importance of local service and response speed — we compare direct, distributor and hybrid routes as part of the framework.",
+      },
+      {
+        question: "How do we identify qualified industrial buyers?",
+        answer:
+          "We map the relevant industrial clusters and account universe across machinery, engineering, automation, fluid-handling and energy/infrastructure applications, then activate qualified accounts and partners rather than a large generic contact list.",
+      },
+      {
+        question: "What certifications or technical evidence will buyers expect?",
+        answer:
+          "Buyers need credible quality, certifications, delivery reliability and after-sales support — we build positioning around the buyer's technical and commercial criteria before outreach begins.",
+      },
+      {
+        question: "How should we price for the region?",
+        answer:
+          "Pricing follows the route to market you choose — direct, distributor or hybrid — since project-driven procurement and channel margins shape what a competitive price looks like in this region.",
+      },
+      {
+        question: "How long should we validate the market before investing further?",
+        answer:
+          "We measure pipeline and refine the regional model before scaling — validation is evidence-led, not calendar-led, and continues until qualified accounts and partners show real traction.",
+      },
+    ],
+    ctaLabel: "Build My Regional Export Strategy",
+  },
+  europe: {
+    metaTitle: "Export Opportunities in Europe for Indian Manufacturers | ExportGTM",
+    metaDescription:
+      "European export market strategy for Indian engineering and manufacturing companies—ICP, buyer acquisition, channel development and market-entry execution.",
+    h1: "Build European Demand Around Quality, Compliance, Reliability and the Right Buyer Segment.",
+    intro:
+      "Europe can offer high-value B2B opportunities, but industrial buyers expect evidence. Technical documentation, quality systems, certifications, delivery reliability and long-term supplier credibility matter alongside price. ExportGTM helps Indian manufacturers identify where their product has a realistic fit and build a buyer acquisition motion around that fit.",
+    whereFit: [
+      "Precision engineering and components",
+      "Machinery and capital equipment",
+      "Automotive and industrial components",
+      "Electrical and automation products",
+      "OEM and contract manufacturing",
+      "Specialized industrial technology",
+    ],
+    buyerEvaluation: [
+      "Process-driven procurement and technical evaluation",
+      "Longer qualification cycles for many industrial categories",
+      "Importance of documented quality and traceability",
+      "Competition from established European and Asian suppliers",
+      "Potential value of regional agents/distributors for trust and access",
+    ],
+    howWeHelp:
+      "We combine regional market selection, industry-specific ICP development, buyer and distributor mapping, region-aware messaging and sales execution. The objective is not to create a large contact list; it is to identify the commercial pockets where your product has a defensible reason to win.",
+    faqs: [
+      {
+        question: "Should we enter one market or several markets in this region?",
+        answer:
+          "European industrial buying is process-driven with longer qualification cycles, so we identify the product applications and buyer segments with the strongest fit first and sequence market entry accordingly rather than spreading thin across every country at once.",
+      },
+      {
+        question: "Do we need a distributor or can we sell directly?",
+        answer:
+          "Regional agents or distributors can add real value for trust and access given the competition from established European and Asian suppliers — we compare direct, distributor and hybrid routes to market as part of the framework.",
+      },
+      {
+        question: "How do we identify qualified industrial buyers?",
+        answer:
+          "We map the relevant industrial clusters and account universe across precision engineering, machinery, automotive components, automation and OEM/contract manufacturing, then activate qualified accounts and partners.",
+      },
+      {
+        question: "What certifications or technical evidence will buyers expect?",
+        answer:
+          "Documented quality and traceability matter alongside price — European buyers expect technical documentation and quality systems as evidence, not just competitive positioning.",
+      },
+      {
+        question: "How should we price for the region?",
+        answer:
+          "Pricing has to hold up against established European and Asian suppliers, so positioning is built around the buyer's technical and commercial criteria before price is discussed.",
+      },
+      {
+        question: "How long should we validate the market before investing further?",
+        answer:
+          "Given longer qualification cycles in many industrial categories, we measure pipeline and refine the regional model before scaling rather than committing further investment on early signals alone.",
+      },
+    ],
+    ctaLabel: "Build My Regional Export Strategy",
+  },
+  "north-america": {
+    metaTitle: "Export Opportunities in North America for Indian Manufacturers | ExportGTM",
+    metaDescription:
+      "North America export strategy for Indian manufacturers—industrial buyer acquisition, market positioning, distributor development and sales execution.",
+    h1: "Win North American Industrial Buyers With a Commercial Case Built for Their Market.",
+    intro:
+      "North America offers scale, but scale does not mean easy access. Buyers often expect clear supplier qualification, dependable lead times, strong documentation and market-adjusted commercial terms. ExportGTM helps Indian companies build a focused target-account strategy instead of approaching the region as one giant lead list.",
+    whereFit: [
+      "Industrial components and equipment",
+      "Engineering products",
+      "Specialized manufacturing",
+      "Automation and technology",
+      "OEM supply",
+      "Industrial and technical services",
+    ],
+    buyerEvaluation: [
+      "Structured supplier qualification for larger accounts",
+      "Strong emphasis on reliability, documentation and responsiveness",
+      "Different buying motions across enterprise and mid-market accounts",
+      "Direct sales plus regional representation or channel options",
+      "Need for pricing and packaging aligned to landed-cost realities",
+    ],
+    howWeHelp:
+      "We combine regional market selection, industry-specific ICP development, buyer and distributor mapping, region-aware messaging and sales execution. The objective is not to create a large contact list; it is to identify the commercial pockets where your product has a defensible reason to win.",
+    faqs: [
+      {
+        question: "Should we enter one market or several markets in this region?",
+        answer:
+          "North America rewards a focused target-account strategy over treating the region as one giant lead list — we identify the product applications and buyer segments with the strongest fit and prioritize accordingly.",
+      },
+      {
+        question: "Do we need a distributor or can we sell directly?",
+        answer:
+          "Direct sales plus regional representation or channel options both work here, depending on whether you're targeting enterprise or mid-market accounts — we compare direct, distributor and hybrid routes as part of the framework.",
+      },
+      {
+        question: "How do we identify qualified industrial buyers?",
+        answer:
+          "We map the relevant industrial clusters and account universe across industrial components, engineering products, specialized manufacturing, automation and OEM supply, then activate qualified accounts.",
+      },
+      {
+        question: "What certifications or technical evidence will buyers expect?",
+        answer:
+          "Structured supplier qualification for larger accounts places heavy emphasis on reliability, documentation and responsiveness — we build positioning around exactly those criteria.",
+      },
+      {
+        question: "How should we price for the region?",
+        answer:
+          "Pricing and packaging need to align with landed-cost realities rather than a straight translation of domestic pricing — this is factored into the route-to-market comparison.",
+      },
+      {
+        question: "How long should we validate the market before investing further?",
+        answer:
+          "Because buying motions differ across enterprise and mid-market accounts, we measure pipeline and refine the regional model before scaling into deeper commitment.",
+      },
+    ],
+    ctaLabel: "Build My Regional Export Strategy",
+  },
+  "southeast-asia": {
+    metaTitle: "Export Opportunities in Southeast Asia for Indian Manufacturers | ExportGTM",
+    metaDescription:
+      "Southeast Asia export strategy for Indian manufacturers—industrial buyers, distributors, machinery, components and regional GTM execution.",
+    h1: "Use Southeast Asia as a Focused Industrial Growth Region, Not a Collection of Random Markets.",
+    intro:
+      "Southeast Asia contains diverse manufacturing ecosystems and buyer structures. The right strategy depends on product category, industrial cluster, supply-chain role and channel access. ExportGTM helps Indian companies identify the strongest commercial pockets and build a region-specific route to market.",
+    whereFit: [
+      "Machinery and production equipment",
+      "Industrial components",
+      "Automation and electrical products",
+      "Electronics and manufacturing inputs",
+      "Packaging and process equipment",
+      "Industrial technology",
+    ],
+    buyerEvaluation: [
+      "Manufacturing clusters create concentrated account opportunities",
+      "Distributor and direct models may both work depending on product complexity",
+      "Regional supply chains can create multi-market account potential",
+      "Local commercial responsiveness matters",
+      "Market selection should follow product and industry fit",
+    ],
+    howWeHelp:
+      "We combine regional market selection, industry-specific ICP development, buyer and distributor mapping, region-aware messaging and sales execution. The objective is not to create a large contact list; it is to identify the commercial pockets where your product has a defensible reason to win.",
+    faqs: [
+      {
+        question: "Should we enter one market or several markets in this region?",
+        answer:
+          "Southeast Asia's manufacturing clusters create concentrated account opportunities in specific markets, and regional supply chains can create multi-market account potential — market selection should follow product and industry fit rather than a fixed country list.",
+      },
+      {
+        question: "Do we need a distributor or can we sell directly?",
+        answer:
+          "Distributor and direct models may both work depending on product complexity — we compare direct, distributor and hybrid routes as part of the framework rather than defaulting to one model.",
+      },
+      {
+        question: "How do we identify qualified industrial buyers?",
+        answer:
+          "We map the relevant industrial clusters and account universe across machinery, industrial components, automation, electronics and packaging/process equipment, then activate qualified accounts.",
+      },
+      {
+        question: "What certifications or technical evidence will buyers expect?",
+        answer:
+          "Local commercial responsiveness matters as much as documentation here — we build positioning around the buyer's technical and commercial criteria for each cluster.",
+      },
+      {
+        question: "How should we price for the region?",
+        answer:
+          "Pricing depends on the route to market chosen for each cluster, since regional supply chains can create multi-market account potential that affects channel margins.",
+      },
+      {
+        question: "How long should we validate the market before investing further?",
+        answer:
+          "We measure pipeline and refine the regional model before scaling, given how much the right strategy depends on product category, industrial cluster and supply-chain role.",
+      },
+    ],
+    ctaLabel: "Build My Regional Export Strategy",
+  },
+  "asia-pacific": {
+    metaTitle: "Export Opportunities in Asia-Pacific for Indian Manufacturers | ExportGTM",
+    metaDescription:
+      "Asia-Pacific export market strategy for engineering and industrial companies from India—market selection, buyer research and international sales execution.",
+    h1: "Find the Asia-Pacific Markets Where Your Industrial Product Has a Real Commercial Fit.",
+    intro:
+      "Asia-Pacific combines mature industrial procurement environments with high-growth manufacturing markets. Rather than treating the region uniformly, ExportGTM evaluates product-market fit, buyer accessibility, competitive intensity and route-to-market requirements before recommending where to focus.",
+    whereFit: [
+      "Engineering and precision components",
+      "Industrial machinery",
+      "Automation and controls",
+      "Electrical and electronic products",
+      "Specialized manufacturing",
+      "Industrial technology",
+    ],
+    buyerEvaluation: [
+      "High variation in procurement maturity and buyer expectations",
+      "Strong manufacturing ecosystems in multiple markets",
+      "Technical proof and reliability can be decisive",
+      "Channel strategy should reflect product complexity and buyer density",
+      "Regional sequencing can reduce wasted sales capacity",
+    ],
+    howWeHelp:
+      "We combine regional market selection, industry-specific ICP development, buyer and distributor mapping, region-aware messaging and sales execution. The objective is not to create a large contact list; it is to identify the commercial pockets where your product has a defensible reason to win.",
+    faqs: [
+      {
+        question: "Should we enter one market or several markets in this region?",
+        answer:
+          "Procurement maturity and buyer expectations vary widely across Asia-Pacific markets, so regional sequencing to reduce wasted sales capacity matters more here than almost anywhere else we work.",
+      },
+      {
+        question: "Do we need a distributor or can we sell directly?",
+        answer:
+          "Channel strategy should reflect product complexity and buyer density — we compare direct, distributor and hybrid routes market by market rather than applying one model region-wide.",
+      },
+      {
+        question: "How do we identify qualified industrial buyers?",
+        answer:
+          "We map the relevant industrial clusters and account universe across engineering, machinery, automation, electrical/electronic products and specialized manufacturing, then activate qualified accounts.",
+      },
+      {
+        question: "What certifications or technical evidence will buyers expect?",
+        answer:
+          "Technical proof and reliability can be decisive given the strong manufacturing ecosystems already established in multiple Asia-Pacific markets — positioning has to hold up on evidence, not just price.",
+      },
+      {
+        question: "How should we price for the region?",
+        answer:
+          "Pricing follows the channel strategy chosen for each market's buyer density and product complexity, since a one-size pricing approach rarely holds across such varied procurement maturity.",
+      },
+      {
+        question: "How long should we validate the market before investing further?",
+        answer:
+          "We measure pipeline and refine the regional model before scaling, using regional sequencing to confirm traction market by market before committing further capacity.",
+      },
+    ],
+    ctaLabel: "Build My Regional Export Strategy",
+  },
+  africa: {
+    metaTitle: "Export Opportunities in Africa for Indian Manufacturers | ExportGTM",
+    metaDescription:
+      "Africa export market strategy for Indian manufacturers and engineering companies—industrial buyers, distributors, infrastructure opportunities and regional sales execution.",
+    h1: "Build African Market Presence Through the Right Industrial Segments and Channel Partners.",
+    intro:
+      "Africa is not a single export market. Opportunity varies by industrial base, infrastructure investment, procurement structure, product category and local channel strength. ExportGTM helps Indian manufacturers focus on commercially relevant regions and buyer groups rather than relying on broad country lists.",
+    whereFit: [
+      "Industrial machinery and equipment",
+      "Engineering products and components",
+      "Energy and infrastructure products",
+      "Water and fluid-handling equipment",
+      "Industrial services",
+      "Automation and electrical equipment",
+    ],
+    buyerEvaluation: [
+      "Distributor capability can be critical for market coverage and service",
+      "Project and institutional procurement can influence sales cycles",
+      "After-sales support and spare-parts capability can affect buyer confidence",
+      "Regional partner quality matters more than a large contact list",
+      "Product-market fit should drive market sequencing",
+    ],
+    howWeHelp:
+      "We combine regional market selection, industry-specific ICP development, buyer and distributor mapping, region-aware messaging and sales execution. The objective is not to create a large contact list; it is to identify the commercial pockets where your product has a defensible reason to win.",
+    faqs: [
+      {
+        question: "Should we enter one market or several markets in this region?",
+        answer:
+          "Africa is not a single export market — opportunity varies by industrial base, infrastructure investment and local channel strength, so product-market fit should drive market sequencing rather than a broad country list.",
+      },
+      {
+        question: "Do we need a distributor or can we sell directly?",
+        answer:
+          "Distributor capability can be critical for market coverage and service in this region — regional partner quality matters more than a large contact list, so we qualify partners carefully as part of the framework.",
+      },
+      {
+        question: "How do we identify qualified industrial buyers?",
+        answer:
+          "We map the relevant industrial clusters and account universe across machinery, engineering products, energy/infrastructure, water/fluid-handling and automation, then activate qualified accounts and partners.",
+      },
+      {
+        question: "What certifications or technical evidence will buyers expect?",
+        answer:
+          "After-sales support and spare-parts capability can affect buyer confidence as much as certifications — we build positioning that addresses both technical and service-continuity criteria.",
+      },
+      {
+        question: "How should we price for the region?",
+        answer:
+          "Pricing has to account for project and institutional procurement cycles, which can differ substantially from open-market commercial buying in other regions.",
+      },
+      {
+        question: "How long should we validate the market before investing further?",
+        answer:
+          "We measure pipeline and refine the regional model before scaling, since project and institutional procurement can extend sales cycles beyond what a shorter validation window would show.",
+      },
+    ],
+    ctaLabel: "Build My Regional Export Strategy",
+  },
+};

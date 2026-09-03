@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/home/Hero";
 import { TrustStrip } from "@/components/sections/home/TrustStrip";
+import { ProblemStatement } from "@/components/sections/home/ProblemStatement";
 import { ServiceOverview } from "@/components/sections/home/ServiceOverview";
 import { HowWeWork } from "@/components/sections/home/HowWeWork";
-import { CountriesGrid } from "@/components/sections/home/CountriesGrid";
+import { WhatSuccessLooksLike } from "@/components/sections/home/WhatSuccessLooksLike";
+import { RegionsGrid } from "@/components/sections/home/RegionsGrid";
 import { IndustriesGrid } from "@/components/sections/home/IndustriesGrid";
 import { WhyExportGtm } from "@/components/sections/home/WhyExportGtm";
 import { Proof } from "@/components/sections/home/Proof";
@@ -19,9 +21,11 @@ export default function Home() {
     <>
       <Hero />
       <TrustStrip />
+      <ProblemStatement />
       <ServiceOverview />
       <HowWeWork />
-      <CountriesGrid />
+      <WhatSuccessLooksLike />
+      <RegionsGrid />
       <IndustriesGrid />
       <WhyExportGtm />
       <Proof />

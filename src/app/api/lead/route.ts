@@ -28,12 +28,15 @@ export async function POST(request: Request) {
     ["Name", values.name],
     ["Company", values.company],
     ["Role", values.role],
-    ["Company Website", values.companyWebsite || "—"],
-    ["Product Category", values.productCategory],
-    ["Target Countries", values.targetCountries || "—"],
     ["Email", values.email],
     ["Phone", values.phone],
-    ["Looking For", values.lookingFor],
+    ["Industry", values.industry],
+    ["Product Category", values.productCategory],
+    ["Current Export Regions", values.currentExportRegions || "—"],
+    ["Target Region", values.targetRegion],
+    ["Current Export Revenue Range", values.currentExportRevenueRange],
+    ["Biggest International Growth Challenge", values.biggestGrowthChallenge],
+    ["Message", values.message || "—"],
   ];
 
   const html = `

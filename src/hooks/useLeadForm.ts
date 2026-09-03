@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { leadFormSchema, type LeadFormValues } from "@/components/forms/LeadForm.schema";
 import { submitLead } from "@/lib/leads";
 
-export function useLeadForm(defaultLookingFor?: LeadFormValues["lookingFor"]) {
+export function useLeadForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const form = useForm<LeadFormValues>({
@@ -14,12 +14,15 @@ export function useLeadForm(defaultLookingFor?: LeadFormValues["lookingFor"]) {
     defaultValues: {
       name: "",
       company: "",
-      companyWebsite: "",
-      productCategory: "",
-      targetCountries: "",
+      role: "",
       email: "",
       phone: "",
-      ...(defaultLookingFor ? { lookingFor: defaultLookingFor } : {}),
+      industry: "",
+      productCategory: "",
+      currentExportRegions: "",
+      targetRegion: "",
+      biggestGrowthChallenge: "",
+      message: "",
     },
   });
 

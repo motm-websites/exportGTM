@@ -1,30 +1,29 @@
 import { z } from "zod";
 
-export const roleOptions = ["CEO", "MD", "Founder", "Other"] as const;
-export const lookingForOptions = [
-  "Market Selection",
-  "Buyer Development",
-  "Export Sales",
-  "Not sure yet",
+export const revenueRangeOptions = [
+  "Pre-export / $0",
+  "Under $100K",
+  "$100K – $500K",
+  "$500K – $2M",
+  "$2M – $10M",
+  "$10M+",
 ] as const;
 
 export const leadFormSchema = z.object({
   name: z.string().min(2, "Enter your full name"),
   company: z.string().min(2, "Enter your company name"),
-  role: z.enum(roleOptions, { message: "Select your role" }),
-  companyWebsite: z
-    .string()
-    .trim()
-    .refine((val) => val === "" || /^https?:\/\/.+\..+/.test(val), {
-      message: "Enter a valid website URL",
-    })
-    .optional()
-    .or(z.literal("")),
-  productCategory: z.string().min(2, "Tell us your product category"),
-  targetCountries: z.string().optional().or(z.literal("")),
+  role: z.string().min(2, "Enter your role"),
   email: z.string().email("Enter a valid email"),
   phone: z.string().min(7, "Enter a valid phone number"),
-  lookingFor: z.enum(lookingForOptions, { message: "Select what you're looking for" }),
+  industry: z.string().min(2, "Tell us your industry"),
+  productCategory: z.string().min(2, "Tell us your product category"),
+  currentExportRegions: z.string().optional().or(z.literal("")),
+  targetRegion: z.string().min(2, "Tell us your target region"),
+  currentExportRevenueRange: z.enum(revenueRangeOptions, {
+    message: "Select your current export revenue range",
+  }),
+  biggestGrowthChallenge: z.string().min(2, "Tell us your biggest international growth challenge"),
+  message: z.string().optional().or(z.literal("")),
 });
 
 export type LeadFormValues = z.infer<typeof leadFormSchema>;

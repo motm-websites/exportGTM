@@ -1,4 +1,4 @@
-import { countries } from "./countries";
+import { regions } from "./regions";
 import { industries } from "./industries";
 import type {
   ProcessStep,
@@ -10,11 +10,11 @@ import type {
 
 export const heroContent = {
   eyebrow: "INDIA → WORLD",
-  heading: "Take Your Business Global — Without the Guesswork of Export",
+  heading: "Expand Beyond India. Build a Repeatable International Sales Engine.",
   subhead:
-    "ExportGTM helps Indian manufacturers and business owners choose the right international markets, connect with real buyers, and close their first export sales — without burning a year finding out the hard way what doesn't work.",
-  primaryCta: { label: "Schedule a Strategy Call", href: "/contact?intent=strategy-call" },
-  secondaryCta: { label: "Request a Proposal", href: "/contact?intent=proposal" },
+    "You already know how to build the product. The harder question is where to sell it next — and how to consistently reach the companies that can actually buy it.\n\nExportGTM helps Indian manufacturers, engineering companies and industrial B2B businesses move from opportunistic export orders to a focused international growth system. We combine market selection, international GTM strategy, buyer acquisition, distributor identification and sales execution so your team knows which markets to pursue, which buyers to target and what needs to happen next.",
+  primaryCta: { label: "Find the Right Export Market", href: "/contact?intent=strategy-call" },
+  secondaryCta: { label: "Talk to an International GTM Expert", href: "/contact?intent=proposal" },
   visualAlt:
     "Indian port shipping container labelled 'From India to the World' with a cargo ship, plane and world trade map — Homepage — ExportGTM",
 };
@@ -26,14 +26,15 @@ export const trustStripContent: {
 } = {
   statements: [
     {
-      title: "One partner. The full export journey.",
-      description: "From market selection to buyer development to export sales.",
+      title: "One System, Not Five Vendors",
+      description:
+        "Market selection, GTM strategy, buyer acquisition, distributor identification and sales execution — combined so your team always knows what needs to happen next.",
       iconName: "Route",
     },
     {
-      title: "Built for Indian exporters.",
+      title: "Built for Complex B2B Sales",
       description:
-        "Helping manufacturers and service businesses win customers in global markets.",
+        "Manufacturing, engineering, machinery, automation, fluid-handling, precision components, packaging, industrial services and B2B technology.",
       iconName: "Building2",
     },
     {
@@ -43,22 +44,32 @@ export const trustStripContent: {
     },
   ],
   marqueeIndustries: [
-    "Auto Components",
-    "Textiles & Apparel",
-    "Pharmaceuticals",
-    "Industrial Machinery",
-    "Chemicals",
-    "Food & Agri",
+    "Manufacturing & Industrial Products",
+    "Engineering Components & Assemblies",
+    "Machinery & Capital Equipment",
+    "Industrial Automation & Electrical",
+    "Pumps, Compressors, Valves & Fluid-Handling",
+    "Precision Manufacturing & OEM Components",
+    "Packaging & Process Equipment",
+    "Industrial Services & Energy",
+    "B2B Technology & Industrial Software",
   ],
   marqueeMarkets: [
-    "United States",
-    "Germany",
-    "UAE",
-    "United Kingdom",
-    "Saudi Arabia",
-    "Australia",
-    "Netherlands",
-    "South Africa",
+    "Middle East & GCC",
+    "Europe",
+    "North America",
+    "Southeast Asia",
+    "Asia-Pacific",
+    "Africa",
+  ],
+};
+
+export const problemContent = {
+  eyebrow: "THE PROBLEM",
+  heading: "Stop Choosing Export Markets by Guesswork",
+  paragraphs: [
+    "A trade-fair conversation can reveal an opportunity. One inbound enquiry can prove that someone is interested. A competitor entering a market can create urgency. None of those signals, by themselves, tell you where your next meaningful revenue should come from.",
+    "For B2B manufacturing and industrial companies, market selection has to account for demand, buyer accessibility, competition, certifications, price realization, channel structure, sales-cycle length and your ability to serve the market. ExportGTM turns those variables into a practical market-priority decision.",
   ],
 };
 
@@ -68,28 +79,40 @@ export const serviceOverviewContent: {
   intro: string;
   cards: ServiceCardData[];
 } = {
-  eyebrow: "WHAT WE DO",
-  heading: "Three Services, One Path to Revenue",
+  eyebrow: "WHAT EXPORTGTM DOES",
+  heading: "Five Disciplines. One Path From Evidence to Revenue.",
   intro:
-    "Most Indian exporters don't fail because their product isn't good enough. They fail because they pick the wrong market, chase the wrong buyers, or lose the deal at the negotiation table. We fix all three.",
+    "We combine market selection, international GTM strategy, buyer acquisition, distributor identification and sales execution so your team knows which markets to pursue, which buyers to target and what needs to happen next.",
   cards: [
     {
       title: "Export Market Selection",
       href: "/services/export-market-selection",
       description:
-        "Not sure which export market to enter? We help businesses identify the best countries for international expansion using export market research, demand analysis, competitor mapping, and market-entry data — so you can invest in the markets with the strongest opportunity.",
+        "Compare potential markets using product fit, demand signals, competitive intensity, buyer accessibility, channel opportunity and entry difficulty. Get a prioritized sequence instead of a long list of countries.",
     },
     {
-      title: "Buyer Development",
-      href: "/services/buyer-development",
+      title: "International GTM Strategy",
+      href: "/services/international-gtm-strategy",
       description:
-        "A buyer list isn't the same as a buyer relationship. We source and vet distributors and import partners who are actively buying in your category, so your first call is with someone who can say yes, not someone who forwards your email to nowhere.",
+        "Define the overseas ICP, target segments, positioning, pricing logic, route to market and first commercial campaigns around how buyers in the target region actually purchase.",
     },
     {
-      title: "Export Sales",
-      href: "/services/export-sales",
+      title: "International Buyer Acquisition",
+      href: "/services/international-buyer-acquisition",
       description:
-        "Interest doesn't close deals. We stay in the room through pricing, negotiation, documentation, and the first shipment, so momentum doesn't die in the paperwork stage — which is where most first-time exporters actually lose the deal.",
+        "Build target-account lists, identify decision-makers, research buying signals and run structured outbound to create qualified international conversations.",
+    },
+    {
+      title: "Overseas Distributor Identification",
+      href: "/services/overseas-distributor-identification",
+      description:
+        "Map, qualify and engage distributors, agents and channel partners based on technical capability, customer fit, territory reach and commercial commitment—not just willingness to carry your product.",
+    },
+    {
+      title: "International Sales Execution",
+      href: "/services/international-sales-execution",
+      description:
+        "Launch the market, develop accounts, support distributor relationships, generate pipeline and maintain reporting without forcing you to build a complete overseas sales organization on day one.",
     },
   ],
 };
@@ -98,67 +121,62 @@ export const howWeWorkContent: {
   eyebrow: string;
   heading: string;
   steps: ProcessStep[];
-  note: string;
 } = {
-  eyebrow: "OUR PROCESS",
-  heading: "From \"Should We Export?\" to \"Order Closed.\"",
+  eyebrow: "THE EXPORTGTM METHOD",
+  heading: "Assess → Select → Design → Activate → Scale",
   steps: [
     {
-      title: "Discovery Call",
+      title: "Assess",
       description:
-        "We start by understanding your business — what you sell, your production capacity, where you currently operate, and how ready you are to enter international markets.",
+        "Assess your product, capacity, export readiness and current international footprint.",
     },
     {
-      title: "Define the Opportunity",
-      description:
-        "Together, we clarify what you need to know and identify the right questions to answer. Then we gather the trade data, market information, and buyer requirements needed to make a confident decision.",
+      title: "Select",
+      description: "Select the regions and market segments with the strongest commercial fit.",
     },
     {
-      title: "Market Research & Buyer Sourcing",
-      description:
-        "This is where the real work happens. Depending on your goals, we identify and rank the most promising export markets, find and vet potential international buyers, or develop the right pricing and deal strategy.",
+      title: "Design",
+      description: "Design the ICP, positioning, route to market and sales motion.",
     },
     {
-      title: "Insights You Can Act On",
-      description:
-        "We turn the research into a clear, practical deliverable — not a pile of spreadsheets. You'll know where the opportunity is, who to approach, what to offer, and what to do next. We also walk you through the findings so you can act with confidence.",
+      title: "Activate",
+      description: "Activate buyer and distributor acquisition.",
     },
     {
-      title: "From Leads to Orders",
+      title: "Scale",
       description:
-        "Our support doesn't have to stop when the report is delivered. We can stay involved as you approach buyers, build relationships, navigate conversations, and move promising opportunities toward real export orders.",
+        "Scale only after the market, message and sales motion show evidence of traction.",
     },
   ],
-  note: "Typical timeline: Your initial export market research, buyer sourcing, or strategy engagement takes 4–8 weeks, depending on the scope and complexity of the project.",
 };
 
-export const countriesContent = {
-  eyebrow: "COUNTRIES",
-  heading: "Country-Specific Export Guides for Indian Businesses",
+export const regionsContent = {
+  eyebrow: "THINK IN REGIONS",
+  heading: "Think in Regions. Sell to the Right Buyers.",
   intro:
-    "What works in the US may not work in Germany or the UAE. Every market has its own import regulations, documentation, duties, buyer expectations, and business practices. Explore country-specific export guides designed to help Indian exporters understand the market before they enter it.",
-  countries,
+    "ExportGTM's regional expansion model helps you prioritize commercial opportunities across major buying regions rather than treating every country as a separate experiment.",
+  regions,
   closingCard: {
-    title: "Don't see your market?",
+    title: "Don't see your region?",
     description: "Talk to us →",
     href: "/contact",
   },
 };
 
 export const industriesContent = {
-  eyebrow: "INDUSTRIES",
-  heading: "Industry-Specific Export Insights for Indian Businesses",
+  eyebrow: "BUILT FOR COMPLEX B2B SALES",
+  heading: "Built for Complex B2B Sales",
   intro:
-    "Every product category comes with different certifications, regulations, buyer requirements, pricing, and competition in international markets. Explore industry-specific insights designed to help Indian exporters understand what it takes to enter and grow in global markets.",
+    "Manufacturing and industrial products, engineering components and assemblies, machinery and capital equipment, industrial automation and electrical products, pumps, compressors, valves and fluid-handling equipment, precision manufacturing and OEM components, packaging and process equipment, industrial services and energy-related solutions, and B2B technology and industrial software — explore export insights built for the categories where Indian B2B companies compete internationally.",
   industries,
 };
 
 export const whyExportGtmContent = {
   eyebrow: "WHY EXPORTGTM",
   statement:
-    "Market Research, Verified Buyers & Export Support for Indian Businesses",
+    "Not More Contact Lists. Commercial Pockets Where You Have a Defensible Reason to Win.",
   supporting:
-    "From finding the right export market to connecting with genuine buyers and supporting negotiations, we help Indian businesses turn international opportunities into real business.",
+    "We combine regional market selection, industry-specific ICP development, buyer and distributor mapping, region-aware messaging and sales execution into one commercial journey — from evidence to buyers, partners and revenue.",
 };
 
 export const proofContent: {
@@ -222,10 +240,18 @@ export const testimonialsContent: {
   ],
 };
 
+export const successContent = {
+  heading: "What Success Looks Like",
+  paragraphs: [
+    "Not more spreadsheets. Not more generic leads. Not a list of distributors who never reply.",
+    "Success means a prioritized market strategy, verified target accounts, qualified buyer conversations, credible channel partners, active opportunities and a pipeline your leadership team can see and manage.",
+  ],
+};
+
 export const closingCtaContent = {
-  heading: "Ready to Sell Internationally?",
+  heading: "Ready to Turn Your Export Ambition Into a Focused International Growth Plan?",
   supporting:
-    "Tell us about your product and where you want to grow. We'll tell you honestly whether we can help — and what the first step looks like.",
-  primaryCta: { label: "Schedule a Strategy Call", href: "/contact?intent=strategy-call" },
-  secondaryCta: { label: "Request a Proposal", href: "/contact?intent=proposal" },
+    "Tell us what you manufacture, where you sell today and where you want to grow. We'll help you build a prioritized market strategy, verified target accounts, qualified buyer conversations and a pipeline your leadership team can see and manage.",
+  primaryCta: { label: "Find My Best Export Market", href: "/contact?intent=strategy-call" },
+  secondaryCta: { label: "Talk to an International GTM Expert", href: "/contact?intent=proposal" },
 };

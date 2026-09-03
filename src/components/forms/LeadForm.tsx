@@ -6,16 +6,15 @@ import { EASE } from "@/lib/motion";
 import { Field, inputClasses } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
 import { useLeadForm } from "@/hooks/useLeadForm";
-import { roleOptions, lookingForOptions } from "./LeadForm.schema";
+import { revenueRangeOptions } from "./LeadForm.schema";
 import { cn } from "@/lib/utils";
 
 interface LeadFormProps {
-  defaultLookingFor?: (typeof lookingForOptions)[number];
   className?: string;
 }
 
-export function LeadForm({ defaultLookingFor, className }: LeadFormProps) {
-  const { form, onSubmit, status } = useLeadForm(defaultLookingFor);
+export function LeadForm({ className }: LeadFormProps) {
+  const { form, onSubmit, status } = useLeadForm();
   const {
     register,
     formState: { errors },
@@ -52,28 +51,11 @@ export function LeadForm({ defaultLookingFor, className }: LeadFormProps) {
       </Field>
 
       <Field label="Role" htmlFor="role" error={errors.role?.message}>
-        <Select id="role" options={[...roleOptions]} placeholder="Select your role" {...register("role")} />
-      </Field>
-
-      <Field label="Company Website" htmlFor="companyWebsite" error={errors.companyWebsite?.message}>
         <input
-          id="companyWebsite"
-          placeholder="https://"
+          id="role"
+          placeholder="e.g. Founder, Export Manager"
           className={inputClasses}
-          {...register("companyWebsite")}
-        />
-      </Field>
-
-      <Field label="Product Category" htmlFor="productCategory" error={errors.productCategory?.message}>
-        <input id="productCategory" className={inputClasses} {...register("productCategory")} />
-      </Field>
-
-      <Field label="Target Country/Countries" htmlFor="targetCountries" error={errors.targetCountries?.message}>
-        <input
-          id="targetCountries"
-          placeholder="If known"
-          className={inputClasses}
-          {...register("targetCountries")}
+          {...register("role")}
         />
       </Field>
 
@@ -85,17 +67,71 @@ export function LeadForm({ defaultLookingFor, className }: LeadFormProps) {
         <input id="phone" type="tel" className={inputClasses} {...register("phone")} />
       </Field>
 
+      <Field label="Industry" htmlFor="industry" error={errors.industry?.message}>
+        <input id="industry" className={inputClasses} {...register("industry")} />
+      </Field>
+
+      <Field label="Product Category" htmlFor="productCategory" error={errors.productCategory?.message}>
+        <input id="productCategory" className={inputClasses} {...register("productCategory")} />
+      </Field>
+
       <Field
-        label="What are you looking for?"
-        htmlFor="lookingFor"
-        error={errors.lookingFor?.message}
+        label="Current Export Regions"
+        htmlFor="currentExportRegions"
+        error={errors.currentExportRegions?.message}
+      >
+        <input
+          id="currentExportRegions"
+          placeholder="If any — otherwise leave blank"
+          className={inputClasses}
+          {...register("currentExportRegions")}
+        />
+      </Field>
+
+      <Field label="Target Region" htmlFor="targetRegion" error={errors.targetRegion?.message}>
+        <input
+          id="targetRegion"
+          placeholder="e.g. Middle East & GCC, Europe"
+          className={inputClasses}
+          {...register("targetRegion")}
+        />
+      </Field>
+
+      <Field
+        label="Current Export Revenue Range"
+        htmlFor="currentExportRevenueRange"
+        error={errors.currentExportRevenueRange?.message}
         className="sm:col-span-2"
       >
         <Select
-          id="lookingFor"
-          options={[...lookingForOptions]}
-          placeholder="Select one"
-          {...register("lookingFor")}
+          id="currentExportRevenueRange"
+          options={[...revenueRangeOptions]}
+          placeholder="Select a range"
+          {...register("currentExportRevenueRange")}
+        />
+      </Field>
+
+      <Field
+        label="Biggest International Growth Challenge"
+        htmlFor="biggestGrowthChallenge"
+        error={errors.biggestGrowthChallenge?.message}
+        className="sm:col-span-2"
+      >
+        <textarea
+          id="biggestGrowthChallenge"
+          rows={3}
+          className={cn(inputClasses, "min-h-[96px] py-3")}
+          {...register("biggestGrowthChallenge")}
+        />
+      </Field>
+
+      <Field label="Message" htmlFor="message" error={errors.message?.message} className="sm:col-span-2">
+        <textarea
+          id="message"
+          rows={3}
+          placeholder="Anything else we should know?"
+          className={cn(inputClasses, "min-h-[96px] py-3")}
+          {...register("message")}
         />
       </Field>
 

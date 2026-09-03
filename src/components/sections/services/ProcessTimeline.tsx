@@ -21,7 +21,7 @@ export function ProcessTimeline({
         <div className="mt-12">
           <DrawTimeline steps={processSteps} />
         </div>
-        <p className="mt-10 pl-10 text-sm text-body/70">{note}</p>
+        {note && <p className="mt-10 pl-10 text-sm text-body/70">{note}</p>}
       </div>
     </section>
   );

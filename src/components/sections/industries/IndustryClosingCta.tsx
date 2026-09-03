@@ -24,10 +24,13 @@ export function IndustryClosingCta({
           Tell us about your product and target markets — we&apos;ll tell you honestly what it
           takes to compete internationally in this category.
         </p>
-        <div className="mt-9">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Button href="/contact?intent=proposal">
             {ctaLabel}
             <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+          <Button href="/contact?intent=proposal" variant="secondary">
+            Build My Buyer Pipeline
           </Button>
         </div>
       </div>

@@ -1,16 +1,37 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { MaskedHeading } from "@/components/animation/MaskedHeading";
 import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
+import { DrawTimeline } from "@/components/animation/DrawTimeline";
 import { FooterSocialIcons } from "@/components/layout/Footer/FooterSocialIcons";
 import { LeadForm } from "@/components/forms/LeadForm";
+import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { contactInfo, socialLinks, siteMeta } from "@/content/site";
 
+const whatHappensNextSteps = [
+  {
+    title: "Discovery",
+    description: "understand your product, export footprint and commercial goals.",
+  },
+  {
+    title: "Fit assessment",
+    description: "identify the stage where ExportGTM can create the most value.",
+  },
+  {
+    title: "Recommendation",
+    description: "define the next practical action and scope.",
+  },
+  {
+    title: "Execution",
+    description: "move from market evidence to buyers, partners and pipeline.",
+  },
+];
+
 export const metadata: Metadata = {
-  title: { absolute: "Contact ExportGTM | Schedule a Strategy Call or Request a Proposal" },
+  title: { absolute: "Contact ExportGTM | International GTM Experts" },
   description:
-    "Talk to ExportGTM about export market selection, buyer development, or export sales support. Schedule a strategy call or request a tailored proposal.",
+    "Talk to ExportGTM about international market selection, buyer acquisition, distributor development or export sales execution.",
   alternates: { canonical: "/contact" },
 };
 
@@ -36,18 +57,32 @@ export default function ContactPage() {
           <MaskedHeading
             as="h1"
             variant="hero"
-            text="Let's Talk About Where You're Exporting Next"
+            text="Let's Build Your Next International Revenue Market."
             className="mt-4 font-display text-3xl font-semibold leading-[1.1] text-heading md:text-5xl"
           />
           <p className="mt-6 text-base text-body md:text-lg">
-            Tell us about your product and target markets — we&apos;ll respond within{" "}
-            <strong className="text-heading">two business days</strong> with next steps, whether
-            that&apos;s a strategy call or a scoped proposal. No pressure, no generic pitch: if
-            we&apos;re not the right fit, we&apos;ll tell you.
+            Tell us what you manufacture, where you sell today and where you want to grow. We
+            will help determine whether the right next step is market selection, international
+            GTM strategy, buyer acquisition, distributor development or sales execution.
           </p>
+          <div className="mt-8">
+            <Button href="#contact-form">
+              Talk to an International GTM Expert
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-14 max-w-2xl">
+          <div className="premium-card p-8">
+            <h2 className="font-display text-lg font-semibold text-heading">What Happens Next</h2>
+            <div className="mt-8">
+              <DrawTimeline steps={whatHappensNextSteps} />
+            </div>
+          </div>
+        </div>
+
+        <div id="contact-form" className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="premium-card p-6 sm:p-10">
             <LeadForm />
           </div>

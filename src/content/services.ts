@@ -28,238 +28,466 @@ export interface ServiceContent {
 
 export const processSteps = [
   {
-    title: "Discovery Call",
-    description: "We learn your product, capacity, current markets, and export readiness.",
+    title: "Assess",
+    description: "Assess your product, capacity, export readiness and current international footprint.",
   },
   {
-    title: "Scoping & Data Gathering",
-    description:
-      "We define the exact question to answer and gather the trade data and requirements that matter.",
+    title: "Select",
+    description: "Select the regions and market segments with the strongest commercial fit.",
   },
   {
-    title: "Analysis / Sourcing",
-    description:
-      "We rank markets, or source and vet buyers, or build the pricing and deal strategy — depending on the engagement.",
+    title: "Design",
+    description: "Design the ICP, positioning, route to market and sales motion.",
   },
   {
-    title: "Delivery & Review",
-    description: "We hand over a clear, decision-ready deliverable and walk you through it.",
+    title: "Activate",
+    description: "Activate buyer and distributor acquisition.",
   },
   {
-    title: "Ongoing Support",
-    description:
-      "We stay with you as introductions turn into conversations and conversations turn into orders.",
+    title: "Scale",
+    description: "Scale only after the market, message and sales motion show evidence of traction.",
   },
 ];
+
+const whoThisIsFor = {
+  heading: "Who This Is For",
+  body: "Indian B2B manufacturers and industrial companies with meaningful order values, technical products, multi-stakeholder buying processes or distributor-led routes to market.",
+};
 
 export const exportMarketSelection: ServiceContent = {
   slug: "export-market-selection",
   name: "Export Market Selection",
-  metaTitle: "Export Market Selection Services for Indian Exporters | ExportGTM",
+  metaTitle: "Export Market Selection Services | ExportGTM",
   metaDescription:
-    "Identify the best overseas markets for your product with data-backed demand, competition, and regulatory analysis. Built for Indian manufacturers ready to export.",
+    "Find the best export markets for your product using demand, buyer accessibility, competition, channel opportunity and entry-difficulty analysis.",
   eyebrow: "EXPORT MARKET SELECTION",
-  h1: "Export Market Selection: Find the Right Countries to Export To — Before You Spend a Rupee on Entry",
+  h1: "Choose Your Next Export Market With Evidence—Not Guesswork.",
   intro:
-    "Choosing the wrong export market is the single most expensive mistake an Indian exporter can make. You pour months into a country with thin demand, brutal local competition, or a certification wall your product can't clear — and by the time you find out, the budget's gone. Our Export Market Selection service replaces guesswork with a structured, data-backed process, so you enter markets with real demand, manageable competition, and a regulatory environment your product can actually meet.",
+    "Choosing an export market should not start with \"Which country is growing fastest?\" It should start with a harder question: \"Where is there a realistic opportunity for our specific product, at our price point, with buyers we can actually reach?\"\n\nExportGTM helps Indian manufacturers and industrial B2B companies screen, compare and prioritize international markets before they commit sales capacity, certifications, travel or distributor investment.",
   covers: [
     {
-      title: "Demand & Opportunity Sizing",
+      title: "Market Screening",
       description:
-        "Import volumes, growth trends, and demand signals for your product category across candidate countries, so you're chasing markets that are actually buying and growing, not just large on paper.",
+        "We evaluate candidate markets against your product category, target industries, demand signals and commercial constraints.",
     },
     {
-      title: "Competitive Landscape Mapping",
+      title: "Demand & Opportunity Assessment",
       description:
-        "Who's already selling there: local producers, other Indian exporters, and established international suppliers — and where the realistic gap is for you.",
+        "We look beyond total market size to identify the buyer segments and applications your current product, capacity and certifications can realistically serve.",
     },
     {
-      title: "Regulatory & Compliance Screening",
+      title: "Competitive Landscape",
       description:
-        "The certification, labelling, duty, and documentation requirements that shape how hard, slow, and expensive entry will be for your specific product.",
+        "We map the suppliers you will actually compete with, including established regional players, international suppliers and other Indian exporters.",
     },
     {
-      title: "Market Prioritization Scorecard",
+      title: "Buyer Accessibility",
       description:
-        "A ranked shortlist of markets weighted by opportunity size, entry difficulty, and speed to first sale — with the reasoning behind every score, not just a list of country names.",
+        "A large market is not useful if the buyers are difficult to reach. We assess buyer concentration, procurement structure and practical routes to engagement.",
+    },
+    {
+      title: "Channel Opportunity",
+      description:
+        "We evaluate whether the market is better suited to direct sales, distributors, agents or a hybrid model.",
+    },
+    {
+      title: "Entry Difficulty",
+      description:
+        "Certification, regulatory, localization and competitive friction are included in the decision rather than discovered late.",
+    },
+    {
+      title: "Market Prioritization",
+      description:
+        "You receive a practical sequence: where to focus first, what to prepare next and what to deprioritize.",
     },
   ],
-  framework: {
-    heading: "Our Framework",
-    body: "We score each candidate market across four weighted dimensions — demand, competitive intensity, regulatory complexity, and route-to-market feasibility — and hand you a ranked shortlist with the reasoning behind every score. You don't get a vague \"you should try Europe.\" You get \"here are your top three markets, in order, and exactly why each one beat the others.\"",
-  },
-  processNote:
-    "A typical initial engagement runs 4–8 weeks to the first deliverable, varying by product-category complexity and the number of markets screened.",
+  framework: whoThisIsFor,
+  processNote: "",
   faqs: [
     {
-      question: "How many markets do you evaluate per engagement?",
+      question: "Which region should we prioritize first?",
       answer:
-        "Typically 6–10 candidate markets are screened, then narrowed to a ranked shortlist of 3–5 for deeper analysis.",
+        "It depends on your product fit, demand signals, buyer accessibility and entry difficulty — Market Prioritization gives you a ranked sequence rather than a single guess.",
     },
     {
-      question: "Do you work with any product category?",
+      question: "Are there enough buyers for our exact product?",
       answer:
-        "We work primarily with manufactured goods, industrial products, and specialty categories where export documentation and compliance genuinely matter. Talk to us about your specific product.",
+        "That's what the Demand & Opportunity Assessment answers — we look beyond total market size to the buyer segments and applications your current product, capacity and certifications can realistically serve.",
     },
     {
-      question: "How long does market selection take?",
+      question: "Should we sell direct or through distributors?",
       answer:
-        "A standard engagement runs 3–5 weeks from kickoff to final shortlist, depending on category complexity.",
+        "We evaluate this directly under Channel Opportunity — whether the market is better suited to direct sales, distributors, agents or a hybrid model.",
     },
     {
-      question: "What if we already have a target market in mind?",
+      question: "Who are the actual decision-makers?",
       answer:
-        "We can run a focused validation study on your chosen market instead of a broad multi-country screen — confirming (or challenging) your instinct with real data before you commit.",
+        "Buyer Accessibility assesses buyer concentration and procurement structure, so you know who you'd actually need to reach in each candidate market before committing resources.",
     },
     {
-      question: "Do you help with the regulatory approvals themselves?",
+      question: "How do we create qualified international meetings?",
       answer:
-        "We flag the requirements and connect you to certification/compliance specialists; we don't file approvals directly.",
+        "Market Selection identifies where the opportunity is; International Buyer Acquisition and International Sales Execution then turn that into qualified meetings.",
+    },
+    {
+      question: "How do we validate demand before building a local team?",
+      answer:
+        "Market Screening and Demand & Opportunity Assessment are designed to validate real demand and buyer accessibility before you commit sales capacity, certifications, travel or distributor investment.",
     },
   ],
   proofNote:
     "The Industrial Belt Manufacturer engagement — buyer and market research at scale — is a strong fit for what this service delivers.",
-  ctaLabel: "Schedule a Strategy Call",
+  ctaLabel: "Build My International GTM",
   ctaHref: "/contact?intent=strategy-call",
 };
 
-export const buyerDevelopment: ServiceContent = {
-  slug: "buyer-development",
-  name: "Buyer Development",
-  metaTitle: "Overseas Buyer & Distributor Development for Indian Exporters | ExportGTM",
+export const internationalGtmStrategy: ServiceContent = {
+  slug: "international-gtm-strategy",
+  name: "International GTM Strategy",
+  metaTitle: "International GTM Strategy for Indian Manufacturers | ExportGTM",
   metaDescription:
-    "We identify and connect you with verified international buyers, distributors, and importers actively sourcing your product. Real introductions, not lead lists.",
-  eyebrow: "BUYER DEVELOPMENT",
-  h1: "Buyer Development: Get in Front of Real Overseas Buyers, Distributors & Importers",
+    "Build an international go-to-market strategy around your target region, ICP, buyer behavior, pricing, channel model and sales motion.",
+  eyebrow: "INTERNATIONAL GTM STRATEGY",
+  h1: "Build an International GTM Strategy Around How Buyers Actually Buy.",
   intro:
-    "Market research tells you where to sell. Buyer Development gets you in front of the people who will actually buy. Anyone can hand you a spreadsheet of company names scraped off a directory. We do the opposite: we identify, vet, and introduce you to distributors, importers, and B2B buyers in your target markets who are actively sourcing products like yours — so every introduction is a real conversation with a real buyer, not a cold email into the void.",
+    "Your domestic sales playbook cannot simply be translated into another market. Industrial buyers evaluate suppliers differently across regions. Procurement processes, technical requirements, pricing expectations, partner models and trust-building cycles can all change.\n\nExportGTM builds a practical international GTM strategy that connects market insight directly to buyer acquisition and sales execution.",
   covers: [
     {
-      title: "Buyer & Distributor Identification",
+      title: "International ICP",
       description:
-        "Targeted sourcing of importers, distributors, and B2B buyers matched to your product category and target country, using trade data and industry channels rather than generic lists.",
+        "Define the companies, applications, buyer roles and commercial characteristics that make an account a strong fit.",
     },
     {
-      title: "Vetting & Qualification",
+      title: "Segment Prioritization",
       description:
-        "We verify buyer legitimacy, purchasing capacity, and category fit before any introduction is made, so your time only goes to buyers worth talking to.",
+        "Rank target segments by reachability, deal potential, competition and likely sales-cycle complexity.",
     },
     {
-      title: "Outreach & Introduction",
+      title: "Positioning",
       description:
-        "Structured outreach on your behalf, culminating in warm introductions and first conversations you can actually build on.",
+        "Build a region-relevant value proposition that addresses quality, certification, delivery, support, total cost and competitive alternatives.",
     },
     {
-      title: "Pipeline Tracking",
+      title: "Pricing & Commercial Model",
       description:
-        "A live view of every buyer contacted, what stage they're at, and the next step — so no opportunity quietly slips through the cracks.",
+        "Consider landed economics, channel margins, Incoterms and buyer expectations without treating domestic pricing as a global price list.",
+    },
+    {
+      title: "Route to Market",
+      description:
+        "Choose direct sales, distributor/agent-led entry or a hybrid model based on product complexity and buyer access.",
+    },
+    {
+      title: "Launch Plan",
+      description:
+        "Translate strategy into target accounts, campaigns, channel actions, milestones and reporting.",
+    },
+    {
+      title: "Sales Motion",
+      description:
+        "Design the sales process around the reality of industrial B2B deal cycles—from first contact to technical evaluation, quotation and commercial closure.",
     },
   ],
-  framework: {
-    heading: "Our Framework",
-    body: "We combine trade-data sourcing (import records, distributor directories, industry associations, trade-show exhibitor lists) with direct outreach and qualification calls. By the time an introduction reaches you, that buyer has already confirmed interest and fit. You spend your energy on live opportunities, not on chasing.",
-  },
-  processNote: "Typical initial engagement 4–8 weeks, varying by category and market size.",
+  framework: whoThisIsFor,
+  processNote: "",
   faqs: [
     {
-      question: "How many buyer introductions can we expect?",
+      question: "Which region should we prioritize first?",
       answer:
-        "This depends on category and market size; we set a specific target range during scoping before the engagement starts, so expectations are clear on both sides.",
+        "Segment Prioritization ranks target segments by reachability, deal potential, competition and likely sales-cycle complexity once a region has been shortlisted through Export Market Selection.",
     },
     {
-      question: "How do you verify a buyer is legitimate?",
+      question: "Are there enough buyers for our exact product?",
       answer:
-        "Business registration checks, purchase-history/import-record review where available, and a qualification call before any introduction is made.",
+        "That's confirmed upstream in Market Selection and Buyer Acquisition; here we turn a validated segment into an International ICP and a Route to Market built around how those buyers actually purchase.",
     },
     {
-      question: "Do you only work with distributors, or direct buyers too?",
+      question: "Should we sell direct or through distributors?",
       answer:
-        "Both — the right mix depends on your product, the target country's route-to-market norms, and your own export readiness.",
+        "Route to Market is decided here directly — direct sales, distributor/agent-led entry or a hybrid model, based on your product's complexity and buyer access.",
     },
     {
-      question: "What happens after an introduction is made?",
+      question: "Who are the actual decision-makers?",
       answer:
-        "You take the commercial conversation forward, with our support. See Export Sales for hands-on negotiation and closing help.",
+        "Positioning and the Sales Motion are built around the buying committee identified in your International ICP, not a single generic contact.",
     },
     {
-      question: "Can you focus on one specific country?",
+      question: "How do we create qualified international meetings?",
       answer:
-        "Yes — Buyer Development can run as a single-country deep effort or across multiple markets in parallel.",
+        "The Launch Plan translates strategy into target accounts, campaigns, channel actions, milestones and reporting — the first commercial campaigns that create those meetings.",
+    },
+    {
+      question: "How do we validate demand before building a local team?",
+      answer:
+        "Pricing & Commercial Model and Route to Market are built around landed economics and buyer expectations, so you validate the commercial case before adding fixed local investment.",
+    },
+  ],
+  proofNote:
+    "Our honest proof pattern applies here: the Industrial Belt Manufacturer engagement shows the same disciplined, hands-on approach we bring to GTM strategy.",
+  ctaLabel: "Build My International GTM",
+  ctaHref: "/contact?intent=strategy-call",
+};
+
+export const internationalBuyerAcquisition: ServiceContent = {
+  slug: "international-buyer-acquisition",
+  name: "International Buyer Acquisition",
+  metaTitle: "International Buyer Acquisition for Indian Manufacturers | ExportGTM",
+  metaDescription:
+    "Find and reach qualified international buyers with target-account mapping, decision-maker research, outbound and opportunity development.",
+  eyebrow: "INTERNATIONAL BUYER ACQUISITION",
+  h1: "Find the International Buyers Most Likely to Buy What You Build.",
+  intro:
+    "International buyer acquisition is not a database exercise. A list of importers is not a pipeline.\n\nExportGTM builds a focused target-account universe around your product, target region and ideal customer profile, then uses buyer research and multichannel outreach to create qualified commercial conversations.",
+  covers: [
+    {
+      title: "Target-Account Mapping",
+      description:
+        "Identify companies by industry, region, company size, application and buying relevance.",
+    },
+    {
+      title: "Buyer & Procurement Research",
+      description:
+        "Understand what each account buys, who influences the decision, how procurement works and what objections are likely.",
+    },
+    {
+      title: "Decision-Maker Identification",
+      description:
+        "Find relevant procurement, sourcing, engineering, operations, commercial and business leaders rather than generic inboxes.",
+    },
+    {
+      title: "Multichannel Outreach",
+      description:
+        "Coordinate email, phone, LinkedIn and relevant event-led outreach with region-specific messaging.",
+    },
+    {
+      title: "Qualification",
+      description:
+        "Prioritize conversations where there is genuine product fit, buying authority and a realistic commercial need.",
+    },
+    {
+      title: "Opportunity Development",
+      description:
+        "Support follow-up, objection handling, quotation progression and CRM visibility so meetings do not disappear after the first call.",
+    },
+    {
+      title: "Pipeline Reporting",
+      description:
+        "Track accounts contacted, responses, meetings, qualified opportunities and pipeline—not activity volume alone.",
+    },
+  ],
+  framework: whoThisIsFor,
+  processNote: "",
+  faqs: [
+    {
+      question: "Which region should we prioritize first?",
+      answer:
+        "We build the target-account universe around whichever region Export Market Selection has already prioritized, rather than running generic outreach everywhere at once.",
+    },
+    {
+      question: "Are there enough buyers for our exact product?",
+      answer:
+        "Target-Account Mapping and Buyer & Procurement Research answer this directly, identifying companies by industry, region, size, application and buying relevance before any outreach begins.",
+    },
+    {
+      question: "Should we sell direct or through distributors?",
+      answer:
+        "This service focuses on direct buyer acquisition; where a distributor-led route makes more sense, see Overseas Distributor Identification, and we can run both in parallel.",
+    },
+    {
+      question: "Who are the actual decision-makers?",
+      answer:
+        "Decision-Maker Identification finds the relevant procurement, sourcing, engineering, operations, commercial and business leaders — not generic inboxes.",
+    },
+    {
+      question: "How do we create qualified international meetings?",
+      answer:
+        "Multichannel outreach across email, phone, LinkedIn and relevant events, combined with Qualification before any introduction, is what turns a contact list into qualified conversations.",
+    },
+    {
+      question: "How do we validate demand before building a local team?",
+      answer:
+        "Opportunity Development and Pipeline Reporting track accounts contacted, responses, meetings and qualified opportunities, giving you real evidence before you commit to local hires.",
     },
   ],
   proofNote:
     "The Industrial Belt Manufacturer engagement — 120+ qualified importers identified — is an excellent, truthful fit for this service.",
-  ctaLabel: "Request a Proposal",
+  ctaLabel: "Build My International GTM",
   ctaHref: "/contact?intent=proposal",
 };
 
-export const exportSales: ServiceContent = {
-  slug: "export-sales",
-  name: "Export Sales",
-  metaTitle: "Export Sales Support for Indian Manufacturers | Close International Deals — ExportGTM",
+export const overseasDistributorIdentification: ServiceContent = {
+  slug: "overseas-distributor-identification",
+  name: "Overseas Distributor Identification",
+  metaTitle: "Find Overseas Distributors & Channel Partners | ExportGTM",
   metaDescription:
-    "Hands-on support from first buyer conversation to signed export order — pricing, negotiation, documentation, and deal closure.",
-  eyebrow: "EXPORT SALES",
-  h1: "Export Sales: From First Conversation to Signed Order",
+    "Identify, qualify and develop overseas distributors and channel partners for industrial and B2B products.",
+  eyebrow: "OVERSEAS DISTRIBUTOR IDENTIFICATION",
+  h1: "Find Overseas Distributors Who Can Actually Sell, Support and Grow Your Product.",
   intro:
-    "Getting a buyer's attention is only half the job. The other half — the half that actually generates revenue — is pricing the deal right, negotiating terms, getting the documentation clean, and closing. That's where most exporters stall: a promising buyer goes quiet, a deal sits \"almost done\" for months, and no one knows why. Export Sales is hands-on support through exactly that stretch, so qualified buyer conversations turn into signed export orders.",
+    "The wrong distributor can cost more than no distributor. A partner without technical capability, customer access or commitment can consume a territory while creating the illusion of market presence.\n\nExportGTM maps and qualifies potential distributors, agents and channel partners around the commercial requirements of your product and target region.",
   covers: [
     {
-      title: "Export Pricing Strategy",
+      title: "Distributor Mapping",
       description:
-        "Landed-cost modelling, Incoterms selection, and competitive pricing tailored to each target market, so your quote wins on value without quietly killing your margin.",
+        "Build a region-specific universe of potential partners by product category, industry and territory.",
     },
     {
-      title: "Negotiation Support",
+      title: "Territory Analysis",
       description:
-        "Deal-structuring and negotiation guidance through payment terms, order volumes, and contract terms — with someone in your corner who has done it before.",
+        "Understand where partner coverage is strong and where complementary coverage may be required.",
     },
     {
-      title: "Documentation & Compliance",
+      title: "Partner Qualification",
       description:
-        "Guidance on export documentation, letters of credit, and shipment paperwork, so deals don't stall at the finish line over a missing form.",
+        "Evaluate product conflicts, customer overlap, sales capability, technical depth and relevant market experience.",
     },
     {
-      title: "Deal Closure",
+      title: "Capability Assessment",
       description:
-        "Structured follow-up and objection-handling to move signed-but-stalled deals across the line.",
+        "Review technical sales, service support, warehousing/logistics where relevant and commercial capacity.",
+    },
+    {
+      title: "Partner Outreach",
+      description: "Engage potential partners and qualify genuine interest before introductions.",
+    },
+    {
+      title: "Due Diligence Support",
+      description:
+        "Structure reference checks, business verification and red-flag review before commitment.",
+    },
+    {
+      title: "Onboarding Support",
+      description:
+        "Coordinate early training, commercial alignment and relationship management after selection.",
     },
   ],
-  framework: {
-    heading: "Our Framework",
-    body: "We work the deal the way an experienced export sales head would: get the pricing and terms right up front, keep the buyer engaged with structured follow-up, surface the real blocker early (is it price, terms, or trust?), and handle it directly — instead of letting a good opportunity die of silence.",
-  },
-  differentiator: {
-    heading: "How This Differs From Buyer Development",
-    body: "Buyer Development answers \"who do we sell to?\" — Export Sales answers \"how do we actually close them?\" Many clients run both in sequence: introductions first, then hands-on sales support once real conversations are underway.",
-  },
-  processNote: "Typical initial engagement 4–8 weeks, varying by scope.",
+  framework: whoThisIsFor,
+  processNote: "",
   faqs: [
     {
-      question: "How is Export Sales different from Buyer Development?",
+      question: "Which region should we prioritize first?",
       answer:
-        "Buyer Development gets you the introduction and first conversation; Export Sales takes that conversation through pricing, negotiation, and documentation to a signed order.",
+        "Distributor Mapping builds a region-specific universe of potential partners once Export Market Selection has prioritized where to focus.",
     },
     {
-      question: "Do you handle the actual export documentation and shipping?",
+      question: "Are there enough buyers for our exact product?",
       answer:
-        "We guide you through requirements and flag what's needed; execution (freight forwarding, customs filing) stays with your logistics partners.",
+        "Territory Analysis shows where partner coverage is strong and where complementary coverage may be required, which tells you whether a distributor route can reach enough of the market.",
     },
     {
-      question: "Can you support negotiations directly, or only advise?",
+      question: "Should we sell direct or through distributors?",
       answer:
-        "Both models are available depending on the engagement — advisory support, or direct involvement in calls, scoped upfront.",
+        "This service is built specifically for the distributor-led route — Partner Qualification and Capability Assessment tell you whether a distributor route beats going direct for your product.",
     },
     {
-      question: "What if a deal stalls after several months?",
+      question: "Who are the actual decision-makers?",
       answer:
-        "We run structured re-engagement outreach and pinpoint the specific blocker — pricing, terms, or trust — before deciding the next move.",
+        "Partner Outreach engages potential partners and qualifies genuine interest at the decision-making level before any introduction is made to you.",
+    },
+    {
+      question: "How do we create qualified international meetings?",
+      answer:
+        "Due Diligence Support structures reference checks and business verification before commitment, so the meetings that reach you are with partners worth talking to.",
+    },
+    {
+      question: "How do we validate demand before building a local team?",
+      answer:
+        "A qualified distributor is itself a way to validate and serve a market without building a local team — Capability Assessment confirms they can actually sell, support and grow your product first.",
     },
   ],
   proofNote:
-    "Our honest proof pattern applies here: the Industrial Belt Manufacturer engagement shows the same disciplined, hands-on approach we bring to closing.",
-  ctaLabel: "Schedule a Strategy Call",
+    "Our honest proof pattern applies here: the Industrial Belt Manufacturer engagement shows the same rigor we bring to partner qualification.",
+  ctaLabel: "Build My International GTM",
+  ctaHref: "/contact?intent=proposal",
+};
+
+export const internationalSalesExecution: ServiceContent = {
+  slug: "international-sales-execution",
+  name: "International Sales Execution",
+  metaTitle: "International Sales Execution for Indian Manufacturers | ExportGTM",
+  metaDescription:
+    "Launch and grow international sales with buyer outreach, account development, sales representation, pipeline management and reporting.",
+  eyebrow: "INTERNATIONAL SALES EXECUTION",
+  h1: "Enter New Regions Without Building a Full Overseas Sales Team on Day One.",
+  intro:
+    "A market strategy is only useful when somebody executes it. ExportGTM provides international sales execution for Indian B2B companies that want market presence and pipeline without immediately building a full local team.\n\nWe can support the launch, buyer outreach, account development and channel activity needed to validate a market before larger fixed investment.",
+  covers: [
+    {
+      title: "Market Launch",
+      description:
+        "Turn the GTM plan into coordinated commercial activity, messaging and first-wave account outreach.",
+    },
+    {
+      title: "Sales Representation",
+      description:
+        "Support meetings, industry interactions and buyer conversations where local presence improves trust and responsiveness.",
+    },
+    {
+      title: "Outbound Execution",
+      description: "Run ongoing prospecting, discovery, qualification and opportunity progression.",
+    },
+    {
+      title: "Pipeline Generation",
+      description: "Maintain defined stages, next actions and commercial visibility across active opportunities.",
+    },
+    {
+      title: "Account Development",
+      description: "Keep direct accounts and distributor relationships active after the first interaction or order.",
+    },
+    {
+      title: "Reporting",
+      description: "Provide structured visibility into meetings, opportunities, partner activity and agreed commercial targets.",
+    },
+    {
+      title: "Scale Decision",
+      description:
+        "Use market evidence to decide when to add local hires, entities, inventory or deeper channel investment.",
+    },
+  ],
+  framework: whoThisIsFor,
+  processNote: "",
+  faqs: [
+    {
+      question: "Which region should we prioritize first?",
+      answer:
+        "Market Launch turns the GTM plan into coordinated commercial activity for whichever region Export Market Selection and International GTM Strategy have already prioritized.",
+    },
+    {
+      question: "Are there enough buyers for our exact product?",
+      answer:
+        "Outbound Execution and Pipeline Generation give you a running, evidence-based answer through ongoing prospecting, discovery and qualification rather than a one-time estimate.",
+    },
+    {
+      question: "Should we sell direct or through distributors?",
+      answer:
+        "Account Development keeps both direct accounts and distributor relationships active after the first interaction, so the two routes aren't mutually exclusive here.",
+    },
+    {
+      question: "Who are the actual decision-makers?",
+      answer:
+        "Sales Representation puts the right person in front of decision-makers for meetings and industry interactions where local presence improves trust and responsiveness.",
+    },
+    {
+      question: "How do we create qualified international meetings?",
+      answer:
+        "That is the direct output of Market Launch and Outbound Execution — coordinated first-wave account outreach followed by ongoing prospecting and qualification.",
+    },
+    {
+      question: "How do we validate demand before building a local team?",
+      answer:
+        "Reporting provides structured visibility into meetings, opportunities, partner activity and agreed commercial targets — the evidence behind the Scale Decision on local hires, entities or inventory.",
+    },
+  ],
+  proofNote:
+    "Our honest proof pattern applies here: the Industrial Belt Manufacturer engagement shows the same disciplined, hands-on approach we bring to launch and execution.",
+  ctaLabel: "Build My International GTM",
   ctaHref: "/contact?intent=strategy-call",
 };
 
-export const services: ServiceContent[] = [exportMarketSelection, buyerDevelopment, exportSales];
+export const services: ServiceContent[] = [
+  exportMarketSelection,
+  internationalGtmStrategy,
+  internationalBuyerAcquisition,
+  overseasDistributorIdentification,
+  internationalSalesExecution,
+];
