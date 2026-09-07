@@ -56,7 +56,7 @@ export const primaryNav: NavItem[] = [
 
 export const navCta = {
   label: "Schedule a Strategy Call",
-  href: "/contact?intent=strategy-call",
+  href: "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1Fq49IiWrB2ZS85tokKUW_Oi3rFPPiUUDj_5A52HiZXbANmo6XOVlvIPh_cxtjQOrwFFqvKHX3",
 };
 
 export const secondaryCta = {
@@ -99,7 +99,7 @@ export const footerColumns: FooterColumn[] = [
 
 export const contactInfo: ContactInfo = {
   email: "hello@motm.tech",
-  phones: ["+91 99091 79802", "+91 77981 11017"],
+  phones: ["+91 8885831688"],
   address:
     "Beside Mahindra Showroom, First Floor, Reality Warehousing Pvt Ltd, Gat No.-1337/1, Pune-Nagar Road, Wagholi, Pune – 412207",
 };

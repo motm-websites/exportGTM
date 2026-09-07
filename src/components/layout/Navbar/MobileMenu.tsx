@@ -14,7 +14,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: EASE }}
-          className="fixed inset-0 z-50 flex flex-col bg-[#0E0E0E]/98 backdrop-blur-xl md:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-[#0E0E0E]/98 backdrop-blur-xl xl:hidden"
         >
           <div className="flex flex-1 flex-col justify-center gap-2 px-8">
             {primaryNav.map((item, i) => {
@@ -42,6 +42,8 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           <div className="px-8 pb-10">
             <Link
               href={navCta.href}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={onClose}
               className="flex min-h-[52px] w-full items-center justify-center rounded-full text-sm font-semibold text-white"
               style={{ backgroundImage: "var(--gradient-accent)" }}
