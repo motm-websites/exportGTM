@@ -45,12 +45,100 @@ export const primaryNav: NavItem[] = [
       },
     ],
   },
-  { label: "Regions", href: "/regions" },
-  { label: "Industries", href: "/industries" },
+  {
+    label: "Regions",
+    href: "/regions",
+    dropdown: [
+      {
+        label: "Middle East & GCC",
+        href: "/regions/middle-east-gcc",
+        description: "Industrial projects, infrastructure, energy, MRO, machinery and regional distribution.",
+      },
+      {
+        label: "Europe",
+        href: "/regions/europe",
+        description: "Engineering, precision components, industrial equipment, OEM and quality-led procurement.",
+      },
+      {
+        label: "North America",
+        href: "/regions/north-america",
+        description: "Industrial supply-chain diversification, specialized manufacturing and engineering products.",
+      },
+      {
+        label: "Southeast Asia",
+        href: "/regions/southeast-asia",
+        description: "Industrial supply chains, machinery, components and regional manufacturing ecosystems.",
+      },
+      {
+        label: "Asia-Pacific",
+        href: "/regions/asia-pacific",
+        description: "Industrial procurement, technology and specialized B2B opportunities across the region.",
+      },
+      {
+        label: "Africa",
+        href: "/regions/africa",
+        description: "Infrastructure, industrial equipment, energy, engineering and distributor-led development.",
+      },
+    ],
+  },
+  {
+    label: "Industries",
+    href: "/industries",
+    dropdown: [
+      {
+        label: "Manufacturing",
+        href: "/industries/manufacturing",
+        description: "Compare technical capability, quality evidence, cost and delivery reliability.",
+      },
+      {
+        label: "Engineering & Precision Components",
+        href: "/industries/engineering-precision-components",
+        description: "International buyer acquisition for engineering and precision-component manufacturers.",
+      },
+      {
+        label: "Machinery & Capital Equipment",
+        href: "/industries/machinery-capital-equipment",
+        description: "Build international demand through market selection, targeting and channel development.",
+      },
+      {
+        label: "Industrial Automation & Electrical",
+        href: "/industries/industrial-automation-electrical",
+        description: "Enter priority regions with the right ICP, partners and buyer strategy.",
+      },
+      {
+        label: "Pumps, Valves & Fluid Handling",
+        href: "/industries/pumps-valves-fluid-handling",
+        description: "International buyer and distributor pipelines for pumps, valves and compressors.",
+      },
+      {
+        label: "Packaging & Process Equipment",
+        href: "/industries/packaging-process-equipment",
+        description: "Find overseas buyers and channel partners for packaging and process equipment.",
+      },
+    ],
+  },
   { label: "Market Selector", href: "/market-selector" },
-  { label: "Intelligence", href: "/intelligence" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "About Us", href: "/about" },
+  {
+    label: "About Us",
+    href: "/about",
+    dropdown: [
+      {
+        label: "Intelligence",
+        href: "/intelligence",
+        description: "Demand, regulation and buyer data by country and industry.",
+      },
+      {
+        label: "Case Studies",
+        href: "/case-studies",
+        description: "Real results from Indian companies we've helped go global.",
+      },
+      {
+        label: "Contact",
+        href: "/contact",
+        description: "Talk to an international GTM expert.",
+      },
+    ],
+  },
   { label: "Blog", href: "/blog" },
 ];
 

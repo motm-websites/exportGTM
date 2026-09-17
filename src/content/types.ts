@@ -32,12 +32,14 @@ export interface TrustStatement {
   title: string;
   description: string;
   iconName: string;
+  image: string;
 }
 
 export interface ServiceCardData {
   title: string;
   href: string;
   description: string;
+  image: string;
 }
 
 export interface ProcessStep {

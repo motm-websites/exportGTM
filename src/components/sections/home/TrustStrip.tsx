@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Route, Building2, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Marquee } from "@/components/animation/Marquee";
 import { Card } from "@/components/ui/Card";
@@ -15,17 +16,30 @@ export function TrustStrip() {
             const Icon = icons[s.iconName] ?? Route;
             return (
               <StaggerItem key={s.title}>
-                <Card className="h-full bg-white p-7">
-                  <div
-                    className="flex h-11 w-11 items-center justify-center rounded-xl"
-                    style={{ backgroundImage: "var(--gradient-accent)" }}
-                  >
-                    <Icon className="h-5 w-5 text-white" />
+                <Card className="relative h-full overflow-hidden bg-white p-7">
+                  <div className="pointer-events-none absolute inset-0" aria-hidden>
+                    <Image
+                      src={s.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 33vw, 100vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-white/85" />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold text-heading">
-                    {s.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-body">{s.description}</p>
+
+                  <div className="relative">
+                    <div
+                      className="flex h-11 w-11 items-center justify-center rounded-xl"
+                      style={{ backgroundImage: "var(--gradient-accent)" }}
+                    >
+                      <Icon className="h-5 w-5 text-white" />
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-semibold text-heading">
+                      {s.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-body">{s.description}</p>
+                  </div>
                 </Card>
               </StaggerItem>
             );

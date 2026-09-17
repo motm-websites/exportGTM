@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { spaceGrotesk, inter } from "./fonts";
 import { siteMeta, contactInfo, socialLinks } from "@/content/site";
 import { MotionPreferenceProvider } from "@/components/animation/MotionPreferenceProvider";
+import { ContactModalProvider } from "@/components/forms/ContactModalProvider";
 import { LenisProvider } from "@/components/animation/LenisProvider";
 import { RouteScrollReset } from "@/components/animation/RouteScrollReset";
 import { ScrollProgressBar } from "@/components/animation/ScrollProgressBar";
@@ -21,6 +22,9 @@ export const metadata: Metadata = {
   },
   description:
     "ExportGTM helps Indian manufacturers and exporters select the right overseas markets, find verified international buyers, and close export sales. Schedule a strategy call.",
+  icons: {
+    icon: "/images/favicon-motm.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -47,16 +51,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <MotionPreferenceProvider>
-          <LenisProvider>
-            <RouteScrollReset />
-            <ScrollProgressBar />
-            <GrainOverlay />
-            <CursorGlow />
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-            <PopupLeadForm />
-          </LenisProvider>
+          <ContactModalProvider>
+            <LenisProvider>
+              <RouteScrollReset />
+              <ScrollProgressBar />
+              <GrainOverlay />
+              <CursorGlow />
+              <Navbar />
+              <main>{children}</main>
+              <Footer />
+              <PopupLeadForm />
+            </LenisProvider>
+          </ContactModalProvider>
         </MotionPreferenceProvider>
       </body>
     </html>

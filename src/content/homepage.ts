@@ -30,17 +30,20 @@ export const trustStripContent: {
       description:
         "Market selection, GTM strategy, buyer acquisition, distributor identification and sales execution — combined so your team always knows what needs to happen next.",
       iconName: "Route",
+      image: "/images/trust/system-analytics.jpg",
     },
     {
       title: "Built for Complex B2B Sales",
       description:
         "Manufacturing, engineering, machinery, automation, fluid-handling, precision components, packaging, industrial services and B2B technology.",
       iconName: "Building2",
+      image: "/images/trust/factory-engineer.jpg",
     },
     {
       title: "Backed by MOTM Technologies.",
       description: "Powered by the B2B execution experience of the wider MOTM Group.",
       iconName: "ShieldCheck",
+      image: "/images/trust/cnc-precision.jpg",
     },
   ],
   marqueeIndustries: [
@@ -89,30 +92,35 @@ export const serviceOverviewContent: {
       href: "/services/export-market-selection",
       description:
         "Compare potential markets using product fit, demand signals, competitive intensity, buyer accessibility, channel opportunity and entry difficulty. Get a prioritized sequence instead of a long list of countries.",
+      image: "/images/services/export-market-selection.jpg",
     },
     {
       title: "International GTM Strategy",
       href: "/services/international-gtm-strategy",
       description:
         "Define the overseas ICP, target segments, positioning, pricing logic, route to market and first commercial campaigns around how buyers in the target region actually purchase.",
+      image: "/images/services/international-gtm-strategy.jpg",
     },
     {
       title: "International Buyer Acquisition",
       href: "/services/international-buyer-acquisition",
       description:
         "Build target-account lists, identify decision-makers, research buying signals and run structured outbound to create qualified international conversations.",
+      image: "/images/services/international-buyer-acquisition.jpg",
     },
     {
       title: "Overseas Distributor Identification",
       href: "/services/overseas-distributor-identification",
       description:
         "Map, qualify and engage distributors, agents and channel partners based on technical capability, customer fit, territory reach and commercial commitment—not just willingness to carry your product.",
+      image: "/images/services/overseas-distributor-identification.jpg",
     },
     {
       title: "International Sales Execution",
       href: "/services/international-sales-execution",
       description:
         "Launch the market, develop accounts, support distributor relationships, generate pipeline and maintain reporting without forcing you to build a complete overseas sales organization on day one.",
+      image: "/images/services/international-sales-execution.jpg",
     },
   ],
 };

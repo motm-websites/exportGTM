@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { MaskedHeading } from "@/components/animation/MaskedHeading";
 import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
-import { DrawTimeline } from "@/components/animation/DrawTimeline";
 import { Button } from "@/components/ui/Button";
-import { ProseBlock } from "@/components/sections/services/ProseBlock";
+import { AboutImageBlock } from "@/components/sections/about/AboutImageBlock";
 import { aboutContent } from "@/content/about";
 
 export const metadata: Metadata = {
@@ -37,32 +37,73 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ProseBlock
+      <AboutImageBlock
         heading={aboutContent.whatWeBelieve.heading}
         body={aboutContent.whatWeBelieve.body}
+        image="/images/about/trust-principle.jpg"
+        alt="Colleagues reviewing a printed report together, representing sourced and verified client evidence"
         tone="panel"
       />
 
-      <section className="px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-3xl">
-          <span className="eyebrow text-body/60">Process</span>
-          <MaskedHeading
-            as="h2"
-            text={aboutContent.processFramework.heading}
-            className="mt-3 font-display text-2xl font-semibold text-heading md:text-3xl"
+      <section className="relative overflow-hidden px-6 py-20 md:py-28">
+        <div className="pointer-events-none absolute inset-0" aria-hidden>
+          <Image
+            src="/images/about/operating-model.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
           />
-          <p className="mt-6 text-base leading-relaxed text-body md:text-lg">
-            {aboutContent.processFramework.intro}
-          </p>
-          <div className="mt-12">
-            <DrawTimeline steps={aboutContent.processFramework.steps} />
+          <div className="absolute inset-0 bg-background/85" />
+        </div>
+
+        <div className="relative mx-auto max-w-6xl">
+          <div className="max-w-3xl">
+            <span className="eyebrow text-body/60">Process</span>
+            <MaskedHeading
+              as="h2"
+              text={aboutContent.processFramework.heading}
+              className="mt-3 font-display text-2xl font-semibold text-heading md:text-3xl"
+            />
+            <p className="mt-6 text-base leading-relaxed text-body md:text-lg">
+              {aboutContent.processFramework.intro}
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5 lg:gap-6">
+            {aboutContent.processFramework.steps.map((step, i) => (
+              <div key={step.title} className="flex flex-col gap-3">
+                <div
+                  className="flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-semibold text-white"
+                  style={{ backgroundImage: "var(--gradient-accent)" }}
+                >
+                  {i + 1}
+                </div>
+                <h3 className="font-display text-base font-semibold text-heading">
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-body">{step.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <ProseBlock heading={aboutContent.team.heading} body={aboutContent.team.body} tone="panel" />
+      <AboutImageBlock
+        heading={aboutContent.team.heading}
+        body={aboutContent.team.body}
+        image="/images/about/who-we-work-with.jpg"
+        alt="Precision manufacturing press machines on an industrial factory floor"
+        tone="panel"
+      />
 
-      <ProseBlock heading={aboutContent.trackRecord.heading} body={aboutContent.trackRecord.body} />
+      <AboutImageBlock
+        heading={aboutContent.trackRecord.heading}
+        body={aboutContent.trackRecord.body}
+        image="/images/about/what-we-measure.jpg"
+        alt="Analyzing export pipeline and commercial metrics on a laptop"
+        flip
+      />
 
       <section className="relative overflow-hidden px-6 py-24 md:py-32">
         <DriftingOrbs variant="cta" />

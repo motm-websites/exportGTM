@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { MessageSquarePlus } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
-import { LeadForm } from "@/components/forms/LeadForm";
+import { PopupLeadFormFields } from "@/components/forms/PopupLeadFormFields";
 
 export function PopupLeadForm() {
   const [open, setOpen] = useState(false);
@@ -28,7 +28,7 @@ export function PopupLeadForm() {
           Tell us about your product and target markets — we&apos;ll respond within two business
           days.
         </p>
-        <LeadForm className="mt-8" />
+        <PopupLeadFormFields className="mt-8" />
       </Modal>
     </>
   );

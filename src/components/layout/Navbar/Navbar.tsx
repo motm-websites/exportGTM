@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { primaryNav, navCta, siteMeta } from "@/content/site";
 import { NavDropdown } from "./NavDropdown";
+import { NavLinkDropdown } from "./NavLinkDropdown";
 import { MobileMenu } from "./MobileMenu";
 
 export function Navbar() {
@@ -29,9 +30,30 @@ export function Navbar() {
             </span>
           </Link>
 
+          <div className="hidden shrink-0 items-center border-l border-black/10 pl-3 xl:flex">
+            <span className="whitespace-nowrap text-xs text-body/70">
+              A brand under{" "}
+              <a
+                href="https://www.motm.tech/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-heading transition-colors hover:text-accent"
+              >
+                MOTM Technologies
+              </a>
+            </span>
+          </div>
+
           <nav className="hidden items-center xl:flex">
             {primaryNav.map((item) =>
-              item.dropdown ? (
+              item.dropdown && item.href ? (
+                <NavLinkDropdown
+                  key={item.label}
+                  label={item.label}
+                  href={item.href}
+                  items={item.dropdown}
+                />
+              ) : item.dropdown ? (
                 <NavDropdown key={item.label} label={item.label} items={item.dropdown} />
               ) : (
                 <Link
@@ -66,15 +88,6 @@ export function Navbar() {
         </div>
       </header>
 
-      {mobileOpen && (
-        <button
-          onClick={() => setMobileOpen(false)}
-          aria-label="Close menu"
-          className="fixed right-6 top-6 z-[60] flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white xl:hidden"
-        >
-          <X className="h-6 w-6" />
-        </button>
-      )}
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
   );

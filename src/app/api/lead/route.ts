@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { resend } from "@/lib/resend";
 import { leadFormSchema } from "@/components/forms/LeadForm.schema";
+import { popupLeadFormSchema } from "@/components/forms/PopupLeadForm.schema";
 
 const TO_EMAIL = process.env.LEAD_EMAIL_TO ?? "hello@motm.tech";
 const FROM_EMAIL = process.env.LEAD_EMAIL_FROM ?? "ExportGTM Website <onboarding@resend.dev>";
@@ -16,7 +17,8 @@ function escapeHtml(value: string) {
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
-  const parsed = leadFormSchema.safeParse(body);
+  const fullParsed = leadFormSchema.safeParse(body);
+  const parsed = fullParsed.success ? fullParsed : popupLeadFormSchema.safeParse(body);
 
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
@@ -27,12 +29,14 @@ export async function POST(request: Request) {
   const rows: [string, string][] = [
     ["Name", values.name],
     ["Company", values.company],
-    ["Role", values.role],
+    ...("role" in values ? ([["Role", values.role]] as [string, string][]) : []),
     ["Email", values.email],
     ["Phone", values.phone],
     ["Industry", values.industry],
     ["Product Category", values.productCategory],
-    ["Current Export Regions", values.currentExportRegions || "—"],
+    ...("currentExportRegions" in values
+      ? ([["Current Export Regions", values.currentExportRegions || "—"]] as [string, string][])
+      : []),
     ["Target Region", values.targetRegion],
     ["Current Export Revenue Range", values.currentExportRevenueRange],
     ["Biggest International Growth Challenge", values.biggestGrowthChallenge],

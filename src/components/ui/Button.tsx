@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Magnetic } from "@/components/animation/Magnetic";
+import { useContactModal } from "@/components/forms/ContactModalProvider";
 import { cn } from "@/lib/utils";
 
 interface ButtonProps {
@@ -22,10 +25,21 @@ const variants = {
 };
 
 export function Button({ href, children, variant = "primary", className, onClick }: ButtonProps) {
+  const { openContactModal } = useContactModal();
+  const isContactCta = href.startsWith("/contact");
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isContactCta) {
+      e.preventDefault();
+      openContactModal();
+    }
+    onClick?.();
+  };
+
   const content = (
     <Link
       href={href}
-      onClick={onClick}
+      onClick={handleClick}
       className={cn(base, variants[variant], className)}
       style={variant === "primary" ? { backgroundImage: "var(--gradient-accent)" } : undefined}
     >

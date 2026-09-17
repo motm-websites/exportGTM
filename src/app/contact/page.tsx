@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { MaskedHeading } from "@/components/animation/MaskedHeading";
 import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
-import { DrawTimeline } from "@/components/animation/DrawTimeline";
 import { FooterSocialIcons } from "@/components/layout/Footer/FooterSocialIcons";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { Button } from "@/components/ui/Button";
@@ -73,11 +72,26 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="mt-14 max-w-2xl">
+        <div className="mt-14">
           <div className="premium-card p-8">
             <h2 className="font-display text-lg font-semibold text-heading">What Happens Next</h2>
-            <div className="mt-8">
-              <DrawTimeline steps={whatHappensNextSteps} />
+            <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
+              {whatHappensNextSteps.map((step, i) => (
+                <div key={step.title} className="flex gap-4">
+                  <div
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold text-white"
+                    style={{ backgroundImage: "var(--gradient-accent)" }}
+                  >
+                    {i + 1}
+                  </div>
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-heading">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-body">{step.description}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
