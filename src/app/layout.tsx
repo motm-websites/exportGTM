@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { spaceGrotesk, inter } from "./fonts";
 import { siteMeta, contactInfo, socialLinks } from "@/content/site";
 import { MotionPreferenceProvider } from "@/components/animation/MotionPreferenceProvider";
@@ -65,6 +66,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </ContactModalProvider>
         </MotionPreferenceProvider>
       </body>
+      <Script
+        src="https://www.googletagmanager.com/gtag/js?id=G-NHX8J5SRK9"
+        strategy="afterInteractive"
+      />
+      <Script id="google-analytics" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-NHX8J5SRK9');
+        `}
+      </Script>
     </html>
   );
 }
