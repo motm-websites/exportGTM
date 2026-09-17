@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://exportgtm.com/sitemap.xml
