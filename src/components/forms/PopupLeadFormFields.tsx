@@ -54,8 +54,8 @@ export function PopupLeadFormFields({ className }: PopupLeadFormFieldsProps) {
         <input id="email" type="email" className={inputClasses} {...register("email")} />
       </Field>
 
-      <Field label="Phone" htmlFor="phone" error={errors.phone?.message}>
-        <input id="phone" type="tel" className={inputClasses} {...register("phone")} />
+      <Field label="Phone *" htmlFor="phone" error={errors.phone?.message}>
+        <input id="phone" type="tel" required className={inputClasses} {...register("phone")} />
       </Field>
 
       <Field label="Industry" htmlFor="industry" error={errors.industry?.message}>
