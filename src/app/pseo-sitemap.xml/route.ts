@@ -6,12 +6,7 @@ import { siteMeta } from "@/content/site";
 export const dynamic = "force-static";
 
 const BASE_URL = siteMeta.url;
-const PSEO_DIR = path.join(process.cwd(), "pseo-pages");
-
-interface PseoIndexEntry {
-  slug: string;
-  publishedAt?: string;
-}
+const PSEO_DIR = path.join(process.cwd(), "src", "app", "pseo");
 
 function escapeXml(value: string) {
   return value
@@ -22,33 +17,49 @@ function escapeXml(value: string) {
     .replace(/'/g, "&apos;");
 }
 
-async function readPublishedDates() {
-  try {
-    const raw = await readFile(path.join(PSEO_DIR, "index.json"), "utf8");
-    const entries = JSON.parse(raw) as PseoIndexEntry[];
-    return new Map(entries.map((entry) => [entry.slug, entry.publishedAt]));
-  } catch {
-    return new Map<string, string | undefined>();
-  }
+// Only plain static segments map to a real /pseo/<slug> URL; skip private (_x),
+// route groups ((x)), dynamic ([x]) and parallel (@x) folders.
+function isRoutableSegment(name: string) {
+  return /^[a-z0-9][a-z0-9-]*$/i.test(name);
 }
 
-function isNoindex(html: string) {
-  return /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html);
+// Pages opted out via `metadata.robots` (e.g. "noindex" or { index: false }).
+function isNoindex(source: string) {
+  return /["']?robots["']?\s*:[\s\S]{0,200}?(noindex|\bindex["']?\s*:\s*false)/i.test(source);
+}
+
+// lastmod comes from the Article JSON-LD `datePublished` the PSEO Agent embeds.
+function readPublishedAt(source: string) {
+  const match = source.match(/datePublished\W+(\d{4}-\d{2}-\d{2}[\dT:.+Z-]*)/);
+  return match?.[1];
+}
+
+async function readPage(slug: string) {
+  for (const file of ["page.tsx", "page.ts", "page.jsx", "page.js", "page.mdx"]) {
+    try {
+      return await readFile(path.join(PSEO_DIR, slug, file), "utf8");
+    } catch {
+      // try next extension
+    }
+  }
+  return null;
 }
 
 async function getPseoPages() {
-  const files = (await readdir(PSEO_DIR)).filter((file) => file.endsWith(".html")).sort();
-  const publishedDates = await readPublishedDates();
+  const entries = await readdir(PSEO_DIR, { withFileTypes: true });
+  const slugs = entries
+    .filter((entry) => entry.isDirectory() && isRoutableSegment(entry.name))
+    .map((entry) => entry.name)
+    .sort();
 
   const pages: { url: string; lastModified?: string }[] = [];
-  for (const file of files) {
-    const html = await readFile(path.join(PSEO_DIR, file), "utf8");
-    if (isNoindex(html)) continue;
+  for (const slug of slugs) {
+    const source = await readPage(slug);
+    if (source === null || isNoindex(source)) continue;
 
-    const slug = file.slice(0, -".html".length);
-    const publishedAt = publishedDates.get(slug);
+    const publishedAt = readPublishedAt(source);
     pages.push({
-      url: `${BASE_URL}/pseo-pages/${encodeURIComponent(slug)}.html`,
+      url: `${BASE_URL}/pseo/${encodeURIComponent(slug)}`,
       lastModified: publishedAt && !Number.isNaN(Date.parse(publishedAt)) ? new Date(publishedAt).toISOString() : undefined,
     });
   }

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { siteMeta, footerColumns, contactInfo, socialLinks } from "@/content/site";
-import { FooterSocialIcons } from "./FooterSocialIcons";
+import { siteMeta, footerColumns, contactInfo } from "@/content/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -65,7 +64,6 @@ export function Footer() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {contactInfo.address}
             </p>
           </div>
-          <FooterSocialIcons social={socialLinks} />
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-xs text-white/40">
