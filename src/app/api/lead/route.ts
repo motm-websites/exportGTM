@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { resend } from "@/lib/resend";
+import { forwardLeadToCrm } from "@/lib/crm";
 import { leadFormSchema } from "@/components/forms/LeadForm.schema";
 import { popupLeadFormSchema } from "@/components/forms/PopupLeadForm.schema";
 
@@ -42,6 +43,26 @@ export async function POST(request: Request) {
     ["Biggest International Growth Challenge", values.biggestGrowthChallenge],
     ["Message", values.message || "—"],
   ];
+
+  // CRM runs after the response is sent, so it never delays or fails the form.
+  // Fields beyond the CRM's name/email/phone/company go into its message.
+  const crmDetails = rows
+    .filter(([label]) => !["Name", "Company", "Email", "Phone", "Message"].includes(label))
+    .map(([label, value]) => `${label}: ${value}`);
+  const crmMessage = [
+    `Source: ExportGTM website (${fullParsed.success ? "contact form" : "proposal popup form"})`,
+    ...crmDetails,
+    ...(values.message ? ["", "Message:", values.message] : []),
+  ].join("\n");
+  after(() =>
+    forwardLeadToCrm({
+      name: values.name,
+      email: values.email,
+      phone: values.phone,
+      company: values.company,
+      message: crmMessage,
+    })
+  );
 
   const html = `
     <h2>New lead from the ExportGTM website</h2>
