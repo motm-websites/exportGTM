@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   ];
 
   // CRM runs after the response is sent, so it never delays or fails the form.
-  // Fields beyond the CRM's name/email/phone/company go into its message.
+  // Fields beyond the CRM's name/email/phone/company go into it's message.
   const crmDetails = rows
     .filter(([label]) => !["Name", "Company", "Email", "Phone", "Message"].includes(label))
     .map(([label, value]) => `${label}: ${value}`);
