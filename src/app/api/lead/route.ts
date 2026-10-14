@@ -64,16 +64,33 @@ export async function POST(request: Request) {
     })
   );
 
+  // Email skips empty optional fields ("—" is the CRM placeholder for those).
+  const emailRows = rows.filter(([, value]) => value.trim() !== "" && value !== "—");
+
   const html = `
-    <h2>New lead from the ExportGTM website</h2>
-    <table cellpadding="0" cellspacing="0">
-      ${rows
-        .map(
-          ([label, value]) =>
-            `<tr><td style="padding:4px 12px 4px 0;font-weight:600;">${escapeHtml(label)}</td><td style="padding:4px 0;">${escapeHtml(value)}</td></tr>`
-        )
-        .join("")}
-    </table>
+    <div style="margin:0;padding:24px 12px;background:#f4f5f7;font-family:Arial,Helvetica,sans-serif;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-collapse:collapse;">
+        <tr>
+          <td colspan="2" style="background:#0B1622;color:#ffffff;padding:20px 24px;font-size:20px;font-weight:700;">
+            New Website Enquiry – ExportGTM
+          </td>
+        </tr>
+        ${emailRows
+          .map(
+            ([label, value]) =>
+              `<tr>
+                <td style="padding:12px 16px 12px 24px;border-bottom:1px solid #e5e7eb;font-weight:700;color:#0B1622;font-size:14px;vertical-align:top;width:38%;">${escapeHtml(label)}</td>
+                <td style="padding:12px 24px 12px 16px;border-bottom:1px solid #e5e7eb;color:#333333;font-size:14px;vertical-align:top;white-space:pre-wrap;">${escapeHtml(value)}</td>
+              </tr>`
+          )
+          .join("")}
+        <tr>
+          <td colspan="2" style="padding:16px 24px;color:#6b7280;font-size:12px;">
+            Submitted via the ExportGTM website.
+          </td>
+        </tr>
+      </table>
+    </div>
   `;
 
   const { error } = await resend.emails.send({
