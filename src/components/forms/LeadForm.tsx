@@ -11,10 +11,11 @@ import { cn } from "@/lib/utils";
 
 interface LeadFormProps {
   className?: string;
+  compact?: boolean;
 }
 
-export function LeadForm({ className }: LeadFormProps) {
-  const { form, onSubmit, status } = useLeadForm();
+export function LeadForm({ className, compact = false }: LeadFormProps) {
+  const { form, onSubmit, status } = useLeadForm(compact);
   const {
     register,
     formState: { errors },
@@ -50,14 +51,16 @@ export function LeadForm({ className }: LeadFormProps) {
         <input id="company" className={inputClasses} {...register("company")} />
       </Field>
 
-      <Field label="Role" htmlFor="role" error={errors.role?.message}>
-        <input
-          id="role"
-          placeholder="e.g. Founder, Export Manager"
-          className={inputClasses}
-          {...register("role")}
-        />
-      </Field>
+      {!compact && (
+        <Field label="Role" htmlFor="role" error={errors.role?.message}>
+          <input
+            id="role"
+            placeholder="e.g. Founder, Export Manager"
+            className={inputClasses}
+            {...register("role")}
+          />
+        </Field>
+      )}
 
       <Field label="Email" htmlFor="email" error={errors.email?.message}>
         <input id="email" type="email" className={inputClasses} {...register("email")} />
@@ -71,9 +74,11 @@ export function LeadForm({ className }: LeadFormProps) {
         <input id="industry" className={inputClasses} {...register("industry")} />
       </Field>
 
-      <Field label="Product Category" htmlFor="productCategory" error={errors.productCategory?.message}>
-        <input id="productCategory" className={inputClasses} {...register("productCategory")} />
-      </Field>
+      {!compact && (
+        <Field label="Product Category" htmlFor="productCategory" error={errors.productCategory?.message}>
+          <input id="productCategory" className={inputClasses} {...register("productCategory")} />
+        </Field>
+      )}
 
       <Field
         label="Current Export Regions"
@@ -97,33 +102,37 @@ export function LeadForm({ className }: LeadFormProps) {
         />
       </Field>
 
-      <Field
-        label="Current Export Revenue Range"
-        htmlFor="currentExportRevenueRange"
-        error={errors.currentExportRevenueRange?.message}
-        className="sm:col-span-2"
-      >
-        <Select
-          id="currentExportRevenueRange"
-          options={[...revenueRangeOptions]}
-          placeholder="Select a range"
-          {...register("currentExportRevenueRange")}
-        />
-      </Field>
+      {!compact && (
+        <Field
+          label="Current Export Revenue Range"
+          htmlFor="currentExportRevenueRange"
+          error={errors.currentExportRevenueRange?.message}
+          className="sm:col-span-2"
+        >
+          <Select
+            id="currentExportRevenueRange"
+            options={[...revenueRangeOptions]}
+            placeholder="Select a range"
+            {...register("currentExportRevenueRange")}
+          />
+        </Field>
+      )}
 
-      <Field
-        label="Biggest International Growth Challenge"
-        htmlFor="biggestGrowthChallenge"
-        error={errors.biggestGrowthChallenge?.message}
-        className="sm:col-span-2"
-      >
-        <textarea
-          id="biggestGrowthChallenge"
-          rows={3}
-          className={cn(inputClasses, "min-h-[96px] py-3")}
-          {...register("biggestGrowthChallenge")}
-        />
-      </Field>
+      {!compact && (
+        <Field
+          label="Biggest International Growth Challenge"
+          htmlFor="biggestGrowthChallenge"
+          error={errors.biggestGrowthChallenge?.message}
+          className="sm:col-span-2"
+        >
+          <textarea
+            id="biggestGrowthChallenge"
+            rows={3}
+            className={cn(inputClasses, "min-h-[96px] py-3")}
+            {...register("biggestGrowthChallenge")}
+          />
+        </Field>
+      )}
 
       <Field label="Message" htmlFor="message" error={errors.message?.message} className="sm:col-span-2">
         <textarea

@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { leadFormSchema, type LeadFormValues } from "@/components/forms/LeadForm.schema";
+import { ctaLeadFormSchema, leadFormSchema, type LeadFormValues } from "@/components/forms/LeadForm.schema";
 import { submitLead } from "@/lib/leads";
 
-export function useLeadForm() {
+export function useLeadForm(compact = false) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const form = useForm<LeadFormValues>({
-    resolver: zodResolver(leadFormSchema),
+    // Compact (CTA modal) submissions omit role, productCategory, revenue range and challenge.
+    resolver: zodResolver(compact ? ctaLeadFormSchema : leadFormSchema) as unknown as Resolver<LeadFormValues>,
     defaultValues: {
       name: "",
       company: "",

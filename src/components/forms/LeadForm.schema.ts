@@ -27,3 +27,11 @@ export const leadFormSchema = z.object({
 });
 
 export type LeadFormValues = z.infer<typeof leadFormSchema>;
+
+// CTA modal variant: same form without these four fields.
+export const ctaLeadFormSchema = leadFormSchema.omit({
+  role: true,
+  productCategory: true,
+  currentExportRevenueRange: true,
+  biggestGrowthChallenge: true,
+});

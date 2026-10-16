@@ -28,7 +28,7 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
         <p className="mt-2 text-sm text-body">
           Tell us what you manufacture, where you sell today and where you want to grow.
         </p>
-        <LeadForm className="mt-8" />
+        <LeadForm className="mt-8" compact />
       </Modal>
     </ContactModalContext.Provider>
   );

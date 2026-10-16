@@ -1,7 +1,7 @@
 import { NextResponse, after } from "next/server";
 import { resend } from "@/lib/resend";
 import { forwardLeadToCrm } from "@/lib/crm";
-import { leadFormSchema } from "@/components/forms/LeadForm.schema";
+import { ctaLeadFormSchema, leadFormSchema } from "@/components/forms/LeadForm.schema";
 import { popupLeadFormSchema } from "@/components/forms/PopupLeadForm.schema";
 
 const TO_EMAIL = process.env.LEAD_EMAIL_TO ?? "hello@motm.tech";
@@ -19,7 +19,14 @@ function escapeHtml(value: string) {
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const fullParsed = leadFormSchema.safeParse(body);
-  const parsed = fullParsed.success ? fullParsed : popupLeadFormSchema.safeParse(body);
+  const popupParsed = popupLeadFormSchema.safeParse(body);
+  // CTA modal sends the contact form minus four fields; try it last since popup payloads also satisfy it.
+  const parsed = fullParsed.success
+    ? fullParsed
+    : popupParsed.success
+      ? popupParsed
+      : ctaLeadFormSchema.safeParse(body);
+  const isContactForm = fullParsed.success || !popupParsed.success;
 
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
@@ -34,13 +41,19 @@ export async function POST(request: Request) {
     ["Email", values.email],
     ["Phone", values.phone],
     ["Industry", values.industry],
-    ["Product Category", values.productCategory],
+    ...("productCategory" in values
+      ? ([["Product Category", values.productCategory]] as [string, string][])
+      : []),
     ...("currentExportRegions" in values
       ? ([["Current Export Regions", values.currentExportRegions || "—"]] as [string, string][])
       : []),
     ["Target Region", values.targetRegion],
-    ["Current Export Revenue Range", values.currentExportRevenueRange],
-    ["Biggest International Growth Challenge", values.biggestGrowthChallenge],
+    ...("currentExportRevenueRange" in values
+      ? ([["Current Export Revenue Range", values.currentExportRevenueRange]] as [string, string][])
+      : []),
+    ...("biggestGrowthChallenge" in values
+      ? ([["Biggest International Growth Challenge", values.biggestGrowthChallenge]] as [string, string][])
+      : []),
     ["Message", values.message || "—"],
   ];
 
@@ -50,7 +63,7 @@ export async function POST(request: Request) {
     .filter(([label]) => !["Name", "Company", "Email", "Phone", "Message"].includes(label))
     .map(([label, value]) => `${label}: ${value}`);
   const crmMessage = [
-    `Source: ExportGTM website (${fullParsed.success ? "contact form" : "proposal popup form"})`,
+    `Source: ExportGTM website (${isContactForm ? "contact form" : "proposal popup form"})`,
     ...crmDetails,
     ...(values.message ? ["", "Message:", values.message] : []),
   ].join("\n");
