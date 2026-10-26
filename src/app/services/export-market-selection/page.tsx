@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ServiceHero } from "@/components/sections/services/ServiceHero";
 import { WhatThisCovers } from "@/components/sections/services/WhatThisCovers";
-import { ProseBlock } from "@/components/sections/services/ProseBlock";
+import { WhoThisIsFor } from "@/components/sections/services/WhoThisIsFor";
 import { ProcessTimeline } from "@/components/sections/services/ProcessTimeline";
 import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
 import { ServiceProofCta } from "@/components/sections/services/ServiceProofCta";
@@ -44,9 +44,9 @@ export default function ExportMarketSelectionPage() {
 
       <ServiceHero service={service} />
       <WhatThisCovers features={service.covers} />
-      <ProseBlock heading={service.framework.heading} body={service.framework.body} tone="panel" />
+      <WhoThisIsFor heading={service.framework.heading} body={service.framework.body} tone="panel" />
       <ProcessTimeline note={service.processNote} />
-      <FaqAccordion faqs={service.faqs} tone="panel" />
+      <FaqAccordion faqs={service.faqs} tone="panel" variant="split" />
       <ServiceProofCta service={service} />
     </>
   );

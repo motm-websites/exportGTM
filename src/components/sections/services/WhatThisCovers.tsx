@@ -11,8 +11,8 @@ export function WhatThisCovers({
   tone?: "default" | "panel";
 }) {
   return (
-    <section className={tone === "panel" ? "bg-panel px-6 py-20 md:py-28" : "px-6 py-20 md:py-28"}>
-      <div className="mx-auto max-w-5xl">
+    <section className={tone === "panel" ? "bg-panel py-20 md:py-28" : "py-20 md:py-28"}>
+      <div className="mx-auto max-w-6xl px-6">
         <MaskedHeading
           as="h2"
           text="What This Service Covers"

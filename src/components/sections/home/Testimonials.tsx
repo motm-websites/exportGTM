@@ -9,6 +9,7 @@ export function Testimonials() {
     <section className="bg-panel px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
+          variant="home"
           eyebrow={testimonialsContent.eyebrow}
           heading={testimonialsContent.heading}
         />

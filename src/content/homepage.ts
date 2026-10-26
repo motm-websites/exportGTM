@@ -10,9 +10,9 @@ import type {
 
 export const heroContent = {
   eyebrow: "INDIA → WORLD",
-  heading: "Expand Beyond India. Build a Repeatable International Sales Engine.",
+  heading: "Turn Your Export Potential Into International Growth",
   subhead:
-    "You already know how to build the product. The harder question is where to sell it next — and how to consistently reach the companies that can actually buy it.\n\nExportGTM helps Indian manufacturers, engineering companies and industrial B2B businesses move from opportunistic export orders to a focused international growth system. We combine market selection, international GTM strategy, buyer acquisition, distributor identification and sales execution so your team knows which markets to pursue, which buyers to target and what needs to happen next.",
+    "Expand into the right markets, connect with qualified international buyers, and build a repeatable export sales pipeline. ExportGTM helps Indian manufacturers, engineering companies, industrial businesses, and B2B companies across sectors identify high-potential markets, develop focused go-to-market strategies, find the right buyers and distributors, and turn export opportunities into sustainable international growth.",
   primaryCta: { label: "Find the Right Export Market", href: "/contact?intent=strategy-call" },
   secondaryCta: { label: "Talk to an International GTM Expert", href: "/contact?intent=proposal" },
   visualAlt:
@@ -81,6 +81,7 @@ export const serviceOverviewContent: {
   heading: string;
   intro: string;
   cards: ServiceCardData[];
+  cta: { heading: string; text: string; label: string; href: string };
 } = {
   eyebrow: "WHAT EXPORTGTM DOES",
   heading: "Five Disciplines. One Path From Evidence to Revenue.",
@@ -123,6 +124,12 @@ export const serviceOverviewContent: {
       image: "/images/services/international-sales-execution.jpg",
     },
   ],
+  cta: {
+    heading: "Not Sure Where to Start?",
+    text: "Tell us about your product and export goals. We'll recommend the right markets, services and next steps for your business.",
+    label: "Book a Strategy Call",
+    href: "/contact?intent=strategy-call",
+  },
 };
 
 export const howWeWorkContent: {
@@ -131,7 +138,7 @@ export const howWeWorkContent: {
   steps: ProcessStep[];
 } = {
   eyebrow: "THE EXPORTGTM METHOD",
-  heading: "Assess → Select → Design → Activate → Scale",
+  heading: "Our 5-Step Export Growth Method",
   steps: [
     {
       title: "Assess",

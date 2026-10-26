@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Route, Building2, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Marquee } from "@/components/animation/Marquee";
 import { Card } from "@/components/ui/Card";
@@ -11,33 +10,17 @@ export function TrustStrip() {
   return (
     <section className="border-y border-black/5 bg-panel px-6 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
-        <StaggerGrid className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <StaggerGrid className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {trustStripContent.statements.map((s) => {
             const Icon = icons[s.iconName] ?? Route;
             return (
               <StaggerItem key={s.title}>
-                <Card className="relative h-full overflow-hidden bg-white p-7">
-                  <div className="pointer-events-none absolute inset-0" aria-hidden>
-                    <Image
-                      src={s.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 640px) 33vw, 100vw"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-white/85" />
-                  </div>
-
-                  <div className="relative">
-                    <div
-                      className="flex h-11 w-11 items-center justify-center rounded-xl"
-                      style={{ backgroundImage: "var(--gradient-accent)" }}
-                    >
-                      <Icon className="h-5 w-5 text-white" />
-                    </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold text-heading">
-                      {s.title}
-                    </h3>
+                <Card className="group flex h-full items-start gap-4 p-6 md:flex-col md:gap-0 md:p-7">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                    <Icon aria-hidden className="h-6 w-6" strokeWidth={1.75} />
+                  </span>
+                  <div className="md:mt-5">
+                    <h3 className="font-display text-lg font-semibold text-heading">{s.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-body">{s.description}</p>
                   </div>
                 </Card>

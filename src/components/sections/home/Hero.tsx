@@ -27,7 +27,7 @@ export function Hero() {
       </div>
       <DriftingOrbs variant="hero" />
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 md:grid-cols-2">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 md:grid-cols-[7fr_5fr]">
         <div>
           <Eyebrow>{heroContent.eyebrow}</Eyebrow>
           <MaskedHeading
@@ -35,13 +35,13 @@ export function Hero() {
             variant="hero"
             text={heroContent.heading}
             gradientWords={3}
-            className="mt-5 font-display text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-6xl"
+            className="mt-5 text-balance font-display text-[1.875rem] font-semibold leading-[1.12] sm:text-[2.5rem] lg:text-[2.875rem]"
           />
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
-            className="mt-6 max-w-lg text-lg text-body"
+            className="mt-6 max-w-xl text-lg text-body"
           >
             {heroContent.subhead}
           </motion.p>
