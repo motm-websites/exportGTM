@@ -17,7 +17,18 @@ export interface ServiceContent {
   h1: string;
   intro: string;
   covers: ServiceFeature[];
-  framework: { heading: string; body: string };
+  framework: {
+    heading: string;
+    body: string;
+    /** Structured version of body, shown as good-fit / not-fit cards when present. */
+    fit?: {
+      good: string[];
+      notFit: string;
+      /** Label above notFit; defaults to "Not the right fit if". */
+      notFitLabel?: string;
+      alternative: { label: string; href: string };
+    };
+  };
   differentiator?: { heading: string; body: string };
   processNote: string;
   faqs: ServiceFaq[];
@@ -90,6 +101,20 @@ export const exportMarketSelection: ServiceContent = {
   framework: {
     heading: "Who this is for",
     body: "Indian B2B manufacturers and industrial companies with technical products, meaningful order values and multi-stakeholder buying processes, who are choosing a first or next export market.\n\nIt is less useful if you have already chosen your market and only need buyer introductions. In that case start with buyer acquisition.",
+    fit: {
+      good: [
+        "Indian B2B manufacturers and industrial companies",
+        "Technical products with meaningful order values",
+        "Multi-stakeholder buying processes",
+        "Choosing a first or next export market",
+      ],
+      notFit:
+        "You have already chosen your market and only need buyer introductions.",
+      alternative: {
+        label: "Start with buyer acquisition",
+        href: "/services/international-buyer-acquisition",
+      },
+    },
   },
   processNote: "",
   faqs: [
@@ -133,6 +158,26 @@ export const exportMarketSelection: ServiceContent = {
 
 // Page-only sections for /services/export-market-selection (brief Section 4).
 export const exportMarketSelectionExtras = {
+  hero: {
+    secondaryCta: { label: "Try the Market Selector", href: "/market-selector" },
+    // Figures from the industrial belt manufacturer case study.
+    stats: [
+      { value: "300+", label: "companies researched" },
+      { value: "120+", label: "qualified importers found" },
+      { value: "6", label: "scoring factors per market" },
+    ],
+    badge: {
+      title: "Every market scored on",
+      items: [
+        "Market attractiveness",
+        "Buyer accessibility",
+        "Channel opportunity",
+        "Competitive position",
+        "Market readiness",
+        "Entry difficulty",
+      ],
+    },
+  },
   coversHeading: "What you receive",
   // shortcut: step 4's [CONFIRM: validation methods] detail is held back until delivery confirms it.
   steps: [
@@ -161,11 +206,6 @@ export const exportMarketSelectionExtras = {
       description: "You receive the ranked sequence and a clear next step for the first market.",
     },
   ],
-  // shortcut: [CONFIRM: typical duration, deliverable format and starting scope] is held back.
-  engagement: {
-    heading: "Engagement and timeline",
-    body: "Market selection feeds directly into international GTM strategy and buyer acquisition, so you can continue with the same team.",
-  },
   proof: {
     heading: "Proof",
     href: "/case-studies/industrial-belt-manufacturer",
@@ -180,7 +220,12 @@ export const exportMarketSelectionExtras = {
     },
     { label: "Export to the Middle East & GCC", href: "/regions/middle-east-gcc" },
     { label: "Export to Europe", href: "/regions/europe" },
-    { label: "Next step: International GTM strategy", href: "/services/international-gtm-strategy" },
+    {
+      label: "International GTM strategy",
+      href: "/services/international-gtm-strategy",
+      description: "Turn the chosen market into a go-to-market plan: ICP, positioning, pricing and route to market.",
+      featured: true,
+    },
   ],
 };
 
@@ -232,6 +277,17 @@ export const internationalGtmStrategy: ServiceContent = {
   framework: {
     heading: "Who this is for",
     body: "Indian manufacturers with technical products that have chosen a target region and need a clear plan before committing sales resources.\n\nIf you are still deciding which region to enter, start with export market selection.",
+    fit: {
+      good: [
+        "Indian manufacturers with technical products",
+        "A target region already chosen",
+        "Need a clear plan before committing sales resources",
+        "Want positioning, pricing and route to market decided first",
+      ],
+      notFitLabel: "Start one step earlier if",
+      notFit: "You are still deciding which region or country to enter.",
+      alternative: { label: "Start with export market selection", href: "/services/export-market-selection" },
+    },
   },
   processNote: "",
   faqs: [
@@ -299,11 +355,6 @@ export const internationalGtmStrategyExtras = {
         "We turn the strategy into a first-wave account list, campaign plan and 90-day milestones.",
     },
   ],
-  // shortcut: [CONFIRM: typical duration and deliverable format] is held back until confirmed.
-  engagement: {
-    heading: "Engagement and timeline",
-    body: "You can run the plan yourself, or continue with buyer acquisition and sales execution.",
-  },
   proof: {
     heading: "Proof",
     href: "/case-studies/industrial-belt-manufacturer",
@@ -311,13 +362,18 @@ export const internationalGtmStrategyExtras = {
   },
   // shortcut: landed cost calculator link is added once the calculator is live.
   related: [
-    { label: "Previous step: Export market selection", href: "/services/export-market-selection" },
-    { label: "Next step: International buyer acquisition", href: "/services/international-buyer-acquisition" },
-    { label: "Next step: International sales execution", href: "/services/international-sales-execution" },
+    { label: "Export market selection", href: "/services/export-market-selection" },
+    { label: "International sales execution", href: "/services/international-sales-execution" },
     { label: "Export markets by region", href: "/regions" },
     {
       label: "A Founder's Guide to Choosing Between Direct Buyers and Distributors",
       href: "/blog/direct-buyers-vs-distributors-founders-guide",
+    },
+    {
+      label: "International buyer acquisition",
+      href: "/services/international-buyer-acquisition",
+      description: "Put the plan to work: target accounts, decision-maker research and outreach that creates qualified conversations.",
+      featured: true,
     },
   ],
 };
@@ -368,6 +424,21 @@ export const internationalBuyerAcquisition: ServiceContent = {
   framework: {
     heading: "Who this is for",
     body: "Indian manufacturers and industrial companies that want direct overseas buyers, have a clear product and capacity to serve orders, and have chosen a region to start with.\n\nFor service-heavy or technical products where local support matters, pair this with distributor identification.",
+    fit: {
+      good: [
+        "Indian manufacturers and industrial companies",
+        "Want direct overseas buyers",
+        "Clear product and capacity to serve orders",
+        "A region already chosen to start with",
+      ],
+      notFitLabel: "Pair it with distributors if",
+      notFit:
+        "Your product is service-heavy or technical and buyers expect local support. Combine this with distributor identification.",
+      alternative: {
+        label: "See distributor identification",
+        href: "/services/overseas-distributor-identification",
+      },
+    },
   },
   processNote: "",
   // shortcut: "Can outreach be done in the buyer's language?" is held back until [CONFIRM: languages] is resolved.
@@ -440,10 +511,15 @@ export const internationalBuyerAcquisitionExtras = {
   // shortcut: the two buyer-finding guides are linked once they are published.
   related: [
     { label: "Before: Export market selection", href: "/services/export-market-selection" },
-    { label: "After: International sales execution", href: "/services/international-sales-execution" },
     { label: "Overseas distributor identification", href: "/services/overseas-distributor-identification" },
     { label: "Export guidance by industry", href: "/industries" },
     { label: "Export markets by region", href: "/regions" },
+    {
+      label: "International sales execution",
+      href: "/services/international-sales-execution",
+      description: "Turn qualified conversations into signed orders, with outreach, follow-up and negotiation run for you.",
+      featured: true,
+    },
   ],
 };
 
@@ -492,6 +568,17 @@ export const overseasDistributorIdentification: ServiceContent = {
   framework: {
     heading: "Who this is for",
     body: "Indian manufacturers of technical, service-dependent or capital products, where local presence, stock or after-sales support decides the sale.\n\nIf your product is simple and sold on price, direct buyer acquisition may be a better route.",
+    fit: {
+      good: [
+        "Indian manufacturers of technical or capital products",
+        "Service-dependent products that need after-sales support",
+        "Buyers who expect local presence or stock",
+        "Sales that depend on a partner on the ground",
+      ],
+      notFitLabel: "A better route may be direct if",
+      notFit: "Your product is simple and sold mainly on price, so a distributor's margin adds cost without adding value.",
+      alternative: { label: "See buyer acquisition", href: "/services/international-buyer-acquisition" },
+    },
   },
   processNote: "",
   // shortcut: "How long does it take to find a distributor?" is held back until [CONFIRM: timeline] is resolved.
@@ -559,6 +646,33 @@ export const overseasDistributorIdentificationExtras = {
   explainer: {
     heading: "Distributor vs agent",
     body: "A distributor buys from you, holds stock and resells, and usually carries the credit risk and local service. An agent sells on commission and does not take title to the goods. The right choice depends on your product and the market.",
+    sides: [
+      {
+        name: "Distributor",
+        summary: "Buys, stocks and resells your product",
+        rows: [
+          { label: "Role", value: "Buys from you and resells to buyers" },
+          { label: "Stock", value: "Holds stock locally" },
+          { label: "Title", value: "Takes title to the goods" },
+          { label: "Earns by", value: "Resale margin" },
+          { label: "Credit risk", value: "Usually carried by the distributor" },
+          { label: "Local service", value: "Usually provided by the distributor" },
+        ],
+      },
+      {
+        name: "Agent",
+        summary: "Sells for you on commission",
+        rows: [
+          { label: "Role", value: "Finds buyers and sells on your behalf" },
+          { label: "Stock", value: "Does not hold your stock" },
+          { label: "Title", value: "Does not take title to the goods" },
+          { label: "Earns by", value: "Commission on sales" },
+          { label: "Credit risk", value: "Stays with you" },
+          { label: "Local service", value: "Arranged by you" },
+        ],
+      },
+    ],
+    note: "The right choice depends on your product and the market. We help you weigh both before any partner is shortlisted.",
   },
   proof: {
     heading: "Proof",
@@ -568,9 +682,14 @@ export const overseasDistributorIdentificationExtras = {
   // shortcut: guides (agent vs distributor, distributor agreement checklist, find distributors overseas) are linked once published.
   related: [
     { label: "Export market selection", href: "/services/export-market-selection" },
-    { label: "International sales execution", href: "/services/international-sales-execution" },
     { label: "Export guidance by industry", href: "/industries" },
     { label: "Export markets by region", href: "/regions" },
+    {
+      label: "International sales execution",
+      href: "/services/international-sales-execution",
+      description: "Keep new distributors active with account development, partner support and pipeline reporting.",
+      featured: true,
+    },
   ],
 };
 
@@ -621,6 +740,17 @@ export const internationalSalesExecution: ServiceContent = {
   framework: {
     heading: "Who this is for",
     body: "Indian B2B manufacturers that have chosen a market, have a product and documents ready for overseas buyers, and want sales activity and pipeline without a local team.\n\nIt is not a substitute for production capacity or export readiness. We will tell you if you are not ready.",
+    fit: {
+      good: [
+        "Indian B2B manufacturers with a market already chosen",
+        "Product and documents ready for overseas buyers",
+        "Want sales activity and pipeline in that market",
+        "Not ready to build a local team yet",
+      ],
+      notFit:
+        "You still need production capacity or export readiness. This service is not a substitute for either, and we will tell you if you are not ready.",
+      alternative: { label: "Talk to us about readiness", href: "/contact" },
+    },
   },
   processNote: "",
   // shortcut: held back until [CONFIRM] is resolved: "Who owns the buyer relationship?",

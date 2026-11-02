@@ -45,10 +45,31 @@ export const aboutContent = {
   team: {
     heading: "Who We Work With",
     body: "Manufacturing, engineering, machinery, industrial automation, industrial products, precision components, process equipment and B2B technology companies with meaningful international growth ambitions.",
+    intro: "B2B companies with meaningful international growth ambitions, across these sectors.",
+    sectors: [
+      "Manufacturing",
+      "Engineering",
+      "Machinery",
+      "Industrial automation",
+      "Industrial products",
+      "Precision components",
+      "Process equipment",
+      "B2B technology",
+    ],
   },
   trackRecord: {
     heading: "What we measure",
     body: "Priority markets selected, target accounts identified, qualified meetings, distributor candidates, active opportunities, pipeline and commercial progress.",
+    intro: "We report on commercial outcomes at every stage, from the markets we choose to the progress of real deals.",
+    metrics: [
+      "Priority markets selected",
+      "Target accounts identified",
+      "Qualified meetings",
+      "Distributor candidates",
+      "Active opportunities",
+      "Pipeline",
+      "Commercial progress",
+    ],
   },
   // Email held back until [CONFIRM: preferred @exportgtm.com address]; LinkedIn and Google Business
   // Profile links are added once real URLs exist.

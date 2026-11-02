@@ -1,5 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  BarChart3,
+  Crosshair,
+  Database,
+  Filter,
+  Search,
+  Send,
+  Target,
+  TrendingUp,
+  UserSearch,
+} from "lucide-react";
 import { ServiceHero } from "@/components/sections/services/ServiceHero";
 import { WhatThisCovers } from "@/components/sections/services/WhatThisCovers";
 import { WhoThisIsFor } from "@/components/sections/services/WhoThisIsFor";
@@ -47,9 +58,18 @@ export default function InternationalBuyerAcquisitionPage() {
         }}
       />
 
-      <ServiceHero service={service} />
-      <WhatThisCovers features={service.covers} heading={extras.coversHeading} />
+      <ServiceHero service={service} headingLeadWords={3} />
+      <WhatThisCovers
+        features={service.covers}
+        heading={extras.coversHeading}
+        variant="bento"
+        intro="From the right accounts to qualified conversations, with every step visible in your pipeline."
+        icons={[Target, Search, UserSearch, Send, Filter, TrendingUp, BarChart3]}
+      />
       <ProcessTimeline
+        variant="flow"
+        intro="Six stages, from a defined target profile to a reported, qualified pipeline."
+        icons={[Crosshair, Database, UserSearch, Send, Filter, BarChart3]}
         steps={extras.steps}
         tone="panel"
         note={
@@ -58,7 +78,11 @@ export default function InternationalBuyerAcquisitionPage() {
           </Link>
         }
       />
-      <WhoThisIsFor heading={service.framework.heading} body={service.framework.body} />
+      <WhoThisIsFor
+        heading={service.framework.heading}
+        body={service.framework.body}
+        fit={service.framework.fit}
+      />
       <ServiceProofCta
         service={service}
         heading={extras.proof.heading}
@@ -66,7 +90,7 @@ export default function InternationalBuyerAcquisitionPage() {
         caseLinkLabel={extras.proof.linkLabel}
       />
       <FaqAccordion faqs={service.faqs} tone="panel" variant="split" answersInHtml />
-      <RelatedLinks links={extras.related} />
+      <RelatedLinks links={extras.related} heading="Related resources" variant="cards" />
     </>
   );
 }

@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  BarChart3,
+  Calculator,
+  Handshake,
+  Rocket,
+  Send,
+  Split,
+  UsersRound,
+  Workflow,
+} from "lucide-react";
 import { ServiceHero } from "@/components/sections/services/ServiceHero";
 import { WhatThisCovers } from "@/components/sections/services/WhatThisCovers";
 import { WhoThisIsFor } from "@/components/sections/services/WhoThisIsFor";
@@ -47,9 +57,18 @@ export default function InternationalSalesExecutionPage() {
         }}
       />
 
-      <ServiceHero service={service} />
-      <WhatThisCovers features={service.covers} heading={extras.coversHeading} />
+      <ServiceHero service={service} headingLeadWords={3} />
+      <WhatThisCovers
+        features={service.covers}
+        heading={extras.coversHeading}
+        variant="bento"
+        intro="Sales activity, pipeline and the evidence to decide when to invest locally."
+        icons={[Rocket, Handshake, Send, Workflow, UsersRound, Calculator, BarChart3]}
+      />
       <ProcessTimeline
+        variant="flow"
+        intro="A simple operating rhythm: launch, run, report, then decide on evidence."
+        icons={[Rocket, Send, BarChart3, Split]}
         steps={extras.steps}
         tone="panel"
         note={
@@ -58,7 +77,11 @@ export default function InternationalSalesExecutionPage() {
           </Link>
         }
       />
-      <WhoThisIsFor heading={service.framework.heading} body={service.framework.body} />
+      <WhoThisIsFor
+        heading={service.framework.heading}
+        body={service.framework.body}
+        fit={service.framework.fit}
+      />
       <ServiceProofCta
         service={service}
         heading={extras.proof.heading}
@@ -66,7 +89,7 @@ export default function InternationalSalesExecutionPage() {
         caseLinkLabel={extras.proof.linkLabel}
       />
       <FaqAccordion faqs={service.faqs} tone="panel" variant="split" answersInHtml />
-      <RelatedLinks links={extras.related} />
+      <RelatedLinks links={extras.related} heading="Related resources" variant="cards" />
     </>
   );
 }

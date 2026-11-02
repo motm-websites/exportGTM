@@ -1,8 +1,46 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import {
+  BadgeCheck,
+  Handshake,
+  Boxes,
+  Gauge,
+  ListOrdered,
+  SlidersHorizontal,
+  Crosshair,
+  Globe2,
+  LayoutGrid,
+  Split,
+  CircuitBoard,
+  Package,
+  Building2,
+  Calculator,
+  ClipboardCheck,
+  Timer,
+  ClipboardList,
+  FileCheck2,
+  Hourglass,
+  Network,
+  Swords,
+  Car,
+  Cog,
+  Cpu,
+  Droplets,
+  Factory,
+  HardHat,
+  Microscope,
+  Ruler,
+  Wrench,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { RegionHero } from "@/components/sections/regions/RegionHero";
 import { RegionalFramework } from "@/components/sections/regions/RegionalFramework";
 import { RegionClosingCta } from "@/components/sections/regions/RegionClosingCta";
+import { RegionHelp } from "@/components/sections/regions/RegionHelp";
+import { RegionSnapshot } from "@/components/sections/regions/RegionSnapshot";
+import { BuyerCriteria } from "@/components/sections/regions/BuyerCriteria";
+import { RegionCompliance } from "@/components/sections/regions/RegionCompliance";
 import { IndustriesOpportunity } from "@/components/sections/countries/IndustriesOpportunity";
 import { ProseBlock } from "@/components/sections/services/ProseBlock";
 import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
@@ -11,6 +49,25 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { regions, regionFullContent, countryPages } from "@/content/regions";
 import { siteMeta } from "@/content/site";
+
+// Sector tile icons per region, in the same order as that region's whereFit list.
+const whereFitIcons: Record<string, LucideIcon[]> = {
+  "middle-east-gcc": [Factory, Cog, Cpu, Droplets, HardHat, Zap],
+  europe: [Ruler, Factory, Car, Cpu, Boxes, Microscope],
+  "north-america": [Cog, Wrench, Factory, Cpu, Boxes, HardHat],
+  "southeast-asia": [Factory, Cog, Zap, CircuitBoard, Package, Cpu],
+  "asia-pacific": [Ruler, Factory, SlidersHorizontal, CircuitBoard, Wrench, Cpu],
+  africa: [Factory, Cog, Zap, Droplets, HardHat, Cpu],
+};
+
+// Buyer-criteria icons per region, in the same order as buyerEvaluationCards (GCC uses the defaults).
+const buyerCriteriaIcons: Record<string, LucideIcon[]> = {
+  europe: [ClipboardList, Hourglass, FileCheck2, Swords, Network],
+  "north-america": [ClipboardCheck, Timer, Building2, Network, Calculator],
+  "southeast-asia": [LayoutGrid, Split, Globe2, Timer, Crosshair],
+  "asia-pacific": [Gauge, Factory, BadgeCheck, Network, ListOrdered],
+  africa: [Network, ClipboardList, Wrench, Handshake, ListOrdered],
+};
 
 export function generateStaticParams() {
   return regions.map((r) => ({ slug: r.slug }));
@@ -77,31 +134,61 @@ export default async function RegionPage({
       />
       <RegionHero region={region} content={full} />
       {full.countrySnapshot && (
-        <WhatThisCovers features={full.countrySnapshot} heading="Country snapshot" tone="panel" />
+        full.countrySnapshot.some((c) => c.points) ? (
+          <RegionSnapshot
+            heading="Country snapshot"
+            intro={full.countrySnapshotIntro}
+            countries={full.countrySnapshot}
+          />
+        ) : (
+          <WhatThisCovers features={full.countrySnapshot} heading="Country snapshot" tone="panel" />
+        )
       )}
       <IndustriesOpportunity
         countryName={region.name}
         industries={full.whereFit}
         heading="Where Indian B2B Companies Can Fit"
+        intro={full.whereFitIntro}
+        icons={whereFitIcons[slug]}
       />
-      <IndustriesOpportunity
-        countryName={region.name}
-        industries={full.buyerEvaluation}
-        heading={full.buyerEvaluationHeading ?? "What Buyers in This Region Typically Evaluate"}
-      />
-      {full.compliance && (
-        <ProseBlock heading={full.compliance.heading} body={full.compliance.body} tone="panel" />
+      {full.buyerEvaluationCards ? (
+        <BuyerCriteria
+          heading={full.buyerEvaluationHeading ?? "What Buyers in This Region Typically Evaluate"}
+          intro={full.buyerEvaluationIntro}
+          items={full.buyerEvaluationCards}
+          icons={buyerCriteriaIcons[slug]}
+        />
+      ) : (
+        <IndustriesOpportunity
+          countryName={region.name}
+          industries={full.buyerEvaluation}
+          heading={full.buyerEvaluationHeading ?? "What Buyers in This Region Typically Evaluate"}
+        />
       )}
-      <ProseBlock
-        heading="How ExportGTM Helps"
-        body={full.howWeHelp}
-        tone={full.compliance ? "default" : "panel"}
-      />
-      <RegionalFramework variant={slug === "middle-east-gcc" ? "cards" : "timeline"} />
+      {full.compliance &&
+        (full.compliance.stages ? (
+          <RegionCompliance
+            heading={full.compliance.heading}
+            body={full.compliance.body}
+            stages={full.compliance.stages}
+          />
+        ) : (
+          <ProseBlock heading={full.compliance.heading} body={full.compliance.body} tone="panel" />
+        ))}
+      {full.howWeHelpDetail ? (
+        <RegionHelp heading="How ExportGTM Helps" detail={full.howWeHelpDetail} />
+      ) : (
+        <ProseBlock
+          heading="How ExportGTM Helps"
+          body={full.howWeHelp}
+          tone={full.compliance ? "default" : "panel"}
+        />
+      )}
+      <RegionalFramework variant="cards" />
       <FaqAccordion
         faqs={full.faqs}
         tone="panel"
-        variant={slug === "middle-east-gcc" ? "split" : "default"}
+        variant="split"
         answersInHtml={slug === "middle-east-gcc"}
       />
       {liveCountries.length > 0 && (

@@ -162,9 +162,15 @@ export interface IndustryFullContent {
   faqs: { question: string; answer: string }[];
   ctaLabel: string;
   /** Optional Section 10.2 template sections; pages without them keep the older layout. */
-  buyerSegments?: { heading: string; items: { title: string; description: string }[] };
+  buyerSegments?: {
+    heading: string;
+    intro?: string;
+    /** checks: description split into chips for the card layout. */
+    items: { title: string; description: string; checks?: string[] }[];
+  };
   regionLinks?: { heading: string; links: { label: string; href: string; description: string }[] };
   problemsHeading?: string;
+  problemsIntro?: string;
   faqAnswersInHtml?: boolean;
 }
 

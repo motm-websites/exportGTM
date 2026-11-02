@@ -6,7 +6,6 @@ import { WhoThisIsFor } from "@/components/sections/services/WhoThisIsFor";
 import { ProcessTimeline } from "@/components/sections/services/ProcessTimeline";
 import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
 import { ServiceProofCta } from "@/components/sections/services/ServiceProofCta";
-import { ProseBlock } from "@/components/sections/services/ProseBlock";
 import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -48,9 +47,10 @@ export default function ExportMarketSelectionPage() {
         }}
       />
 
-      <ServiceHero service={service} />
-      <WhatThisCovers features={service.covers} heading={extras.coversHeading} />
+      <ServiceHero service={service} headingLeadWords={3} />
+      <WhatThisCovers features={service.covers} heading={extras.coversHeading} variant="bento" />
       <ProcessTimeline
+        variant="flow"
         steps={extras.steps}
         tone="panel"
         note={
@@ -59,8 +59,11 @@ export default function ExportMarketSelectionPage() {
           </Link>
         }
       />
-      <WhoThisIsFor heading={service.framework.heading} body={service.framework.body} />
-      <ProseBlock heading={extras.engagement.heading} body={extras.engagement.body} tone="panel" />
+      <WhoThisIsFor
+        heading={service.framework.heading}
+        body={service.framework.body}
+        fit={service.framework.fit}
+      />
       <ServiceProofCta
         service={service}
         heading={extras.proof.heading}
@@ -68,7 +71,7 @@ export default function ExportMarketSelectionPage() {
         caseLinkLabel={extras.proof.linkLabel}
       />
       <FaqAccordion faqs={service.faqs} tone="panel" variant="split" answersInHtml />
-      <RelatedLinks links={extras.related} />
+      <RelatedLinks links={extras.related} heading="Related resources" variant="cards" />
     </>
   );
 }

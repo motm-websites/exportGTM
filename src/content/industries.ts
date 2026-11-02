@@ -149,6 +149,18 @@ export const industryApproach: IndustryApproachStep[] = [
 const sharedRegionalOpportunities =
   "Relevant regional clusters may include Middle East & GCC, Europe, North America, Southeast Asia, Asia-Pacific and Africa. The correct sequence depends on product category, certification readiness, competitive position, buyer accessibility and channel economics.";
 
+// Card version of sharedRegionalOpportunities.
+export const regionalOpportunityCards = {
+  intro: "Relevant regional clusters for Indian manufacturers. Choose where to start, then sequence the rest.",
+  factors: [
+    "product category",
+    "certification readiness",
+    "competitive position",
+    "buyer accessibility",
+    "channel economics",
+  ],
+};
+
 const sharedFaqs = [
   {
     question: "Which region is best for this industry?",
@@ -239,23 +251,33 @@ export const industryFullContent: Record<string, IndustryFullContent> = {
     whoWeTarget: sharedWhoWeTarget,
     buyerSegments: {
       heading: "Who buys, and what they check",
+      intro: "Four buyer groups, each judging a supplier on different evidence.",
       items: [
         {
           title: "OEMs and packagers",
           description: "Consistent quality, drawings and long-term supply.",
+          checks: ["Consistent quality", "Drawings", "Long-term supply"],
         },
         {
           title: "EPC and project contractors",
           description:
             "Approved-vendor lists, standards compliance, test documentation and delivery schedules.",
+          checks: [
+            "Approved-vendor lists",
+            "Standards compliance",
+            "Test documentation",
+            "Delivery schedules",
+          ],
         },
         {
           title: "Industrial distributors and MRO buyers",
           description: "Availability, spares, price and technical support.",
+          checks: ["Availability", "Spares", "Price", "Technical support"],
         },
         {
           title: "Utilities, water and process industries",
           description: "Performance data, materials and references.",
+          checks: ["Performance data", "Materials", "References"],
         },
       ],
     },
@@ -281,6 +303,7 @@ export const industryFullContent: Record<string, IndustryFullContent> = {
       ],
     },
     problemsHeading: "Problems we solve",
+    problemsIntro: "Export problems we help pump, valve and fluid-handling makers fix.",
     whatWeSolve: [
       "Too many markets and no clear priority.",
       "Heavy reliance on trade fairs and referrals.",

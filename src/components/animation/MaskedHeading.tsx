@@ -12,6 +12,8 @@ interface MaskedHeadingProps {
   variant?: "default" | "hero";
   className?: string;
   gradientWords?: number;
+  /** First N words in gradient on their own line, rest below. */
+  leadWords?: number;
 }
 
 const word = {
@@ -30,11 +32,21 @@ export function MaskedHeading({
   variant = "default",
   className,
   gradientWords = 0,
+  leadWords = 0,
 }: MaskedHeadingProps) {
   const { prefersReducedMotion } = useMotionPreference();
   const words = text.split(" ");
 
   if (prefersReducedMotion) {
+    if (leadWords > 0) {
+      return createElement(
+        as,
+        { className },
+        <span className="text-gradient-accent">{words.slice(0, leadWords).join(" ")}</span>,
+        <br />,
+        words.slice(leadWords).join(" ")
+      );
+    }
     return createElement(
       as,
       { className },
@@ -62,14 +74,14 @@ export function MaskedHeading({
             variants={word}
             className={cn(
               "inline-block will-change-transform",
-              i >= words.length - gradientWords && "text-gradient-accent"
+              (i >= words.length - gradientWords || i < leadWords) && "text-gradient-accent"
             )}
           >
             {w}
             {i < words.length - 1 ? " " : ""}
           </motion.span>
         </span>
-      ))}
+      )).flatMap((el, i) => (i === leadWords - 1 ? [el, <br key="lead-break" />] : [el]))}
     </motion.span>
   );
 }
