@@ -6,8 +6,10 @@ import type { ServiceFeature } from "@/content/services";
 export function WhatThisCovers({
   features,
   tone = "default",
+  heading = "What This Service Covers",
 }: {
   features: ServiceFeature[];
+  heading?: string;
   tone?: "default" | "panel";
 }) {
   return (
@@ -15,7 +17,7 @@ export function WhatThisCovers({
       <div className="mx-auto max-w-6xl px-6">
         <MaskedHeading
           as="h2"
-          text="What This Service Covers"
+          text={heading}
           className="font-display text-2xl font-semibold text-heading md:text-3xl"
         />
         <StaggerGrid className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">

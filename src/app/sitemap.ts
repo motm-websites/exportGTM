@@ -43,11 +43,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const intelligenceRoutes: MetadataRoute.Sitemap = intelligenceCombinations.map((combo) => ({
-    url: `${BASE_URL}/intelligence/${combo.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  const intelligenceRoutes: MetadataRoute.Sitemap = intelligenceCombinations
+    .filter((combo) => !combo.noindex)
+    .map((combo) => ({
+      url: `${BASE_URL}/intelligence/${combo.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
 
   const caseStudyRoutes: MetadataRoute.Sitemap = caseStudies.map((study) => ({
     url: `${BASE_URL}/case-studies/${study.slug}`,

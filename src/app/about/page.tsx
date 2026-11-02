@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { MaskedHeading } from "@/components/animation/MaskedHeading";
 import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
 import { Button } from "@/components/ui/Button";
 import { HomeEyebrow } from "@/components/ui/SectionHeading";
 import { AboutImageBlock } from "@/components/sections/about/AboutImageBlock";
+import { ProseBlock } from "@/components/sections/services/ProseBlock";
 import { aboutContent } from "@/content/about";
+import { contactInfo } from "@/content/site";
 
 export const metadata: Metadata = {
   title: { absolute: aboutContent.metaTitle },
@@ -44,7 +46,7 @@ export default function AboutPage() {
               ))}
             </div>
             <div className="mt-8">
-              <Button href="/contact?intent=strategy-call">
+              <Button href="/contact">
                 {aboutContent.ctaLabel}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
@@ -70,6 +72,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <ProseBlock heading={aboutContent.motm.heading} body={aboutContent.motm.body} />
 
       <AboutImageBlock
         heading={aboutContent.whatWeBelieve.heading}
@@ -139,6 +143,30 @@ export default function AboutPage() {
         flip
       />
 
+      <section className="bg-panel px-6 py-20 md:py-28">
+        <div className="mx-auto max-w-3xl">
+          <MaskedHeading
+            as="h2"
+            text={aboutContent.findUsHeading}
+            className="font-display text-2xl font-semibold text-heading md:text-3xl"
+          />
+          <address className="mt-6 flex flex-col gap-4 text-base not-italic text-body md:text-lg">
+            <span className="flex items-start gap-3">
+              <MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" /> {contactInfo.address}
+            </span>
+            {contactInfo.phones.map((phone) => (
+              <a
+                key={phone}
+                href={`tel:${phone.replace(/\s+/g, "")}`}
+                className="flex items-center gap-3 hover:text-accent"
+              >
+                <Phone className="h-5 w-5 shrink-0 text-accent" /> {phone}
+              </a>
+            ))}
+          </address>
+        </div>
+      </section>
+
       <section className="relative overflow-hidden px-6 py-24 md:py-32">
         <DriftingOrbs variant="cta" />
         <div className="relative mx-auto max-w-2xl text-center">
@@ -149,7 +177,7 @@ export default function AboutPage() {
             className="mx-auto font-display text-2xl font-semibold text-heading md:text-4xl"
           />
           <div className="mt-9">
-            <Button href="/contact?intent=strategy-call">
+            <Button href="/contact">
               {aboutContent.ctaLabel}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Plus, MessagesSquare } from "lucide-react";
 import { MaskedHeading } from "@/components/animation/MaskedHeading";
+import { HomeEyebrow, homeHeadingClass } from "@/components/ui/SectionHeading";
 import { GsapReveal } from "@/components/animation/GsapReveal";
 import { EASE } from "@/lib/motion";
 import type { ServiceFaq } from "@/content/services";
@@ -12,10 +13,18 @@ export function FaqAccordion({
   faqs,
   tone = "default",
   variant = "default",
+  heading = "Frequently Asked Questions",
+  answersInHtml = false,
+  homeHeading = false,
 }: {
   faqs: ServiceFaq[];
   tone?: "default" | "panel";
   variant?: "default" | "split";
+  heading?: string;
+  /** Keep closed answers in the server HTML (hidden) so crawlers can read them. */
+  answersInHtml?: boolean;
+  /** Homepage heading style (pill eyebrow, larger heading, gradient on the last two words). */
+  homeHeading?: boolean;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const split = variant === "split";
@@ -91,8 +100,14 @@ export function FaqAccordion({
               )}
             </button>
             <AnimatePresence initial={false}>
+              {!open && answersInHtml && (
+                <p key="hidden" hidden>
+                  {faq.answer}
+                </p>
+              )}
               {open && (
                 <motion.div
+                  key="open"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -124,19 +139,36 @@ export function FaqAccordion({
       {split ? (
         <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <span
-              aria-hidden
-              className="grid h-14 w-14 place-items-center rounded-2xl text-white shadow-lg"
-              style={{ background: "var(--gradient-accent)" }}
-            >
-              <MessagesSquare className="h-7 w-7" strokeWidth={1.5} />
-            </span>
-            <span className="eyebrow mt-6 block text-body/60">FAQs</span>
-            <MaskedHeading
-              as="h2"
-              text="Frequently Asked Questions"
-              className="mt-3 font-display text-2xl font-semibold text-heading md:text-3xl"
-            />
+            {homeHeading ? (
+              <>
+                <HomeEyebrow>
+                  <MessagesSquare aria-hidden className="h-3.5 w-3.5" strokeWidth={2} />
+                  FAQs
+                </HomeEyebrow>
+                <MaskedHeading
+                  as="h2"
+                  text={heading}
+                  gradientWords={2}
+                  className={`mt-5 text-heading ${homeHeadingClass}`}
+                />
+              </>
+            ) : (
+              <>
+                <span
+                  aria-hidden
+                  className="grid h-14 w-14 place-items-center rounded-2xl text-white shadow-lg"
+                  style={{ background: "var(--gradient-accent)" }}
+                >
+                  <MessagesSquare className="h-7 w-7" strokeWidth={1.5} />
+                </span>
+                <span className="eyebrow mt-6 block text-body/60">FAQs</span>
+                <MaskedHeading
+                  as="h2"
+                  text={heading}
+                  className="mt-3 font-display text-2xl font-semibold text-heading md:text-3xl"
+                />
+              </>
+            )}
             <div
               aria-hidden
               className="mt-6 h-1 w-16 rounded-full"
@@ -150,7 +182,7 @@ export function FaqAccordion({
           <span className="eyebrow text-body/60">FAQs</span>
           <MaskedHeading
             as="h2"
-            text="Frequently Asked Questions"
+            text={heading}
             className="mt-3 font-display text-2xl font-semibold text-heading md:text-3xl"
           />
           {list}

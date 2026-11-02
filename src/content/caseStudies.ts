@@ -10,16 +10,26 @@ export const caseStudies: CaseStudyContent[] = [
     metaTitle: "Industrial Belt Manufacturer — Export Expansion Case Study | ExportGTM",
     metaDescription:
       "How an Indian industrial belt manufacturer built an international buyer pipeline from zero: 300+ companies researched, 120+ qualified importers identified.",
-    h1: "Industrial Belt Manufacturer: Building an International Pipeline From Zero",
+    h1: "Industrial belt manufacturer: building an international importer pipeline from zero",
     context:
       "An Indian industrial belt manufacturer with strong domestic production capability, seeking to build an international sales pipeline from scratch. The client's name and logo are published only with written permission — until then, this case is kept descriptive rather than named.",
     challenge:
-      "Strong product and manufacturing capability, but no established route into international markets and no visibility into which overseas buyers actually matched the product.",
+      "A manufacturer with strong domestic production capability had no established route into international markets and no view of which overseas buyers matched the product.",
+    // shortcut: target markets, buyer types, outreach rounds, channels, permissioned results figures
+    // and the client quote are [SUPPLY] in the brief; add them here once supplied.
     approach:
-      "Structured export market and buyer research combined with qualification — operating as an extension of the client's internal export effort, rather than a one-off research drop.",
+      "Structured export-market and buyer research combined with qualification, operating as an extension of the client's export effort rather than a one-off research drop.",
     outcome:
-      "Sustained international growth across a multi-year engagement, built on a foundation of researched companies and qualified importer introductions.",
-    outcomeStats: ["300+ companies researched", "120+ qualified importers identified"],
+      "Sustained international growth across a multi-year engagement, built on researched companies and qualified importer introductions.",
+    outcomeStats: [
+      "300+ companies researched",
+      "120+ qualified importers identified",
+      "Multi-year engagement",
+    ],
+    links: [
+      { label: "Export market selection", href: "/services/export-market-selection" },
+      { label: "International buyer acquisition", href: "/services/international-buyer-acquisition" },
+    ],
   },
   {
     slug: "api-manufacturer-latin-america",

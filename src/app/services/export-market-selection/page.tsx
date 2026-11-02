@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ServiceHero } from "@/components/sections/services/ServiceHero";
 import { WhatThisCovers } from "@/components/sections/services/WhatThisCovers";
 import { WhoThisIsFor } from "@/components/sections/services/WhoThisIsFor";
 import { ProcessTimeline } from "@/components/sections/services/ProcessTimeline";
 import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
 import { ServiceProofCta } from "@/components/sections/services/ServiceProofCta";
+import { ProseBlock } from "@/components/sections/services/ProseBlock";
+import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { exportMarketSelection as service } from "@/content/services";
+import {
+  exportMarketSelection as service,
+  exportMarketSelectionExtras as extras,
+} from "@/content/services";
 import { siteMeta } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -43,11 +49,26 @@ export default function ExportMarketSelectionPage() {
       />
 
       <ServiceHero service={service} />
-      <WhatThisCovers features={service.covers} />
-      <WhoThisIsFor heading={service.framework.heading} body={service.framework.body} tone="panel" />
-      <ProcessTimeline note={service.processNote} />
-      <FaqAccordion faqs={service.faqs} tone="panel" variant="split" />
-      <ServiceProofCta service={service} />
+      <WhatThisCovers features={service.covers} heading={extras.coversHeading} />
+      <ProcessTimeline
+        steps={extras.steps}
+        tone="panel"
+        note={
+          <Link href="/services" className="font-semibold text-accent hover:underline">
+            Our five-step export growth method
+          </Link>
+        }
+      />
+      <WhoThisIsFor heading={service.framework.heading} body={service.framework.body} />
+      <ProseBlock heading={extras.engagement.heading} body={extras.engagement.body} tone="panel" />
+      <ServiceProofCta
+        service={service}
+        heading={extras.proof.heading}
+        caseHref={extras.proof.href}
+        caseLinkLabel={extras.proof.linkLabel}
+      />
+      <FaqAccordion faqs={service.faqs} tone="panel" variant="split" answersInHtml />
+      <RelatedLinks links={extras.related} />
     </>
   );
 }

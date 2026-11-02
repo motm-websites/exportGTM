@@ -1,5 +1,8 @@
 import type { BlogArticle } from "./types";
 
+// shortcut: named author, named reviewer, "Last updated" date and FAQs are added per post once supplied
+// (brief Section 12); the template renders them as soon as the fields are set.
+
 export const blogArticles: BlogArticle[] = [
   {
     slug: "uae-vs-germany-first-export-market",
@@ -13,6 +16,7 @@ export const blogArticles: BlogArticle[] = [
     coverImage: "/images/blog/uae-vs-germany-first-export-market.png",
     reviewer: "ExportGTM Editorial Team",
     publishDate: "2026-02-10",
+    serviceLinks: [{ label: "Export market selection", href: "/services/export-market-selection" }],
     body: [
       {
         kind: "p",
@@ -66,6 +70,7 @@ export const blogArticles: BlogArticle[] = [
     coverImage: "/images/blog/documentation-mistakes-that-delay-export-deals.png",
     reviewer: "ExportGTM Editorial Team",
     publishDate: "2026-02-17",
+    serviceLinks: [{ label: "International sales execution", href: "/services/international-sales-execution" }],
     body: [
       {
         kind: "p",
@@ -115,6 +120,7 @@ export const blogArticles: BlogArticle[] = [
     coverImage: "/images/blog/direct-buyers-vs-distributors-founders-guide.png",
     reviewer: "ExportGTM Editorial Team",
     publishDate: "2026-02-24",
+    serviceLinks: [{ label: "International GTM strategy", href: "/services/international-gtm-strategy" }],
     body: [
       {
         kind: "p",

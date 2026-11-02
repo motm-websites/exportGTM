@@ -3,6 +3,7 @@ import { IntelligenceHero } from "@/components/sections/intelligence/Intelligenc
 import { IntelligenceClosingCta } from "@/components/sections/intelligence/IntelligenceClosingCta";
 import { ProseBlock } from "@/components/sections/services/ProseBlock";
 import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
+import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { intelligenceCombinations } from "@/content/intelligence";
 
@@ -14,7 +15,14 @@ export const metadata: Metadata = {
   title: { absolute: combo.metaTitle },
   description: combo.metaDescription,
   alternates: { canonical: `/intelligence/${combo.slug}` },
+  robots: combo.noindex ? { index: false, follow: true } : undefined,
 };
+
+const serviceLinks = [
+  { label: "Export market selection", href: "/services/export-market-selection" },
+  { label: "International buyer acquisition", href: "/services/international-buyer-acquisition" },
+  { label: "Overseas distributor identification", href: "/services/overseas-distributor-identification" },
+];
 
 export default function AutoComponentsUnitedStatesPage() {
   return (
@@ -34,14 +42,12 @@ export default function AutoComponentsUnitedStatesPage() {
         countryName={combo.countryName}
         industryName={combo.industryName}
         h1={combo.h1}
-        dataAsOf={combo.dataAsOf}
-        verifyAgainst="DGFT and US customs authorities"
       />
-      <ProseBlock heading="Demand & Opportunity" body={combo.demandOpportunity} tone="panel" />
-      <ProseBlock heading="Regulatory & Import Requirements" body={combo.regulatoryRequirements} />
-      <ProseBlock heading="Buyer Landscape" body={combo.buyerLandscape} tone="panel" />
-      <ProseBlock heading="How ExportGTM Helps Here" body={combo.howWeHelp} />
-      <FaqAccordion faqs={combo.faqs} tone="panel" />
+      <ProseBlock heading="Demand and opportunity" body={combo.demandOpportunity} tone="panel" />
+      <ProseBlock heading="Regulatory and import requirements" body={combo.regulatoryRequirements} />
+      <ProseBlock heading="Buyer landscape" body={combo.buyerLandscape} tone="panel" />
+      <RelatedLinks links={serviceLinks} heading="How ExportGTM helps" />
+      <FaqAccordion faqs={combo.faqs} tone="panel" answersInHtml />
       <IntelligenceClosingCta industryName={combo.industryName} countryName={combo.countryName} />
     </>
   );

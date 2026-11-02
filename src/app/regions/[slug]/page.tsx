@@ -6,8 +6,10 @@ import { RegionClosingCta } from "@/components/sections/regions/RegionClosingCta
 import { IndustriesOpportunity } from "@/components/sections/countries/IndustriesOpportunity";
 import { ProseBlock } from "@/components/sections/services/ProseBlock";
 import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
+import { WhatThisCovers } from "@/components/sections/services/WhatThisCovers";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { regions, regionFullContent } from "@/content/regions";
+import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
+import { regions, regionFullContent, countryPages } from "@/content/regions";
 import { siteMeta } from "@/content/site";
 
 export function generateStaticParams() {
@@ -46,6 +48,11 @@ export default async function RegionPage({
 
   const full = regionFullContent[slug];
 
+  // Country pages appear here once marked live in countryPages.
+  const liveCountries = countryPages
+    .filter((c) => c.region === slug && c.live)
+    .map((c) => ({ label: c.name, href: c.href }));
+
   return (
     <>
       <JsonLd
@@ -69,6 +76,9 @@ export default async function RegionPage({
         }}
       />
       <RegionHero region={region} content={full} />
+      {full.countrySnapshot && (
+        <WhatThisCovers features={full.countrySnapshot} heading="Country snapshot" tone="panel" />
+      )}
       <IndustriesOpportunity
         countryName={region.name}
         industries={full.whereFit}
@@ -77,11 +87,26 @@ export default async function RegionPage({
       <IndustriesOpportunity
         countryName={region.name}
         industries={full.buyerEvaluation}
-        heading="What Buyers in This Region Typically Evaluate"
+        heading={full.buyerEvaluationHeading ?? "What Buyers in This Region Typically Evaluate"}
       />
-      <ProseBlock heading="How ExportGTM Helps" body={full.howWeHelp} tone="panel" />
-      <RegionalFramework />
-      <FaqAccordion faqs={full.faqs} tone="panel" />
+      {full.compliance && (
+        <ProseBlock heading={full.compliance.heading} body={full.compliance.body} tone="panel" />
+      )}
+      <ProseBlock
+        heading="How ExportGTM Helps"
+        body={full.howWeHelp}
+        tone={full.compliance ? "default" : "panel"}
+      />
+      <RegionalFramework variant={slug === "middle-east-gcc" ? "cards" : "timeline"} />
+      <FaqAccordion
+        faqs={full.faqs}
+        tone="panel"
+        variant={slug === "middle-east-gcc" ? "split" : "default"}
+        answersInHtml={slug === "middle-east-gcc"}
+      />
+      {liveCountries.length > 0 && (
+        <RelatedLinks heading={`Countries in ${region.name}`} links={liveCountries} />
+      )}
       <RegionClosingCta regionName={region.name} ctaLabel={full.ctaLabel} />
     </>
   );

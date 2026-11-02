@@ -7,6 +7,8 @@ import { IndustryClosingCta } from "@/components/sections/industries/IndustryClo
 import { IndustriesOpportunity } from "@/components/sections/countries/IndustriesOpportunity";
 import { ProseBlock } from "@/components/sections/services/ProseBlock";
 import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
+import { WhatThisCovers } from "@/components/sections/services/WhatThisCovers";
+import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { industries, industryFullContent } from "@/content/industries";
 import { siteMeta } from "@/content/site";
@@ -73,19 +75,28 @@ export default async function IndustryPage({
         }}
       />
       <IndustryHero name={industry.name} icon={Icon} content={full} />
-      <IndustriesOpportunity
-        countryName={industry.name}
-        industries={full.whoWeTarget}
-        heading="Who We Target"
-      />
+      {full.buyerSegments ? (
+        <WhatThisCovers features={full.buyerSegments.items} heading={full.buyerSegments.heading} />
+      ) : (
+        <IndustriesOpportunity
+          countryName={industry.name}
+          industries={full.whoWeTarget}
+          heading="Who We Target"
+        />
+      )}
+      {full.regionLinks && (
+        <RelatedLinks links={full.regionLinks.links} heading={full.regionLinks.heading} tone="panel" />
+      )}
       <IndustriesOpportunity
         countryName={industry.name}
         industries={full.whatWeSolve}
-        heading="What We Solve"
+        heading={full.problemsHeading ?? "What We Solve"}
       />
       <CategoryApproach />
-      <ProseBlock heading="Regional Opportunities" body={full.regionalOpportunities} tone="panel" />
-      <FaqAccordion faqs={full.faqs} />
+      {!full.regionLinks && (
+        <ProseBlock heading="Regional Opportunities" body={full.regionalOpportunities} tone="panel" />
+      )}
+      <FaqAccordion faqs={full.faqs} answersInHtml={full.faqAnswersInHtml} />
       <IndustryClosingCta industryName={industry.name} ctaLabel={full.ctaLabel} />
     </>
   );

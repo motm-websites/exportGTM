@@ -47,8 +47,9 @@ export function CountUp({
 
   return (
     <motion.span ref={ref} className={className}>
+      {/* Server-render the final value so crawlers and no-JS readers never see "0" */}
       {prefix}
-      {(0).toFixed(decimals)}
+      {value.toFixed(decimals)}
       {suffix}
     </motion.span>
   );

@@ -31,6 +31,12 @@ export function CaseStudyHero({ study }: { study: CaseStudyContent }) {
             <dt className="text-body/50">Services Used</dt>
             <dd className="mt-1 font-medium text-heading">{study.servicesUsed.join(", ")}</dd>
           </div>
+          {study.duration && (
+            <div>
+              <dt className="text-body/50">Duration</dt>
+              <dd className="mt-1 font-medium text-heading">{study.duration}</dd>
+            </div>
+          )}
         </dl>
 
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">

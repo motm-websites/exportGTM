@@ -8,9 +8,9 @@ import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
 import { caseStudies } from "@/content/caseStudies";
 
 export const metadata: Metadata = {
-  title: { absolute: "Export Success Stories | Indian Companies Selling Internationally — ExportGTM" },
+  title: { absolute: "Export Case Studies for Indian Manufacturers | ExportGTM" },
   description:
-    "Real client outcomes from Export Market Selection, Buyer Development, and Export Sales engagements. See how Indian exporters found buyers and closed international deals.",
+    "See how Indian manufacturers built international buyer pipelines, distributor networks and export orders with ExportGTM.",
   alternates: { canonical: "/case-studies" },
 };
 
@@ -23,7 +23,10 @@ export default function CaseStudiesPage() {
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="CASE STUDIES"
-          heading="Real Results From Indian Companies We've Helped Go Global"
+          heading="Export case studies from Indian manufacturers"
+          // shortcut: "Real engagements, real numbers, published with permission." is held back until
+          // every listed case has permissioned figures.
+          intro="Each case shows the challenge, what we did and what changed."
           as="h1"
         />
 

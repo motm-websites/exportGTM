@@ -24,8 +24,15 @@ export function ArticleHero({ article }: { article: BlogArticle }) {
           className="mt-5 font-display text-3xl font-semibold leading-[1.15] text-heading md:text-5xl"
         />
         <p className="mt-6 text-sm text-body/70">
-          ExportGTM Editorial · Reviewed by {article.reviewer} ·{" "}
+          {article.author ? `By ${article.author}` : "ExportGTM Editorial"} · Reviewed by{" "}
+          {article.reviewer} ·{" "}
           <time dateTime={article.publishDate}>{formatDate(article.publishDate)}</time> ·{" "}
+          {article.updatedDate && (
+            <>
+              Last updated{" "}
+              <time dateTime={article.updatedDate}>{formatDate(article.updatedDate)}</time> ·{" "}
+            </>
+          )}
           {getReadTimeMinutes(article)} min read
         </p>
 

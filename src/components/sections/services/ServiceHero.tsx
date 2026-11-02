@@ -27,7 +27,7 @@ export function ServiceHero({ service }: { service: ServiceContent }) {
           />
           <p className="mt-6 text-[0.9375rem] leading-relaxed text-body md:text-base">{service.intro}</p>
           <div className="mt-8">
-            <Button href={service.ctaHref}>
+            <Button href={service.ctaHref} trackEvent={service.ctaEvent}>
               {service.ctaLabel}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>

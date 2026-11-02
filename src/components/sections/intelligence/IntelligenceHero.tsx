@@ -14,8 +14,8 @@ export function IntelligenceHero({
   countryName: string;
   industryName: string;
   h1: string;
-  dataAsOf: string;
-  verifyAgainst: string;
+  dataAsOf?: string;
+  verifyAgainst?: string;
 }) {
   return (
     <section className="relative overflow-hidden px-6 pt-32 pb-16">
@@ -38,7 +38,9 @@ export function IntelligenceHero({
           </Button>
         </div>
 
-        <DataCurrencyNote dataAsOf={dataAsOf} verifyAgainst={verifyAgainst} />
+        {dataAsOf && verifyAgainst && (
+          <DataCurrencyNote dataAsOf={dataAsOf} verifyAgainst={verifyAgainst} />
+        )}
       </div>
     </section>
   );

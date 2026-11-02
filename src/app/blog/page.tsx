@@ -7,9 +7,9 @@ import { blogArticles, blogTopics } from "@/content/blog";
 import { siteMeta } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Export Insights & Trade Commentary for Indian Businesses | ExportGTM Blog" },
+  title: { absolute: "Export Guides for Indian Manufacturers | ExportGTM" },
   description:
-    "Timely commentary on trade-policy changes, export-market trends, and buyer-development strategy for Indian exporters.",
+    "Practical export guides for Indian manufacturers: choosing markets, finding buyers and distributors, pricing, documents and payment terms.",
   alternates: { canonical: "/blog" },
 };
 
@@ -20,7 +20,7 @@ export default function BlogPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "Export Insights for Indian Businesses Going Global",
+          name: "Export insights and guides for Indian manufacturers",
           url: `${siteMeta.url}/blog`,
           hasPart: blogArticles.map((a) => ({
             "@type": "BlogPosting",
@@ -33,8 +33,8 @@ export default function BlogPage() {
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="EXPORT INSIGHTS"
-          heading="Export Insights for Indian Businesses Going Global"
-          intro="Timely commentary on trade-policy changes, export-market trends, and buyer-development strategy for Indian exporters."
+          heading="Export insights and guides for Indian manufacturers"
+          intro="Practical guides on choosing export markets, finding buyers and distributors, pricing and payment terms, written by people who do this work. Updated regularly."
           as="h1"
         />
 

@@ -40,6 +40,7 @@ export interface ServiceCardData {
   href: string;
   description: string;
   image: string;
+  linkLabel?: string;
 }
 
 export interface ProcessStep {
@@ -95,6 +96,11 @@ export interface BlogArticle {
   reviewer: string;
   publishDate: string;
   body: BlogBlock[];
+  /** Section 12 fields; each shows only once filled with supplied, real details. */
+  author?: string;
+  updatedDate?: string;
+  faqs?: { question: string; answer: string }[];
+  serviceLinks?: { label: string; href: string }[];
 }
 
 export interface CaseStudyContent {
@@ -112,8 +118,20 @@ export interface CaseStudyContent {
   outcome: string;
   outcomeStats: string[];
   quote?: Testimonial;
+  /** Section 11.3 template fields; shown only when filled. */
+  duration?: string;
+  learned?: string;
+  links?: { label: string; href: string }[];
 }
 
+/**
+ * Country x industry page. Template (brief Section 11.4) for new pages:
+ * title "Export [Product] from India to [Country] | ExportGTM"; H1 "Exporting [Product] from India to [Country]";
+ * key facts (HS codes, duty range, certifications, buyer tiers, payment terms, route to market), each with
+ * source and year; demand; regulatory; buyer landscape; pricing and payment terms; route to market;
+ * how ExportGTM helps (service links); 4+ unique FAQs; sources block with last and next review dates.
+ * Publish (index) a page only when every data field has a source; until then set `noindex`.
+ */
 export interface IntelligenceCombination {
   slug: string;
   countrySlug: string;
@@ -124,7 +142,8 @@ export interface IntelligenceCombination {
   metaDescription: string;
   h1: string;
   cardSnapshot: string;
-  dataAsOf: string;
+  dataAsOf?: string;
+  noindex?: boolean;
   demandOpportunity: string;
   regulatoryRequirements: string;
   buyerLandscape: string;
@@ -142,6 +161,11 @@ export interface IndustryFullContent {
   regionalOpportunities: string;
   faqs: { question: string; answer: string }[];
   ctaLabel: string;
+  /** Optional Section 10.2 template sections; pages without them keep the older layout. */
+  buyerSegments?: { heading: string; items: { title: string; description: string }[] };
+  regionLinks?: { heading: string; links: { label: string; href: string; description: string }[] };
+  problemsHeading?: string;
+  faqAnswersInHtml?: boolean;
 }
 
 export interface IndustryApproachStep {
@@ -163,6 +187,7 @@ export interface ProofCardData {
   description: string;
   stats?: string[];
   href: string;
+  linkLabel?: string;
 }
 
 export interface Testimonial {

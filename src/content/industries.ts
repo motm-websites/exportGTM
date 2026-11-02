@@ -50,6 +50,48 @@ export const industries: IndustryCardData[] = [
   },
 ];
 
+// /industries hub copy (brief Section 10.1).
+// shortcut: cells tagged [CONFIRM] in the brief are left empty (all priority regions except
+// Pumps, and Manufacturing's products and buyers); fill them in once confirmed.
+export const industriesHubContent = {
+  metaTitle: "Industry Export Guidance for Manufacturers | ExportGTM",
+  metaDescription:
+    "Export strategy for pumps and valves, machinery, automation, engineering components and packaging equipment: buyers, markets and channels.",
+  h1: "Export guidance by industry for Indian B2B manufacturers",
+  subhead: "Built for Complex B2B Sales",
+  intro:
+    "Buyers in each industry compare different things: certifications, test evidence, lead times, service. We build the market and buyer strategy around those criteria, not a generic export pitch.",
+  comparison: [
+    {
+      slug: "pumps-valves-fluid-handling",
+      products: "Centrifugal and dosing pumps, valves, compressors",
+      buyers: "OEMs, EPC contractors, distributors, MRO buyers",
+      regions: "Middle East & GCC, Africa, Europe",
+    },
+    {
+      slug: "machinery-capital-equipment",
+      products: "Production machinery and plant equipment",
+      buyers: "Manufacturers, project companies, dealers",
+    },
+    {
+      slug: "industrial-automation-electrical",
+      products: "Panels, drives, controls, switchgear",
+      buyers: "OEMs, system integrators, distributors",
+    },
+    {
+      slug: "engineering-precision-components",
+      products: "Castings, forgings, machined parts, assemblies",
+      buyers: "OEMs, tier suppliers, distributors",
+    },
+    {
+      slug: "packaging-process-equipment",
+      products: "Packaging machinery and process lines",
+      buyers: "Converters and processors, dealers",
+    },
+    { slug: "manufacturing" },
+  ] as { slug: string; products?: string; buyers?: string; regions?: string }[],
+};
+
 const sharedIntro =
   "International growth for this category is rarely won by generic export promotion. Buyers compare technical capability, application fit, quality evidence, total cost, delivery reliability and after-sales support. ExportGTM builds the market and buyer strategy around those realities.";
 
@@ -184,16 +226,104 @@ export const industryFullContent: Record<string, IndustryFullContent> = {
     faqs: sharedFaqs,
     ctaLabel: "Find the Right International Market",
   },
+  // Brief Section 10.2, the template for the other industry pages.
+  // shortcut: "Products we help you export" [CONFIRM: product list] and "Standards and documents
+  // buyers ask for" [VERIFY: standards per product line] are held back until approved.
   "pumps-valves-fluid-handling": {
-    metaTitle: "Export Opportunities for Indian Pumps, Valves & Fluid Equipment",
+    metaTitle: "Export Pumps and Valves from India | ExportGTM",
     metaDescription:
-      "Build international buyer and distributor pipelines for pumps, valves, compressors and fluid-handling products.",
-    h1: "Export Opportunities for Indian Pumps, Valves & Fluid Equipment",
-    intro: sharedIntro,
+      "Export strategy for Indian pump, valve and compressor makers: target buyers, distributors, standards and regions, from market choice to qualified orders.",
+    h1: "Export pumps, valves and fluid-handling equipment from India",
+    intro:
+      "International growth in this category is rarely won by generic export promotion. Buyers compare technical capability, application fit, quality evidence, total cost, delivery reliability and after-sales support. We build the market and buyer strategy around those criteria.",
     whoWeTarget: sharedWhoWeTarget,
-    whatWeSolve: sharedWhatWeSolve,
+    buyerSegments: {
+      heading: "Who buys, and what they check",
+      items: [
+        {
+          title: "OEMs and packagers",
+          description: "Consistent quality, drawings and long-term supply.",
+        },
+        {
+          title: "EPC and project contractors",
+          description:
+            "Approved-vendor lists, standards compliance, test documentation and delivery schedules.",
+        },
+        {
+          title: "Industrial distributors and MRO buyers",
+          description: "Availability, spares, price and technical support.",
+        },
+        {
+          title: "Utilities, water and process industries",
+          description: "Performance data, materials and references.",
+        },
+      ],
+    },
+    // shortcut: Intelligence pages for pumps or valves are linked per region once published.
+    regionLinks: {
+      heading: "Where to look first",
+      links: [
+        {
+          label: "Middle East & GCC",
+          href: "/regions/middle-east-gcc",
+          description: "Industrial projects, energy and MRO with distributor-led channels.",
+        },
+        {
+          label: "Europe",
+          href: "/regions/europe",
+          description: "Quality-led procurement that rewards documentation readiness.",
+        },
+        {
+          label: "Africa",
+          href: "/regions/africa",
+          description: "Infrastructure and water projects through distributors.",
+        },
+      ],
+    },
+    problemsHeading: "Problems we solve",
+    whatWeSolve: [
+      "Too many markets and no clear priority.",
+      "Heavy reliance on trade fairs and referrals.",
+      "Unqualified distributor lists.",
+      "Domestic messaging copied into overseas markets.",
+      "Long sales cycles with no follow-up motion.",
+      "No visibility into which region or segment converts.",
+    ],
     regionalOpportunities: sharedRegionalOpportunities,
-    faqs: sharedFaqs,
+    faqAnswersInHtml: true,
+    faqs: [
+      {
+        question: "Which region is best for Indian pump and valve exporters?",
+        answer:
+          "There is no single answer. The Gulf suits many first-time exporters because of project demand and fast buyer response. Europe rewards strong documentation. We score regions against your product range, certifications and margin needs.",
+      },
+      // HS code examples held back until [VERIFY: 6-digit codes per product].
+      {
+        question: "How do we find qualified overseas buyers for pumps and valves?",
+        answer:
+          "We start from your HS codes and the applications you serve, then map contractors, distributors and end users and verify decision-makers.",
+      },
+      {
+        question: "How do we identify technically capable distributors?",
+        answer:
+          "We screen for product conflicts, customer overlap, technical sales and service ability, stock and spares support and financial standing, then check references before introducing anyone.",
+      },
+      {
+        question: "Should we sell directly or through a channel partner?",
+        answer:
+          "Standard products with simple support can sell direct. Engineered products and replacement markets usually need local stock and service, which favours distributors. We recommend a route per market.",
+      },
+      {
+        question: "How do we compete on more than price?",
+        answer:
+          "By showing evidence: test reports, material certificates, references, lead times and spares availability. We build these into your buyer-facing documents and outreach.",
+      },
+      {
+        question: "What documents should we have ready before outreach?",
+        answer:
+          "A product catalogue with technical data, ISO and product certificates, sample test reports, a reference list with permission, and a price and lead-time structure for a first order. We review these during market selection.",
+      },
+    ],
     ctaLabel: "Find the Right International Market",
   },
   "packaging-process-equipment": {

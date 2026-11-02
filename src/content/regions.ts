@@ -19,6 +19,10 @@ export interface RegionFullContent {
   howWeHelp: string;
   faqs: RegionFaq[];
   ctaLabel: string;
+  /** Optional sections, added per region as the brief provides them. */
+  countrySnapshot?: { title: string; description: string }[];
+  buyerEvaluationHeading?: string;
+  compliance?: { heading: string; body: string };
 }
 
 export const regionalFramework = {
@@ -88,14 +92,68 @@ export const regions: RegionCardData[] = [
   },
 ];
 
+// Regions hub copy (brief Section 9.1).
+export const regionsHubContent = {
+  metaTitle: "Export Markets by Region for Indian Exporters | ExportGTM",
+  metaDescription:
+    "Compare Middle East & GCC, Europe, North America, Southeast Asia, Asia-Pacific and Africa for Indian industrial exporters, by buyers and channels.",
+  intro:
+    "Treating every country as a separate experiment is slow and expensive. Buyer behaviour, channel structure and compliance are shared across many markets in a region, so we prioritise regions first and then choose the first countries inside them.",
+  // shortcut: Middle East's "Gulf conformity schemes to prepare" is held back until [VERIFY] is done;
+  // Southeast Asia, Asia-Pacific and Africa use their existing card snapshot until [CONFIRM: regional copy].
+  comparison: {
+    "middle-east-gcc": "Projects, infrastructure, energy and MRO; distributor- and agent-led channels.",
+    europe:
+      "Engineering, precision components, OEM supply; quality-led procurement; CE marking and ISO-based documentation expected.",
+    "north-america":
+      "Supply-chain diversification, specialised manufacturing; mix of direct and distributor routes; trial orders common before volume.",
+  } as Record<string, string>,
+  closing: {
+    text: "Not sure which region fits your product?",
+    selectorLabel: "Use the Market Selector",
+    contactLabel: "Talk to us",
+  },
+};
+
+// Planned country pages (brief Section 9.1). Set `live: true` once a page is published;
+// the region page then links to it automatically.
+// shortcut: URL pattern /regions/<region>/<country> is a proposal, confirm before building the routes.
+export const countryPages: { name: string; region: string; href: string; live: boolean }[] = [
+  { name: "United Arab Emirates", region: "middle-east-gcc", href: "/regions/middle-east-gcc/uae", live: false },
+  { name: "Saudi Arabia", region: "middle-east-gcc", href: "/regions/middle-east-gcc/saudi-arabia", live: false },
+  { name: "Germany", region: "europe", href: "/regions/europe/germany", live: false },
+  { name: "United Kingdom", region: "europe", href: "/regions/europe/united-kingdom", live: false },
+  { name: "United States", region: "north-america", href: "/regions/north-america/united-states", live: false },
+  { name: "Vietnam", region: "southeast-asia", href: "/regions/southeast-asia/vietnam", live: false },
+];
+
 export const regionFullContent: Record<string, RegionFullContent> = {
   "middle-east-gcc": {
-    metaTitle: "Export Opportunities in the Middle East & GCC for Indian Manufacturers",
+    metaTitle: "Export to the Middle East & GCC from India | ExportGTM",
     metaDescription:
-      "Middle East export market strategy for Indian manufacturers, engineering companies and industrial suppliers—buyer targeting, distributors, channels and sales execution.",
-    h1: "Expand Into the Middle East With a Regional Strategy—Not a Single-Country Bet.",
+      "Middle East and GCC export strategy for Indian manufacturers: where buyers are, how distributors work, compliance to prepare and how to sequence entry.",
+    h1: "Expand into the Middle East with a regional strategy, not a single-country bet",
     intro:
-      "The Middle East is not one buyer market. Procurement expectations, project structures, distributor models and competitive dynamics vary across the Gulf and wider region. For Indian industrial companies, the opportunity is strongest when market selection, buyer targeting and channel design are treated as one regional system.",
+      "The Middle East is not one buyer market. Procurement expectations, project structures and distributor models vary across the Gulf and the wider region. For Indian industrial companies the opportunity is strongest when market selection, buyer targeting and channel design are planned together.",
+    // shortcut: Saudi "product conformity steps to prepare" is held back until [VERIFY]; the
+    // Qatar/Oman/Kuwait/Bahrain note is held back until [CONFIRM: approve country notes].
+    countrySnapshot: [
+      {
+        title: "United Arab Emirates",
+        description:
+          "Fast response times, strong India trade ties and a re-export role that can open wider GCC and African reach. A common first market for Indian exporters.",
+      },
+      {
+        title: "Saudi Arabia",
+        description: "Large industrial, energy and infrastructure demand, with project-driven procurement.",
+      },
+    ],
+    buyerEvaluationHeading: "What buyers in the region evaluate",
+    // shortcut: the conformity sentence is held back until [VERIFY: Saudi and UAE conformity schemes and wording].
+    compliance: {
+      heading: "Compliance and payment terms to prepare",
+      body: "First orders often open with letters of credit and can move to more flexible terms as trust builds.",
+    },
     whereFit: [
       "Industrial machinery and equipment",
       "Engineering components",
@@ -105,44 +163,45 @@ export const regionFullContent: Record<string, RegionFullContent> = {
       "Energy and infrastructure-related products",
     ],
     buyerEvaluation: [
-      "Project-driven procurement and structured enterprise buying",
-      "Strong role for distributors, agents and technically capable channel partners",
-      "Importance of local service, response speed and relationship access",
-      "Regional hubs that can provide wider market reach",
-      "Need for credible quality, certifications, delivery reliability and after-sales support",
+      "Project-driven procurement and structured enterprise buying.",
+      "A strong role for distributors, agents and technically capable channel partners.",
+      "Local service, response speed and relationship access.",
+      "Credible quality evidence, certifications, delivery reliability and after-sales support.",
     ],
     howWeHelp:
       "We combine regional market selection, industry-specific ICP development, buyer and distributor mapping, region-aware messaging and sales execution. The objective is not to create a large contact list; it is to identify the commercial pockets where your product has a defensible reason to win.",
     faqs: [
       {
-        question: "Should we enter one market or several markets in this region?",
+        question: "Should we enter one market or several in this region?",
         answer:
-          "The Middle East is not one buyer market — procurement expectations, project structures and distributor models vary across the Gulf and wider region, so we sequence entry around where your product applications and buyer segments have the strongest fit rather than launching everywhere at once.",
+          "Start with one or two markets where your product and buyers fit best, and use them to learn the channel and documentation. The UAE often serves as the first step because of its trade links and re-export role. Expand once you have evidence of traction.",
       },
       {
         question: "Do we need a distributor or can we sell directly?",
         answer:
-          "Distributors, agents and technically capable channel partners play a strong role here given project-driven procurement and the importance of local service and response speed — we compare direct, distributor and hybrid routes as part of the framework.",
+          "Both models are used. Project and equipment sales often involve local distributors or agents who hold relationships with contractors and end users. Direct sales can work for specific accounts. We compare both for your product.",
       },
       {
         question: "How do we identify qualified industrial buyers?",
         answer:
-          "We map the relevant industrial clusters and account universe across machinery, engineering, automation, fluid-handling and energy/infrastructure applications, then activate qualified accounts and partners rather than a large generic contact list.",
+          "We start from your product’s applications and HS codes, then map industrial clusters, contractors, distributors and end users, and verify companies and decision-makers before outreach.",
       },
+      // shortcut: "country conformity marks" clause held back until [VERIFY: country-specific schemes].
       {
         question: "What certifications or technical evidence will buyers expect?",
         answer:
-          "Buyers need credible quality, certifications, delivery reliability and after-sales support — we build positioning around the buyer's technical and commercial criteria before outreach begins.",
+          "Expect quality system certificates (such as ISO 9001), test and material certificates, and the product standards that apply to your category.",
       },
       {
         question: "How should we price for the region?",
         answer:
-          "Pricing follows the route to market you choose — direct, distributor or hybrid — since project-driven procurement and channel margins shape what a competitive price looks like in this region.",
+          "Price from landed cost under the Incoterm the buyer expects, add channel margin if you use a distributor, and compare with competing international suppliers. We help you build this.",
       },
+      // [CONFIRM: typical pilot length] held back; the confirmed sentence stays.
       {
         question: "How long should we validate the market before investing further?",
         answer:
-          "We measure pipeline and refine the regional model before scaling — validation is evidence-led, not calendar-led, and continues until qualified accounts and partners show real traction.",
+          "Run a defined pilot with target accounts and partners, then review meetings, opportunities and orders before adding local hires or stock.",
       },
     ],
     ctaLabel: "Build My Regional Export Strategy",

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { ArticleHero } from "@/components/sections/blog/ArticleHero";
 import { ArticleBody } from "@/components/sections/blog/ArticleBody";
 import { ArticleClosingCta } from "@/components/sections/blog/ArticleClosingCta";
+import { FaqAccordion } from "@/components/sections/services/FaqAccordion";
+import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { blogArticles } from "@/content/blog";
 import { siteMeta } from "@/content/site";
@@ -48,7 +50,10 @@ export default async function BlogArticlePage({
           headline: article.title,
           description: article.metaDescription,
           datePublished: article.publishDate,
-          author: { "@type": "Organization", name: siteMeta.name, url: siteMeta.url },
+          ...(article.updatedDate && { dateModified: article.updatedDate }),
+          author: article.author
+            ? { "@type": "Person", name: article.author }
+            : { "@type": "Organization", name: siteMeta.name, url: siteMeta.url },
           reviewedBy: { "@type": "Organization", name: article.reviewer },
           publisher: { "@type": "Organization", name: siteMeta.name, url: siteMeta.url },
           mainEntityOfPage: `${siteMeta.url}/blog/${slug}`,
@@ -56,6 +61,23 @@ export default async function BlogArticlePage({
       />
       <ArticleHero article={article} />
       <ArticleBody blocks={article.body} />
+      {article.faqs && (
+        <>
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: article.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            }}
+          />
+          <FaqAccordion faqs={article.faqs} tone="panel" answersInHtml />
+        </>
+      )}
+      {article.serviceLinks && <RelatedLinks links={article.serviceLinks} heading="Related service" />}
       <ArticleClosingCta />
     </>
   );

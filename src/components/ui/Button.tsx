@@ -11,6 +11,8 @@ interface ButtonProps {
   variant?: "primary" | "secondary" | "ghost";
   className?: string;
   onClick?: () => void;
+  /** GA4/GTM event name pushed to dataLayer on click. */
+  trackEvent?: string;
 }
 
 const base =
@@ -24,11 +26,21 @@ const variants = {
   ghost: "text-heading hover:text-accent",
 };
 
-export function Button({ href, children, variant = "primary", className, onClick }: ButtonProps) {
+export function Button({
+  href,
+  children,
+  variant = "primary",
+  className,
+  onClick,
+  trackEvent,
+}: ButtonProps) {
   const { openContactModal } = useContactModal();
   const isContactCta = href.startsWith("/contact");
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (trackEvent) {
+      (window as unknown as { dataLayer?: object[] }).dataLayer?.push({ event: trackEvent });
+    }
     if (isContactCta) {
       e.preventDefault();
       openContactModal();

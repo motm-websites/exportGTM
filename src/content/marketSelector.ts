@@ -45,6 +45,7 @@ export const marketSelectorContent = {
       question: "How much certification, localization, competition and relationship-building friction exists?",
     },
   ],
-  primaryCtaLabel: "Get My Export Market Score",
+  // The live-tool copy (nine questions, "Start the assessment") replaces this once the tool ships.
+  primaryCtaLabel: "Join the waitlist",
   secondaryCtaLabel: "Discuss My International GTM",
 };

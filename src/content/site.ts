@@ -16,6 +16,7 @@ export const siteMeta = {
 export const primaryNav: NavItem[] = [
   {
     label: "Services",
+    href: "/services",
     dropdown: [
       {
         label: "Export Market Selection",
@@ -156,6 +157,7 @@ export const footerColumns: FooterColumn[] = [
   {
     title: "Services",
     links: [
+      { label: "All Services", href: "/services" },
       { label: "Export Market Selection", href: "/services/export-market-selection" },
       { label: "International GTM Strategy", href: "/services/international-gtm-strategy" },
       { label: "International Buyer Acquisition", href: "/services/international-buyer-acquisition" },

@@ -54,6 +54,12 @@ export function Proof() {
                   <p className="mt-4 text-sm leading-relaxed text-white/70 md:text-base">
                     {featured.description}
                   </p>
+                  {featured.linkLabel && (
+                    <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+                      {featured.linkLabel}
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  )}
                 </div>
 
                 {featured.stats && (

@@ -5,7 +5,17 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { ServiceContent } from "@/content/services";
 
-export function ServiceProofCta({ service }: { service: ServiceContent }) {
+export function ServiceProofCta({
+  service,
+  heading = "Real Indian Companies. Real Export Outcomes.",
+  caseHref = "/case-studies",
+  caseLinkLabel,
+}: {
+  service: ServiceContent;
+  heading?: string;
+  caseHref?: string;
+  caseLinkLabel?: string;
+}) {
   return (
     <section className="relative overflow-hidden px-6 py-24 md:py-32">
       <DriftingOrbs variant="cta" />
@@ -14,11 +24,11 @@ export function ServiceProofCta({ service }: { service: ServiceContent }) {
         <MaskedHeading
           as="h2"
           variant="hero"
-          text="Real Indian Companies. Real Export Outcomes."
+          text={heading}
           className="mx-auto mt-3 font-display text-2xl font-semibold text-heading md:text-4xl"
         />
 
-        <Card href="/case-studies" className="mt-10 text-left">
+        <Card href={caseHref} className="mt-10 text-left">
           <span className="eyebrow text-gradient-accent">Featured Case</span>
           <h3 className="mt-3 font-display text-xl font-semibold text-heading">
             Industrial Belt Manufacturer — Export Expansion
@@ -32,10 +42,16 @@ export function ServiceProofCta({ service }: { service: ServiceContent }) {
               </li>
             ))}
           </ul>
+          {caseLinkLabel && (
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+              {caseLinkLabel}
+              <ArrowRight className="h-4 w-4" />
+            </span>
+          )}
         </Card>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Button href={service.ctaHref}>
+          <Button href={service.ctaHref} trackEvent={service.ctaEvent}>
             {service.ctaLabel}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>

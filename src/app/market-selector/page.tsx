@@ -40,11 +40,11 @@ export default function MarketSelectorPage() {
           />
           <p className="mt-6 text-base text-body md:text-lg">{content.intro}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button href="/contact?intent=strategy-call">
+            <Button href="/contact">
               {content.primaryCtaLabel}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-            <Button href="/contact?intent=proposal" variant="secondary">
+            <Button href="/contact" variant="secondary">
               {content.secondaryCtaLabel}
             </Button>
           </div>
@@ -113,11 +113,11 @@ export default function MarketSelectorPage() {
             deserves deeper research.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <Button href="/contact?intent=strategy-call">
+            <Button href="/contact">
               {content.primaryCtaLabel}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-            <Button href="/contact?intent=proposal" variant="secondary">
+            <Button href="/contact" variant="secondary">
               {content.secondaryCtaLabel}
             </Button>
           </div>

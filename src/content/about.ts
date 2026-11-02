@@ -1,14 +1,20 @@
 export const aboutContent = {
-  metaTitle: "About ExportGTM | India → World B2B Market Expansion",
+  metaTitle: "About ExportGTM | Export Consulting for Indian B2B",
   metaDescription:
-    "Learn how ExportGTM helps Indian manufacturers and B2B industrial companies build repeatable international revenue.",
+    "Meet the team behind ExportGTM, the export consulting brand of MOTM Technologies helping Indian manufacturers find markets, buyers and distributors.",
   eyebrow: "ABOUT EXPORTGTM",
-  h1: "Build International Revenue Without Guessing Your Way Into New Markets.",
+  h1: "About ExportGTM: export consultants for Indian B2B companies",
   opening:
-    "ExportGTM exists for Indian B2B companies that know they can compete internationally but need a clearer path from product-market fit to buyers, partners and revenue.\n\nWe bring market selection, international GTM strategy, buyer acquisition, distributor development and sales execution into one commercial journey. Instead of handing over a market report and stopping there, we help move from evidence to action.",
+    "ExportGTM helps Indian B2B companies that know they can compete internationally find a clearer path from product to buyers, partners and revenue. We bring market selection, GTM strategy, buyer acquisition, distributor development and sales execution into one commercial journey, so you receive action, not only a report.",
+  // shortcut: "Our team" [SUPPLY: leader bios] and "Our credentials" [CONFIRM] are added once supplied.
+  // MOTM experience sentence and motm.tech link are held back until [CONFIRM].
+  motm: {
+    heading: "Part of MOTM Technologies",
+    body: "ExportGTM is a brand under MOTM Technologies, a B2B execution firm.",
+  },
   whatWeBelieve: {
-    heading: "Our Trust Principle",
-    body: "Case studies and performance claims should be published only when supported by real, sourced and permissioned client evidence.",
+    heading: "Our trust principle",
+    body: "We publish case studies and performance claims only when they are supported by real, sourced and permissioned client evidence.",
   },
   processFramework: {
     heading: "Our Operating Model",
@@ -41,8 +47,11 @@ export const aboutContent = {
     body: "Manufacturing, engineering, machinery, industrial automation, industrial products, precision components, process equipment and B2B technology companies with meaningful international growth ambitions.",
   },
   trackRecord: {
-    heading: "What We Measure",
-    body: "Priority markets selected. Target accounts identified. Qualified meetings. Distributor candidates. Active opportunities. Pipeline. Commercial progress.",
+    heading: "What we measure",
+    body: "Priority markets selected, target accounts identified, qualified meetings, distributor candidates, active opportunities, pipeline and commercial progress.",
   },
+  // Email held back until [CONFIRM: preferred @exportgtm.com address]; LinkedIn and Google Business
+  // Profile links are added once real URLs exist.
+  findUsHeading: "Where to find us",
   ctaLabel: "Talk to an International GTM Expert",
 };

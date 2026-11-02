@@ -27,7 +27,7 @@ export function ClosingCta() {
           {closingCtaContent.supporting}
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <Button href={closingCtaContent.primaryCta.href}>
+          <Button href={closingCtaContent.primaryCta.href} trackEvent="cta_home_primary">
             {closingCtaContent.primaryCta.label}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>

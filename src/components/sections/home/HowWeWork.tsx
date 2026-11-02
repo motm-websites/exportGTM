@@ -44,7 +44,7 @@ export function HowWeWork() {
           {/* Spine through the centre of the number badges */}
           <div
             aria-hidden
-            className="absolute top-8 bottom-8 left-8 w-px opacity-40 md:left-10"
+            className="absolute top-8 bottom-8 left-6 w-0.5 rounded-full opacity-30 md:left-7"
             style={{ background: "var(--gradient-accent)" }}
           />
 
@@ -54,17 +54,19 @@ export function HowWeWork() {
               return (
                 <StaggerItem key={step.title}>
                   <div className="group flex items-start gap-4 sm:gap-5 md:gap-7">
-                    <span className="relative z-10 grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-full border border-accent/20 bg-white font-display text-2xl font-semibold text-accent shadow-sm transition-all duration-300 group-hover:border-transparent group-hover:text-white group-hover:shadow-lg md:h-20 md:w-20 md:text-3xl">
-                      <span
-                        aria-hidden
-                        className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                        style={{ background: "var(--gradient-accent)" }}
-                      />
-                      <span className="relative">0{i + 1}</span>
+                    <span
+                      aria-hidden
+                      className="relative z-10 mt-4 grid h-12 w-12 shrink-0 place-items-center rounded-full font-display text-xl font-bold text-white shadow-[0_10px_24px_-10px_rgba(205,62,45,0.6)] ring-4 ring-panel transition-transform duration-300 group-hover:scale-110 md:h-14 md:w-14 md:text-2xl"
+                      style={{ background: "var(--gradient-accent)" }}
+                    >
+                      {i + 1}
                     </span>
 
                     <div className="flex-1 rounded-2xl border border-black/8 bg-white p-5 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-[0_24px_50px_-24px_rgba(205,62,45,0.3)] md:p-6">
-                      <div className="flex items-center gap-3">
+                      <p className="text-xs font-semibold tracking-wide text-accent uppercase">
+                        Step {i + 1} of {steps.length}
+                      </p>
+                      <div className="mt-1.5 flex items-center gap-3">
                         <Icon aria-hidden className="h-5 w-5 text-accent" strokeWidth={1.75} />
                         <h3 className="font-display text-xl font-semibold text-heading">
                           {step.title}

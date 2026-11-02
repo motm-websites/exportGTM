@@ -4,6 +4,7 @@ import { CaseStudyHero } from "@/components/sections/case-studies/CaseStudyHero"
 import { CaseStudyQuote } from "@/components/sections/case-studies/CaseStudyQuote";
 import { CaseStudyClosingCta } from "@/components/sections/case-studies/CaseStudyClosingCta";
 import { ProseBlock } from "@/components/sections/services/ProseBlock";
+import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { caseStudies } from "@/content/caseStudies";
 import { siteMeta } from "@/content/site";
@@ -55,10 +56,12 @@ export default async function CaseStudyPage({
         }}
       />
       <CaseStudyHero study={study} />
-      <ProseBlock heading="The Challenge" body={study.challenge} tone="panel" />
-      <ProseBlock heading="Our Approach" body={study.approach} />
-      <ProseBlock heading="The Outcome" body={study.outcome} tone="panel" />
+      <ProseBlock heading="Challenge" body={study.challenge} tone="panel" />
+      <ProseBlock heading="What we did" body={study.approach} />
+      <ProseBlock heading="Results" body={study.outcome} tone="panel" />
       {study.quote && <CaseStudyQuote quote={study.quote} />}
+      {study.learned && <ProseBlock heading="What we learned" body={study.learned} />}
+      {study.links && <RelatedLinks links={study.links} tone="panel" />}
       <CaseStudyClosingCta />
     </>
   );

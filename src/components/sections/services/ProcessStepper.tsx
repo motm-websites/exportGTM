@@ -10,14 +10,23 @@ import {
   Compass,
   Rocket,
   TrendingUp,
+  BarChart3,
 } from "lucide-react";
 import { MaskedHeading } from "@/components/animation/MaskedHeading";
-import { processSteps } from "@/content/services";
+import { processSteps as defaultSteps } from "@/content/services";
 
-// Same order as processSteps: Assess, Select, Design, Activate, Scale.
-const stepIcons = [ClipboardCheck, Crosshair, Compass, Rocket, TrendingUp];
+// Same order as the default processSteps: Assess, Select, Design, Activate, Scale.
+const stepIcons = [ClipboardCheck, Crosshair, Compass, Rocket, TrendingUp, BarChart3];
 
-export function ProcessStepper({ note, tone }: { note: string; tone: "default" | "panel" }) {
+export function ProcessStepper({
+  note,
+  tone,
+  steps: processSteps = defaultSteps,
+}: {
+  note: React.ReactNode;
+  tone: "default" | "panel";
+  steps?: { title: string; description: string }[];
+}) {
   const [active, setActive] = useState(0);
   const last = processSteps.length - 1;
   const step = processSteps[active];
@@ -53,7 +62,8 @@ export function ProcessStepper({ note, tone }: { note: string; tone: "default" |
           <div
             role="tablist"
             aria-label="Engagement stages"
-            className="relative grid grid-cols-5"
+            className="relative grid"
+            style={{ gridTemplateColumns: `repeat(${processSteps.length}, minmax(0, 1fr))` }}
             onKeyDown={(e) => {
               const delta = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
               if (!delta) return;
@@ -149,7 +159,7 @@ export function ProcessStepper({ note, tone }: { note: string; tone: "default" |
           </div>
         </div>
 
-        {note && <p className="mt-10 text-center text-sm text-body/70">{note}</p>}
+        {note && <div className="mt-10 text-center text-sm text-body/70">{note}</div>}
       </div>
     </section>
   );
