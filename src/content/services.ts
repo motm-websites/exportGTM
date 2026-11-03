@@ -232,118 +232,178 @@ export const exportMarketSelectionExtras = {
 export const internationalGtmStrategy: ServiceContent = {
   slug: "international-gtm-strategy",
   name: "International GTM Strategy",
-  metaTitle: "International GTM Strategy for Manufacturers | ExportGTM",
+  metaTitle: "International GTM Strategy for Indian Manufacturers: Win Buyers Faster",
   metaDescription:
-    "Build an international go-to-market plan: overseas ICP, positioning, pricing and route to market designed around how industrial buyers actually purchase.",
+    "A practical international GTM strategy for Indian manufacturers: choose the right market, define your ICP, set landed-cost pricing and launch with a 90-day plan.",
   eyebrow: "INTERNATIONAL GTM STRATEGY",
-  h1: "International Go-to-Market Strategy for Indian Manufacturers",
+  h1: "International GTM Strategy for Indian Manufacturers",
   intro:
-    "Your domestic sales playbook cannot simply be translated into another market. Industrial buyers evaluate suppliers differently across regions: procurement processes, technical requirements, pricing expectations, partner models and trust-building cycles all change.\n\nWe build a practical international go-to-market strategy that connects market insight directly to buyer acquisition and sales execution, so the plan becomes campaigns, accounts and meetings, not a slide deck.",
+    "Selling abroad is not selling at home with a longer shipping time. Overseas buyers check suppliers differently, approve them more slowly and expect prices that already include freight, duties and channel margin. We help you build a go-to-market plan around how those buyers actually buy, then turn it into target accounts, outreach and real meetings, so you end up with a working launch plan instead of a slide deck.",
   covers: [
     {
-      title: "International ideal customer profile (ICP)",
+      title: "International ICP",
       description:
-        "the companies, applications, buyer roles and commercial traits that make an account a strong fit.",
+        "The companies, applications, buyer roles and commercial traits that make an overseas account a genuinely good fit.",
     },
     {
-      title: "Segment prioritisation",
+      title: "Segment ranking",
       description:
-        "target segments ranked by reachability, deal potential, competition and sales-cycle complexity.",
+        "Target segments scored on how reachable they are, deal size, competition and sales-cycle length.",
     },
     {
-      title: "Positioning by region",
+      title: "Regional positioning",
       description:
-        "a value proposition built on quality evidence, certifications, delivery, total cost and support, compared with the alternatives buyers consider.",
+        "A value proposition built on quality proof, certifications, delivery, total cost and support, compared honestly with the alternatives buyers already consider.",
     },
     {
       title: "Pricing and commercial model",
       description:
-        "landed cost, channel margins, Incoterms and buyer expectations, instead of a domestic price list.",
+        "Landed cost, channel margins, Incoterms and buyer expectations, in place of a domestic price list.",
     },
     {
       title: "Route to market",
-      description: "direct, distributor or hybrid, chosen for your product complexity and buyer access.",
+      description:
+        "Direct, distributor or hybrid, picked for your product complexity and how easily you can reach buyers.",
     },
     {
       title: "Launch plan",
-      description: "first accounts, campaigns, channel actions, milestones and reporting.",
+      description: "First accounts, campaigns, channel actions, milestones and reporting.",
     },
     {
       title: "Sales motion",
       description:
-        "stages from first contact to technical evaluation, quotation and commercial closure, with the CRM stages to match.",
+        "Every stage from first contact to technical evaluation, quotation and close, with matching CRM stages.",
     },
   ],
   framework: {
-    heading: "Who this is for",
-    body: "Indian manufacturers with technical products that have chosen a target region and need a clear plan before committing sales resources.\n\nIf you are still deciding which region to enter, start with export market selection.",
+    heading: "Is this right for you?",
+    body: "Indian manufacturers with a technical product who are clear on their target region and want a solid plan before committing sales resources.\n\nIf you have not yet decided which region or country to enter, begin with export market selection.",
     fit: {
       good: [
-        "Indian manufacturers with technical products",
-        "A target region already chosen",
-        "Need a clear plan before committing sales resources",
-        "Want positioning, pricing and route to market decided first",
+        "An Indian manufacturer with a technical product",
+        "Clear on your target region already",
+        "Looking for a solid plan before committing sales resources",
+        "Keen to settle positioning, pricing and route to market first",
       ],
       notFitLabel: "Start one step earlier if",
-      notFit: "You are still deciding which region or country to enter.",
-      alternative: { label: "Start with export market selection", href: "/services/export-market-selection" },
+      notFit: "You have not yet decided which region or country to enter.",
+      alternative: { label: "Begin with export market selection", href: "/services/export-market-selection" },
     },
   },
   processNote: "",
   faqs: [
     {
-      question: "What is an international go-to-market strategy?",
+      question: "What is an international go-to-market strategy for a manufacturer?",
       answer:
-        "It is the plan for how you will win customers in a specific overseas region: who you target, what you promise, how you price, how you reach buyers and what the sales process looks like. For manufacturers it also covers certification evidence and channel choice.",
+        "It is your plan for winning customers in one specific overseas region. It spells out who you sell to, what you promise them, how you price, how you reach them, and how a first conversation becomes a purchase order. For manufacturers it also covers the proof buyers ask for (certifications, quality documents, sample approvals) and the choice between selling direct or through partners.",
     },
     {
       question: "How is it different from our domestic sales plan?",
       answer:
-        "Buyers, procurement rules, competitors and trust signals change by region. A plan that works domestically usually needs a new customer profile, new proof points, landed-cost pricing and a different channel model.",
+        "At home you already know the buyers, the language of procurement and the price people expect. Abroad, all of that changes. Buying committees are different, technical approvals take longer, prices have to absorb freight, duties and channel margins, and trust is built differently. A domestic plan copied overseas usually stalls at the first RFQ.",
     },
     {
       question: "Do we need a separate strategy for each country?",
       answer:
-        "We plan at region level first, because many buyer behaviours and channel structures are shared within a region. We then adapt messaging, pricing and compliance for the first one or two countries.",
+        "Not always. Countries with similar buyer behaviour, standards and channels can share one core strategy, such as Germany and the Netherlands. We build one framework per region and then adjust pricing, messaging and certifications country by country where they truly differ.",
     },
     {
       question: "How do you set export prices?",
       answer:
-        "We start from landed cost: ex-works cost, freight, insurance, duties, channel margin and payment terms under the chosen Incoterm. We then compare it with competing suppliers so the price is credible and still profitable.",
+        "We work backwards from the buyer's landed cost: your ex-works price, freight, insurance, duties, partner or distributor margin, payment terms and the Incoterm you will quote. The result is a price band you can defend in a negotiation and still make money on, instead of a domestic price list with a markup.",
     },
     {
       question: "What does positioning mean for an industrial product?",
       answer:
-        "It means the reasons a technical buyer should shortlist you: certifications, test evidence, delivery reliability, support and total cost. We build these into the messaging and the documents buyers ask for.",
+        "It means giving a buyer a clear, provable reason to put you on their approved-supplier list. For industrial products that rarely means a slogan. It means quality evidence, relevant certifications, delivery reliability, total cost of ownership and support, set against the suppliers the buyer already trusts.",
     },
     {
       question: "Can we execute the plan ourselves?",
       answer:
-        "Yes. The plan is written so your team can run it. If you prefer, our buyer acquisition and sales execution services carry it out.",
+        "Yes. The plan is written so your team can run it: a named target-account list, messaging, a channel plan, CRM stages and 90-day milestones. If you would rather not build the outreach engine in-house, our buyer acquisition and sales execution services can pick it up from there.",
     },
   ],
   proofNote:
-    "For a Pune precision components supplier, a narrower European ICP and PPAP-ready positioning turned 260 target accounts into 9 RFQs and an annual OEM supply contract.",
-  ctaLabel: "Plan My International GTM",
-  ctaHref: "/contact",
+    "A Pune precision components supplier narrowed its European ICP and positioned around PPAP-ready quality. 260 target accounts produced a reply rate of about 9%, 23 qualified meetings and 9 RFQs, and led to an annual OEM supply contract.",
+  ctaLabel: "Book a Free GTM Consultation",
+  ctaHref: "/contact?intent=strategy-call",
   ctaEvent: "cta_gtm_strategy",
 };
 
-// Page-only sections for /services/international-gtm-strategy (brief Section 5).
+// Page-only sections for /services/international-gtm-strategy.
 export const internationalGtmStrategyExtras = {
-  coversHeading: "What you receive",
+  ctaNote: "A 30-minute call to pressure-test your target market and agree the first moves. No obligation.",
+  coversHeading: "What you get",
+  coversIntro: "One complete plan covering who to target, what to promise, what to charge and how to launch.",
+  framework: {
+    heading: "The GTM framework we use",
+    intro:
+      "Every engagement runs on the same five building blocks. Each one answers a question your sales team will otherwise be guessing at.",
+    pillars: [
+      {
+        pillar: "Market",
+        question: "Where should we sell first?",
+        answer:
+          "We start from your shortlist or from our market-selection work, then test each region on demand, competition, regulation and how easy it is to reach buyers. The output is one priority region and a clear reason for choosing it.",
+      },
+      {
+        pillar: "ICP",
+        question: "Who exactly is the right buyer?",
+        answer:
+          "We define the target company (size, industry, application), the buying committee (engineer, purchaser, quality head) and the signals that show an account is ready to buy. Tight beats broad: a narrow ICP is what turns outreach into replies.",
+      },
+      {
+        pillar: "Channel",
+        question: "Direct, distributor or both?",
+        answer:
+          "We weigh product complexity, service needs, deal size and buyer access to choose the route, then design the sales process and CRM stages around it.",
+      },
+      {
+        pillar: "Pricing",
+        question: "What can we charge and still win?",
+        answer:
+          "We build the price from the buyer's landed cost: freight, duties, insurance, partner margin, payment terms and Incoterm. You get a price band you can defend in negotiation.",
+      },
+      {
+        pillar: "90-day plan",
+        question: "What happens first, and how do we know it is working?",
+        answer:
+          "We convert the strategy into a first-wave account list, messaging, campaign calendar, owners and weekly metrics, so the first quarter has clear targets.",
+      },
+    ],
+  },
+  ninetyDays: {
+    heading: "What the 90 days look like",
+    phases: [
+      {
+        phase: "Days 1–30: Foundation",
+        focus:
+          "Confirm the target region, finalise the ICP and buying committee, build the first-wave account list, and complete positioning and landed-cost pricing.",
+      },
+      {
+        phase: "Days 31–60: Launch",
+        focus:
+          "Go live with outreach, set up the CRM stages, brief any channel partners, and start booking first conversations and sample or quotation requests.",
+      },
+      {
+        phase: "Days 61–90: Learn and scale",
+        focus:
+          "Review reply rates, meetings and RFQs, tighten the ICP and messaging based on what buyers say, and decide where to put more effort in the next quarter.",
+      },
+    ],
+  },
   steps: [
     {
       title: "Inputs",
-      description: "We start from the region priorities set in market selection, or from your own shortlist.",
+      description: "We begin with your region priorities from market selection, or your own shortlist.",
     },
     {
       title: "Buyer and segment work",
-      description: "We define the ICP, the buying committee and the segments to approach first.",
+      description: "We define the ICP, the buying committee and which segments to approach first.",
     },
     {
       title: "Positioning and pricing",
-      description: "We build messaging and a landed-cost price logic for the region.",
+      description: "We write the messaging and the landed-cost price logic for the region.",
     },
     {
       title: "Route and motion",
@@ -351,28 +411,41 @@ export const internationalGtmStrategyExtras = {
     },
     {
       title: "Launch plan",
-      description:
-        "We turn the strategy into a first-wave account list, campaign plan and 90-day milestones.",
+      description: "We hand over a first-wave account list, campaign plan and 90-day milestones.",
     },
   ],
   proof: {
-    heading: "Proof",
+    heading: "Proof: results from real engagements",
+    title: "Precision machined components supplier, Germany and the Netherlands",
     href: "/case-studies/precision-components-supplier-germany-netherlands",
-    linkLabel: "Read the case study",
+    linkLabel: "Read the full case study",
+    allLabel: "Browse all case studies",
   },
-  // shortcut: landed cost calculator link is added once the calculator is live.
   related: [
-    { label: "Export market selection", href: "/services/export-market-selection" },
-    { label: "International sales execution", href: "/services/international-sales-execution" },
-    { label: "Export markets by region", href: "/regions" },
+    {
+      label: "Export market selection",
+      href: "/services/export-market-selection",
+      description: "Choose the right country before you plan.",
+    },
+    {
+      label: "International sales execution",
+      href: "/services/international-sales-execution",
+      description: "Run the sales process once the plan is set.",
+    },
+    {
+      label: "Export markets by region",
+      href: "/regions",
+      description: "Compare regions side by side.",
+    },
     {
       label: "A Founder's Guide to Choosing Between Direct Buyers and Distributors",
       href: "/blog/direct-buyers-vs-distributors-founders-guide",
+      description: "The channel decision explained.",
     },
     {
       label: "International buyer acquisition",
       href: "/services/international-buyer-acquisition",
-      description: "Put the plan to work: target accounts, decision-maker research and outreach that creates qualified conversations.",
+      description: "Target accounts, decision-maker research and outreach that creates qualified conversations.",
       featured: true,
     },
   ],
@@ -526,16 +599,16 @@ export const internationalBuyerAcquisitionExtras = {
 export const overseasDistributorIdentification: ServiceContent = {
   slug: "overseas-distributor-identification",
   name: "Overseas Distributor Identification",
-  metaTitle: "Find Overseas Distributors & Channel Partners | ExportGTM",
+  metaTitle: "Distributor Identification Services for Indian Manufacturers",
   metaDescription:
-    "Map, qualify and onboard overseas distributors and agents for industrial products, with due diligence, territory analysis and partner outreach.",
+    "Distributor identification services for Indian manufacturers: map, vet and shortlist overseas distributors with due diligence and onboarding support.",
   eyebrow: "OVERSEAS DISTRIBUTOR IDENTIFICATION",
-  h1: "Find Overseas Distributors Who Can Sell, Support and Grow Your Product",
+  h1: "Distributor Identification Services for Indian Manufacturers",
   intro:
-    "The wrong distributor can cost more than no distributor. A partner without technical capability, customer access or commitment can hold a territory for years while creating the illusion of market presence.\n\nWe map and qualify distributors, agents and channel partners against the commercial requirements of your product and target region, then support the first steps of the relationship.",
+    "We find, vet and shortlist overseas distributors who can sell, service and grow your product, then manage the first conversations until a signed partner is in place.\n\nThe wrong distributor can cost more than no distributor. We confirm genuine interest before any introduction, so you only meet partners who want to talk.",
   covers: [
     {
-      title: "Distributor mapping",
+      title: "Distributor map",
       description: "a region-specific universe of partners by product category, industry and territory.",
     },
     {
@@ -543,143 +616,259 @@ export const overseasDistributorIdentification: ServiceContent = {
       description: "where coverage is strong and where complementary partners may be needed.",
     },
     {
-      title: "Partner qualification",
-      description:
-        "product conflicts, customer overlap, sales capability, technical depth and market experience.",
+      title: "Scored shortlist",
+      description: "ranked candidates with scoring rationale and contact details.",
     },
     {
-      title: "Capability assessment",
-      description:
-        "technical sales, service support, warehousing and logistics where relevant, and commercial capacity.",
+      title: "Capability assessments",
+      description: "technical sales, service, warehousing and commercial capacity.",
     },
     {
-      title: "Partner outreach",
-      description: "we engage candidates and confirm genuine interest before any introduction.",
+      title: "Outreach and confirmed-interest report",
+      description: "who responded, what they asked and where they stand.",
     },
     {
-      title: "Due diligence support",
-      description: "reference checks, business verification and red-flag review before commitment.",
+      title: "Due diligence pack",
+      description: "verification, references and red flags for each finalist.",
     },
     {
-      title: "Onboarding support",
-      description: "early training, commercial alignment and relationship management after selection.",
+      title: "Onboarding plan",
+      description: "training, commercial alignment and a first-90-days roadmap.",
     },
   ],
   framework: {
-    heading: "Who this is for",
-    body: "Indian manufacturers of technical, service-dependent or capital products, where local presence, stock or after-sales support decides the sale.\n\nIf your product is simple and sold on price, direct buyer acquisition may be a better route.",
-    fit: {
-      good: [
-        "Indian manufacturers of technical or capital products",
-        "Service-dependent products that need after-sales support",
-        "Buyers who expect local presence or stock",
-        "Sales that depend on a partner on the ground",
-      ],
-      notFitLabel: "A better route may be direct if",
-      notFit: "Your product is simple and sold mainly on price, so a distributor's margin adds cost without adding value.",
-      alternative: { label: "See buyer acquisition", href: "/services/international-buyer-acquisition" },
-    },
+    heading: "Why distributor identification services for Indian manufacturers matter",
+    body: "A distributor who lacks technical capability, customer access or commitment can hold your territory for years and create the illusion of market presence. For Indian manufacturers of technical, service-dependent or capital products, local stock, installation and after-sales support often decide the sale. Our distributor identification services for Indian manufacturers replace guesswork, trade-fair business cards and cold referrals with a structured, evidence-based search.\n\nThis service suits you if you make industrial, engineering, medical, automotive, energy or other capital or consumable products where a local partner must stock, demonstrate or service the product. If your product is simple and sold mainly on price, direct buyer acquisition may be the better route, and we will tell you that honestly.",
   },
   processNote: "",
-  // shortcut: "How long does it take to find a distributor?" is held back until [CONFIRM: timeline] is resolved.
+  // shortcut: "How much does it cost?" and "Which industries and countries do you cover?" are held back until pricing and coverage are filled in.
   faqs: [
     {
       question: "Should we use a distributor or an agent?",
       answer:
-        "Use a distributor when stock, local service or credit are needed and you want the partner to own the customer relationship in a territory. Use an agent when you want to keep control of pricing and invoicing and only need local introductions.",
+        "Use a distributor when stock, local service or credit are needed and you want the partner to own the customer relationship. Use an agent when you want to control pricing and invoicing and need only local introductions.",
     },
     {
       question: "When should we give a distributor exclusivity?",
       answer:
-        "Only after they show commitment. Link exclusivity to minimum purchase or sales targets, a limited territory, a fixed term and clear termination rights, and review it regularly.",
+        "Only after a trial period with clear targets. Tie exclusivity to minimum annual purchases, marketing commitments and a right to terminate if targets are missed. Start non-exclusive or with a limited territory if the market is unproven.",
     },
     {
       question: "How many distributors do we need per country?",
       answer:
-        "It depends on the size of the market and the product. Smaller markets often work with one strong partner. Larger or fragmented markets may need regional partners with clear territory limits.",
+        "Small and mid-sized markets usually need one primary distributor. Large or fragmented countries may need regional distributors by geography or by industry vertical. We recommend a structure during territory analysis.",
     },
     {
       question: "How do you verify a distributor?",
       answer:
-        "We check company records, the product portfolio for conflicts, customer references, technical and service capability and financial standing, and review red flags before any introduction.",
+        "We check business registration and trading history, review financial standing where available, speak with referees including suppliers and customers, confirm physical premises and staff capability, and screen for red flags such as litigation, payment disputes or conflicting exclusive agreements.",
     },
     {
       question: "What should a distributor agreement cover?",
       answer:
-        "Territory, exclusivity and its conditions, minimum targets, term and termination, pricing and payment terms, service and warranty duties, intellectual property, and governing law and dispute resolution. Your legal counsel should draft and review the agreement; we support the commercial structure.",
+        "Territory, exclusivity and its conditions, minimum purchase targets, pricing and payment terms, branding and IP use, service and warranty duties, reporting, term and renewal, termination rights and governing law. Have it reviewed by a qualified international trade lawyer.",
+    },
+    {
+      question: "How long does distributor identification take?",
+      answer:
+        "Typically 6 to 10 weeks from kickoff to a vetted shortlist and first introductions, depending on the number of countries.",
+    },
+    {
+      question: "Do you guarantee a signed distributor?",
+      answer:
+        "No. We guarantee a rigorous, documented process and qualified, interested candidates. The final commercial decision is yours.",
     },
   ],
   proofNote:
-    "For a Rajkot pump manufacturer we mapped 180 distributors, vetted them on service capability and brand conflicts, and helped sign stocking partners in the UAE and Kenya.",
-  ctaLabel: "Find My Distributors",
-  ctaHref: "/contact",
+    "An Indian industrial belt manufacturer needed qualified overseas partners and buyers beyond its existing network.",
+  ctaLabel: "Get a Distributor Shortlist Proposal",
+  ctaHref: "/contact?intent=proposal",
   ctaEvent: "cta_distributors",
 };
 
-// Page-only sections for /services/overseas-distributor-identification (brief Section 7).
-// shortcut: "Engagement and timeline" copy is entirely [CONFIRM] (duration, scope), so only the explainer is rendered.
+// Page-only sections for /services/overseas-distributor-identification.
+// shortcut: pricing, countries covered and case-study specifics are [Fill in] in the brief, so they are not rendered yet.
 export const overseasDistributorIdentificationExtras = {
-  coversHeading: "What you receive",
+  hero: {
+    secondaryCta: { label: "Book a 30-minute Strategy Call", href: "/contact?intent=strategy-call" },
+    stats: [
+      { value: "300+", label: "companies researched in one engagement" },
+      { value: "120+", label: "qualified importers identified" },
+      { value: "6-10", label: "weeks to a vetted shortlist" },
+    ],
+    badge: {
+      title: "Before any introduction",
+      items: ["Partner fit scored", "Genuine interest confirmed", "Due diligence completed"],
+    },
+    link: { label: "Explore Our Case Studies", href: "/case-studies" },
+  },
+  coversHeading: "What you receive, from shortlist to channel partner onboarding",
+  processHeading: "Our overseas distributor search process",
   steps: [
     {
       title: "Define the partner profile",
-      description: "Product category, customers, technical needs and territory.",
+      week: "Week 1",
+      description:
+        "We agree product categories, target customers, technical needs, price positioning, target countries and what a good partner looks like.",
+      output: "a one-page partner profile and scoring sheet.",
     },
     {
-      title: "Map candidates",
+      title: "Map the candidate universe",
+      week: "Weeks 1 to 3",
       description:
-        "Distributors and agents in the target region, from directories, trade data and industry sources.",
+        "We build a country-wise long list from industry directories, importer data, trade association members, exhibitor lists and customer-side research.",
+      output: "80 to 300 mapped companies per market, depending on market size.",
     },
-    { title: "Score and shortlist", description: "Using the criteria below." },
+    {
+      title: "Score and shortlist",
+      week: "Weeks 3 to 4",
+      description:
+        "Each candidate is scored against the vetting criteria below.",
+      output: "a ranked shortlist of 8 to 15 partners per country with scoring rationale.",
+    },
     {
       title: "Outreach and interviews",
-      description: "We confirm interest, capacity and commitment.",
+      week: "Weeks 4 to 7",
+      description:
+        "We contact candidates on your behalf, present your offer, confirm interest and run structured discovery calls.",
+      output: "interview notes and a confirmed-interest list.",
     },
-    { title: "Due diligence", description: "References, business checks and red flags." },
+    {
+      title: "Due diligence",
+      week: "Weeks 6 to 8",
+      description:
+        "Business verification, reference checks, financial standing review and red-flag screening before any commitment.",
+      output: "a diligence summary per finalist.",
+    },
     {
       title: "Introduce and onboard",
-      description: "Introductions, commercial alignment and early support.",
+      week: "Weeks 8 onward",
+      description:
+        "Warm introductions, term-sheet alignment, early training and relationship management.",
+      output: "introduction meetings, a first-90-days plan and, where needed, support with agreement terms alongside your counsel.",
     },
   ],
-  qualificationCriteria:
-    "product conflict; customer overlap; technical depth; service capability; financial standing; territory reach; commercial commitment.",
+  processNote: "Timelines are indicative and vary by country count and product complexity.",
+  vetting: {
+    heading: "Distributor vetting criteria",
+    intro: "Every candidate is scored on the same sheet, so decisions are comparable and defensible.",
+    rows: [
+      { criterion: "Product conflict", check: "Competing or overlapping lines that could dilute focus" },
+      { criterion: "Customer overlap", check: "Existing access to your target buyers and decision makers" },
+      {
+        criterion: "Technical depth",
+        check: "Engineers or technical sales staff able to explain and support the product",
+      },
+      { criterion: "Service capability", check: "Installation, spares, warranty handling and response times" },
+      {
+        criterion: "Financial standing",
+        check: "Business registration, trading history, credit signals, payment behaviour",
+      },
+      { criterion: "Territory reach", check: "Geographic coverage, branches, sub-dealer network" },
+      { criterion: "Logistics and stock", check: "Warehousing, import handling, ability to hold inventory" },
+      {
+        criterion: "Commercial commitment",
+        check: "Willingness to meet targets, invest in marketing and accept a defined agreement",
+      },
+      { criterion: "Reputation", check: "References from suppliers and customers, red-flag review" },
+    ],
+  },
+  // shortcut: illustrative rows; swap for a redacted extract from a real engagement once one is approved.
+  sample: {
+    heading: "Sample export distributor shortlist (illustrative)",
+    note: "This is an anonymised, illustrative format, not a real client result.",
+    columns: [
+      "Rank",
+      "Distributor",
+      "Country",
+      "Fit score",
+      "Technical depth",
+      "Service capability",
+      "Conflict risk",
+      "Status",
+    ],
+    rows: [
+      ["1", "Distributor A", "Germany", "88 / 100", "High", "In-house service team", "Low", "Interested, call held"],
+      ["2", "Distributor B", "UAE", "84 / 100", "Medium", "Third-party service", "Medium", "Interested, awaiting samples"],
+      ["3", "Distributor C", "Brazil", "79 / 100", "High", "Regional branches", "Low", "Diligence in progress"],
+      ["4", "Distributor D", "Poland", "72 / 100", "Medium", "Limited", "Low", "Contacted, no reply"],
+    ],
+    cta: { label: "Request a full sample shortlist for your industry", href: "/contact?intent=sample" },
+  },
+  engagement: {
+    heading: "Engagement model",
+    items: [
+      {
+        title: "Typical scope",
+        body: "1 to 3 countries per engagement, 6 to 10 weeks to a vetted shortlist and introductions.",
+      },
+      {
+        title: "What we need from you",
+        body: "Product catalogue and price positioning, target countries, current export history, decision maker availability for interviews, and approval of the outreach pitch.",
+      },
+      {
+        title: "What we do not do",
+        body: "We do not guarantee a signed distributor, and we do not sign agreements on your behalf. You make the final selection.",
+      },
+      {
+        title: "Who you work with",
+        body: "A dedicated lead and a researcher, with weekly updates and a single shared tracker.",
+      },
+    ],
+  },
   explainer: {
     heading: "Distributor vs agent",
-    body: "A distributor buys from you, holds stock and resells, and usually carries the credit risk and local service. An agent sells on commission and does not take title to the goods. The right choice depends on your product and the market.",
+    intro:
+      "A distributor buys from you, holds stock, resells and usually carries credit risk and local service. An agent sells on commission and does not take title to the goods.",
     sides: [
       {
         name: "Distributor",
-        summary: "Buys, stocks and resells your product",
+        summary: "Use when stock, local service or credit are needed",
         rows: [
           { label: "Role", value: "Buys from you and resells to buyers" },
           { label: "Stock", value: "Holds stock locally" },
           { label: "Title", value: "Takes title to the goods" },
-          { label: "Earns by", value: "Resale margin" },
           { label: "Credit risk", value: "Usually carried by the distributor" },
           { label: "Local service", value: "Usually provided by the distributor" },
+          { label: "Customer relationship", value: "Owned by the partner in the territory" },
         ],
       },
       {
         name: "Agent",
-        summary: "Sells for you on commission",
+        summary: "Use when you only need local introductions",
         rows: [
-          { label: "Role", value: "Finds buyers and sells on your behalf" },
+          { label: "Role", value: "Finds buyers and sells on commission" },
           { label: "Stock", value: "Does not hold your stock" },
           { label: "Title", value: "Does not take title to the goods" },
-          { label: "Earns by", value: "Commission on sales" },
           { label: "Credit risk", value: "Stays with you" },
           { label: "Local service", value: "Arranged by you" },
+          { label: "Pricing and invoicing", value: "Controlled by you" },
         ],
       },
     ],
-    note: "The right choice depends on your product and the market. We help you weigh both before any partner is shortlisted.",
+    note: "Many Indian exporters start with an agent or non-exclusive distributor in a new country and move to exclusivity once results are proven.",
   },
   proof: {
-    heading: "Proof",
-    href: "/case-studies/centrifugal-pump-manufacturer-gcc-east-africa",
-    linkLabel: "Read the case study",
+    heading: "Case study and proof",
+    title: "Industrial belt manufacturer: export expansion",
+    points: [
+      {
+        label: "Challenge",
+        text: "An Indian industrial belt manufacturer needed qualified overseas partners and buyers beyond its existing network.",
+      },
+      {
+        label: "Approach",
+        text: "Researched 300+ companies, scored them against defined criteria and verified the best-fit candidates.",
+      },
+      { label: "Result", text: "120+ qualified importers identified." },
+    ],
+    href: "/case-studies/industrial-belt-manufacturer",
+    linkLabel: "Read the full case study",
   },
-  // shortcut: guides (agent vs distributor, distributor agreement checklist, find distributors overseas) are linked once published.
+  finalCta: {
+    heading: "Ready to find the right distributors for your product?",
+    secondary: { label: "Book a Strategy Call", href: "/contact?intent=strategy-call" },
+  },
   related: [
     { label: "Export market selection", href: "/services/export-market-selection" },
     { label: "Export guidance by industry", href: "/industries" },

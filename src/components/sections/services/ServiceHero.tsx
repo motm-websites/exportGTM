@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { MaskedHeading } from "@/components/animation/MaskedHeading";
 import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
@@ -10,17 +11,21 @@ type HeroExtras = {
   secondaryCta: { label: string; href: string };
   stats: { value: string; label: string }[];
   badge: { title: string; items: string[] };
+  link?: { label: string; href: string };
 };
 
 export function ServiceHero({
   service,
   extras,
   headingLeadWords,
+  ctaNote,
 }: {
   service: ServiceContent;
   extras?: HeroExtras;
   /** Split the H1: first N words in gradient on their own, larger line. */
   headingLeadWords?: number;
+  /** Small line under the primary CTA (default hero only). */
+  ctaNote?: string;
 }) {
   if (extras) {
     const [lead, ...rest] = service.intro.split("\n\n");
@@ -42,7 +47,7 @@ export function ServiceHero({
               variant="hero"
               text={service.h1}
               gradientWords={2}
-              className="mt-5 font-display text-[2rem] font-semibold leading-[1.12] tracking-tight text-heading sm:text-4xl md:text-5xl"
+              className="mt-5 font-display text-[1.75rem] font-semibold leading-[1.12] tracking-tight text-heading sm:text-[2rem] md:text-[2.625rem]"
             />
             <p className="mt-6 border-l-2 border-accent/40 pl-4 text-base font-medium leading-relaxed text-heading md:text-lg">
               {lead}
@@ -72,6 +77,15 @@ export function ServiceHero({
                 </div>
               ))}
             </dl>
+            {extras.link && (
+              <Link
+                href={extras.link.href}
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+              >
+                {extras.link.label}
+                <ArrowRight aria-hidden className="h-4 w-4" />
+              </Link>
+            )}
           </div>
 
           <div className="relative pb-10 lg:pb-0">
@@ -144,6 +158,7 @@ export function ServiceHero({
               {service.ctaLabel}
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
+            {ctaNote && <p className="mt-3 text-sm text-body/70">{ctaNote}</p>}
           </div>
         </div>
         <div className="relative">

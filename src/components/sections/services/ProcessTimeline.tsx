@@ -21,6 +21,7 @@ export function ProcessTimeline({
   variant = "stepper",
   intro,
   icons = flowIcons,
+  heading = "How the Engagement Runs",
 }: {
   note: React.ReactNode;
   tone?: "default" | "panel";
@@ -31,6 +32,7 @@ export function ProcessTimeline({
   intro?: string;
   /** Flow icons, one per step in order. */
   icons?: LucideIcon[];
+  heading?: string;
 }) {
   if (variant === "stepper" || !steps) {
     return <ProcessStepper note={note} tone={tone} steps={steps} />;
@@ -46,7 +48,7 @@ export function ProcessTimeline({
           <span className="eyebrow text-body/60">Process &amp; Timeline</span>
           <MaskedHeading
             as="h2"
-            text="How the Engagement Runs"
+            text={heading}
             className="mt-3 font-display text-2xl font-semibold text-heading md:text-3xl"
           />
           <p className="mt-4 text-body">
