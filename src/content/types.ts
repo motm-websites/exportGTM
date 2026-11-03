@@ -109,14 +109,17 @@ export interface CaseStudyContent {
   industry: string;
   targetCountry: string;
   servicesUsed: string[];
+  /** Card cover image and lead metric on the /case-studies listing. */
+  image: string;
+  headline: { value: string; caption: string };
   metaTitle: string;
   metaDescription: string;
   h1: string;
   context: string;
   challenge: string;
-  approach: string;
+  approach: ProcessStep[];
   outcome: string;
-  outcomeStats: string[];
+  outcomeStats: { value: string; label: string }[];
   quote?: Testimonial;
   /** Section 11.3 template fields; shown only when filled. */
   duration?: string;
@@ -172,6 +175,10 @@ export interface IndustryFullContent {
   problemsHeading?: string;
   problemsIntro?: string;
   faqAnswersInHtml?: boolean;
+  /** Hero photo; when set, the hero uses the two-column layout. */
+  heroImage?: { src: string; alt: string; /** CSS object-position, e.g. "left center". */ position?: string };
+  /** Short list shown on a card over the hero photo. */
+  heroHighlights?: { label: string; items: string[] };
 }
 
 export interface IndustryApproachStep {

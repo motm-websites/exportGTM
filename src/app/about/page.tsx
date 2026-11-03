@@ -1,14 +1,30 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, Boxes, Cog, Cpu, Factory, Gauge, Laptop, Ruler, Wrench } from "lucide-react";
+import {
+  ArrowRight,
+  Boxes,
+  CalendarCheck,
+  Cog,
+  Cpu,
+  Factory,
+  Gauge,
+  Globe,
+  Handshake,
+  Laptop,
+  Layers,
+  Ruler,
+  Target,
+  TrendingUp,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import { MaskedHeading } from "@/components/animation/MaskedHeading";
 import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
 import { Button } from "@/components/ui/Button";
 import { HomeEyebrow } from "@/components/ui/SectionHeading";
-import { AboutImageBlock } from "@/components/sections/about/AboutImageBlock";
-import { ProseBlock } from "@/components/sections/services/ProseBlock";
+import { MotmTrust } from "@/components/sections/about/MotmTrust";
 import { IndustriesOpportunity } from "@/components/sections/countries/IndustriesOpportunity";
-import { FindUs, MeasureFunnel } from "@/components/sections/about/AboutSections";
+import { FindUs, OperatingModel, WhatWeMeasure } from "@/components/sections/about/AboutSections";
 import { aboutContent } from "@/content/about";
 import { contactInfo } from "@/content/site";
 
@@ -75,59 +91,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ProseBlock heading={aboutContent.motm.heading} body={aboutContent.motm.body} />
-
-      <AboutImageBlock
-        heading={aboutContent.whatWeBelieve.heading}
-        body={aboutContent.whatWeBelieve.body}
-        image="/images/about/trust-principle.jpg"
-        alt="Colleagues reviewing a printed report together, representing sourced and verified client evidence"
-        tone="panel"
+      <MotmTrust
+        motm={aboutContent.motm}
+        trust={aboutContent.whatWeBelieve}
+        pillars={aboutContent.whatWeBelieve.pillars}
       />
 
-      <section className="relative overflow-hidden px-6 py-20 md:py-28">
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
-          <Image
-            src="/images/about/operating-model.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-background/85" />
-        </div>
-
-        <div className="relative mx-auto max-w-6xl">
-          <div className="max-w-3xl">
-            <span className="eyebrow text-body/60">Process</span>
-            <MaskedHeading
-              as="h2"
-              text={aboutContent.processFramework.heading}
-              className="mt-3 font-display text-2xl font-semibold text-heading md:text-3xl"
-            />
-            <p className="mt-6 text-base leading-relaxed text-body md:text-lg">
-              {aboutContent.processFramework.intro}
-            </p>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5 lg:gap-6">
-            {aboutContent.processFramework.steps.map((step, i) => (
-              <div key={step.title} className="flex flex-col gap-3">
-                <div
-                  className="flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-semibold text-white"
-                  style={{ backgroundImage: "var(--gradient-accent)" }}
-                >
-                  {i + 1}
-                </div>
-                <h3 className="font-display text-base font-semibold text-heading">
-                  {step.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-body">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <OperatingModel
+        heading={aboutContent.processFramework.heading}
+        intro={aboutContent.processFramework.intro}
+        steps={aboutContent.processFramework.steps}
+      />
 
       <IndustriesOpportunity
         countryName=""
@@ -139,10 +113,12 @@ export default function AboutPage() {
         icons={[Factory, Wrench, Cog, Cpu, Boxes, Ruler, Gauge, Laptop]}
       />
 
-      <MeasureFunnel
+      <WhatWeMeasure
         heading={aboutContent.trackRecord.heading}
         intro={aboutContent.trackRecord.intro}
-        metrics={aboutContent.trackRecord.metrics}
+        phases={aboutContent.trackRecord.phases}
+        // Icons follow the metric order across all phases.
+        icons={[Globe, Target, CalendarCheck, Handshake, Zap, Layers, TrendingUp]}
       />
 
       <FindUs

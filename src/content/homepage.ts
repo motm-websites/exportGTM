@@ -236,12 +236,12 @@ export const proofContent: {
   cards: [
     {
       kind: "featured",
-      title: "Industrial Belt Manufacturer — Export Expansion",
+      title: "Centrifugal Pump Manufacturer — GCC & East Africa",
       description:
-        "An Indian industrial belt manufacturer with no international route to market built a pipeline from zero with our market and buyer research, in a multi-year engagement.",
-      linkLabel: "Read the Industrial Belt Manufacturer case study",
-      stats: ["300+ companies researched", "120+ qualified importers identified"],
-      href: "/case-studies/industrial-belt-manufacturer",
+        "A Rajkot pump manufacturer stuck answering one-off enquiries narrowed 14 markets to 3 and signed stocking distributors in the UAE and Kenya within nine months.",
+      linkLabel: "Read the Centrifugal Pump Manufacturer case study",
+      stats: ["14 markets screened", "2 distributors signed"],
+      href: "/case-studies/centrifugal-pump-manufacturer-gcc-east-africa",
     },
     {
       kind: "capability",

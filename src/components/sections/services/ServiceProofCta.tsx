@@ -4,6 +4,7 @@ import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { ServiceContent } from "@/content/services";
+import { caseStudies } from "@/content/caseStudies";
 
 export function ServiceProofCta({
   service,
@@ -16,6 +17,7 @@ export function ServiceProofCta({
   caseHref?: string;
   caseLinkLabel?: string;
 }) {
+  const study = caseStudies.find((s) => caseHref.endsWith(`/${s.slug}`)) ?? caseStudies[0];
   return (
     <section className="relative overflow-hidden px-6 py-24 md:py-32">
       <DriftingOrbs variant="cta" />
@@ -31,14 +33,14 @@ export function ServiceProofCta({
         <Card href={caseHref} className="mt-10 text-left">
           <span className="eyebrow text-gradient-accent">Featured Case</span>
           <h3 className="mt-3 font-display text-xl font-semibold text-heading">
-            Industrial Belt Manufacturer — Export Expansion
+            {study.clientLabel} — {study.targetCountry}
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-body">{service.proofNote}</p>
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-            {["300+ companies researched", "120+ qualified importers identified"].map((stat) => (
-              <li key={stat} className="flex items-center gap-2 text-sm font-medium text-heading">
+            {study.outcomeStats.slice(0, 2).map((stat) => (
+              <li key={stat.label} className="flex items-center gap-2 text-sm font-medium text-heading">
                 <CheckCircle2 className="h-4 w-4 text-accent" />
-                {stat}
+                {stat.value} {stat.label}
               </li>
             ))}
           </ul>

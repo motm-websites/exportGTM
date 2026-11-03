@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { CaseStudyHero } from "@/components/sections/case-studies/CaseStudyHero";
 import { CaseStudyQuote } from "@/components/sections/case-studies/CaseStudyQuote";
 import { CaseStudyClosingCta } from "@/components/sections/case-studies/CaseStudyClosingCta";
+import { CaseStudyResults } from "@/components/sections/case-studies/CaseStudyResults";
+import { CaseStudyApproach } from "@/components/sections/case-studies/CaseStudyApproach";
+import { CaseStudyChallenge } from "@/components/sections/case-studies/CaseStudyChallenge";
 import { ProseBlock } from "@/components/sections/services/ProseBlock";
 import { RelatedLinks } from "@/components/sections/services/RelatedLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -56,9 +59,9 @@ export default async function CaseStudyPage({
         }}
       />
       <CaseStudyHero study={study} />
-      <ProseBlock heading="Challenge" body={study.challenge} tone="panel" />
-      <ProseBlock heading="What we did" body={study.approach} />
-      <ProseBlock heading="Results" body={study.outcome} tone="panel" />
+      <CaseStudyChallenge study={study} />
+      <CaseStudyApproach study={study} />
+      <CaseStudyResults study={study} />
       {study.quote && <CaseStudyQuote quote={study.quote} />}
       {study.learned && <ProseBlock heading="What we learned" body={study.learned} />}
       {study.links && <RelatedLinks links={study.links} tone="panel" />}

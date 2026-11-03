@@ -95,6 +95,19 @@ export const industriesHubContent = {
 const sharedIntro =
   "International growth for this category is rarely won by generic export promotion. Buyers compare technical capability, application fit, quality evidence, total cost, delivery reliability and after-sales support. ExportGTM builds the market and buyer strategy around those realities.";
 
+// The six criteria sharedIntro names, shown on the hero photo card.
+const sharedHeroHighlights = {
+  label: "What buyers compare",
+  items: [
+    "Technical capability",
+    "Application fit",
+    "Quality evidence",
+    "Total cost",
+    "Delivery reliability",
+    "After-sales support",
+  ],
+};
+
 const sharedWhoWeTarget = [
   "OEM procurement teams",
   "Industrial distributors and channel partners",
@@ -201,6 +214,11 @@ export const industryFullContent: Record<string, IndustryFullContent> = {
     regionalOpportunities: sharedRegionalOpportunities,
     faqs: sharedFaqs,
     ctaLabel: "Find the Right International Market",
+    heroImage: {
+      src: "/images/industries/manufacturing.jpg",
+      alt: "Overhead conveyor line inside an industrial manufacturing plant",
+    },
+    heroHighlights: sharedHeroHighlights,
   },
   "engineering-precision-components": {
     metaTitle: "International Buyer Acquisition for Indian Engineering Companies",
@@ -213,6 +231,11 @@ export const industryFullContent: Record<string, IndustryFullContent> = {
     regionalOpportunities: sharedRegionalOpportunities,
     faqs: sharedFaqs,
     ctaLabel: "Find the Right International Market",
+    heroImage: {
+      src: "/images/industries/engineering-precision-components.jpg",
+      alt: "Close-up of a precision micro drill bit above a steel measuring rule",
+    },
+    heroHighlights: sharedHeroHighlights,
   },
   "machinery-capital-equipment": {
     metaTitle: "Export Market Expansion for Indian Machinery Manufacturers",
@@ -225,6 +248,13 @@ export const industryFullContent: Record<string, IndustryFullContent> = {
     regionalOpportunities: sharedRegionalOpportunities,
     faqs: sharedFaqs,
     ctaLabel: "Find the Right International Market",
+    heroImage: {
+      src: "/images/industries/machinery-capital-equipment.jpg",
+      alt: "Heavy industrial cutting machine throwing sparks across a steel plate",
+      // Anchored left so the third-party wall logo on the right stays out of frame.
+      position: "left center",
+    },
+    heroHighlights: sharedHeroHighlights,
   },
   "industrial-automation-electrical": {
     metaTitle: "Export GTM for Industrial Automation & Electrical Companies",
@@ -237,6 +267,13 @@ export const industryFullContent: Record<string, IndustryFullContent> = {
     regionalOpportunities: sharedRegionalOpportunities,
     faqs: sharedFaqs,
     ctaLabel: "Find the Right International Market",
+    heroImage: {
+      src: "/images/industries/industrial-automation-electrical.jpg",
+      alt: "Yellow industrial robot arm on an automated assembly cell",
+      // Keeps the robot arm in frame when the photo is cropped.
+      position: "65% center",
+    },
+    heroHighlights: sharedHeroHighlights,
   },
   // Brief Section 10.2, the template for the other industry pages.
   // shortcut: "Products we help you export" [CONFIRM: product list] and "Standards and documents
@@ -246,6 +283,14 @@ export const industryFullContent: Record<string, IndustryFullContent> = {
     metaDescription:
       "Export strategy for Indian pump, valve and compressor makers: target buyers, distributors, standards and regions, from market choice to qualified orders.",
     h1: "Export pumps, valves and fluid-handling equipment from India",
+    heroImage: {
+      src: "/images/industries/pumps-valves-fluid-handling.jpg",
+      alt: "Yellow industrial pipelines with handwheel valves at a processing plant",
+      // Keeps the valve handwheels in frame when the photo is cropped.
+      position: "60% center",
+    },
+    // Same six criteria this page's intro names.
+    heroHighlights: sharedHeroHighlights,
     intro:
       "International growth in this category is rarely won by generic export promotion. Buyers compare technical capability, application fit, quality evidence, total cost, delivery reliability and after-sales support. We build the market and buyer strategy around those criteria.",
     whoWeTarget: sharedWhoWeTarget,
@@ -354,6 +399,13 @@ export const industryFullContent: Record<string, IndustryFullContent> = {
     metaDescription:
       "Find overseas buyers and channel partners for packaging machinery and process equipment.",
     h1: "Global Market Expansion for Indian Packaging & Process Equipment",
+    heroImage: {
+      src: "/images/industries/packaging-process-equipment.jpg",
+      alt: "Filling nozzles above cans moving along an automated packaging line",
+      // Keeps the filling head and can in frame when the photo is cropped.
+      position: "45% center",
+    },
+    heroHighlights: sharedHeroHighlights,
     intro: sharedIntro,
     whoWeTarget: sharedWhoWeTarget,
     whatWeSolve: sharedWhatWeSolve,

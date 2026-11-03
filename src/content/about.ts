@@ -3,7 +3,7 @@ export const aboutContent = {
   metaDescription:
     "Meet the team behind ExportGTM, the export consulting brand of MOTM Technologies helping Indian manufacturers find markets, buyers and distributors.",
   eyebrow: "ABOUT EXPORTGTM",
-  h1: "About ExportGTM: export consultants for Indian B2B companies",
+  h1: "Export consultants for Indian B2B companies",
   opening:
     "ExportGTM helps Indian B2B companies that know they can compete internationally find a clearer path from product to buyers, partners and revenue. We bring market selection, GTM strategy, buyer acquisition, distributor development and sales execution into one commercial journey, so you receive action, not only a report.",
   // shortcut: "Our team" [SUPPLY: leader bios] and "Our credentials" [CONFIRM] are added once supplied.
@@ -15,10 +15,11 @@ export const aboutContent = {
   whatWeBelieve: {
     heading: "Our trust principle",
     body: "We publish case studies and performance claims only when they are supported by real, sourced and permissioned client evidence.",
+    pillars: ["Real evidence", "Sourced", "Permissioned"],
   },
   processFramework: {
     heading: "Our Operating Model",
-    intro: "Assess → Select → Design → Activate → Scale",
+    intro: "Five stages, run in order. Each one builds on the evidence from the last.",
     steps: [
       {
         title: "Assess",
@@ -61,14 +62,10 @@ export const aboutContent = {
     heading: "What we measure",
     body: "Priority markets selected, target accounts identified, qualified meetings, distributor candidates, active opportunities, pipeline and commercial progress.",
     intro: "We report on commercial outcomes at every stage, from the markets we choose to the progress of real deals.",
-    metrics: [
-      "Priority markets selected",
-      "Target accounts identified",
-      "Qualified meetings",
-      "Distributor candidates",
-      "Active opportunities",
-      "Pipeline",
-      "Commercial progress",
+    phases: [
+      { label: "Market", metrics: ["Priority markets selected", "Target accounts identified"] },
+      { label: "Engagement", metrics: ["Qualified meetings", "Distributor candidates"] },
+      { label: "Revenue", metrics: ["Active opportunities", "Pipeline", "Commercial progress"] },
     ],
   },
   // Email held back until [CONFIRM: preferred @exportgtm.com address]; LinkedIn and Google Business

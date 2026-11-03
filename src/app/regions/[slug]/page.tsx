@@ -132,7 +132,7 @@ export default async function RegionPage({
           isPartOf: { "@type": "CollectionPage", url: `${siteMeta.url}/regions` },
         }}
       />
-      <RegionHero region={region} content={full} />
+      <RegionHero region={region} content={full} criteriaIcons={buyerCriteriaIcons[slug]} />
       {full.countrySnapshot && (
         full.countrySnapshot.some((c) => c.points) ? (
           <RegionSnapshot

@@ -20,6 +20,8 @@ export interface RegionFullContent {
   howWeHelp: string;
   faqs: RegionFaq[];
   ctaLabel: string;
+  /** Hero side card: "markets" lists countrySnapshot entries with codes, "criteria" lists buyerEvaluationCards. */
+  heroPanel?: "markets" | "criteria";
   /** Optional sections, added per region as the brief provides them. */
   countrySnapshot?: {
     title: string;
@@ -156,6 +158,7 @@ export const regionFullContent: Record<string, RegionFullContent> = {
     metaTitle: "Export to the Middle East & GCC from India | ExportGTM",
     metaDescription:
       "Middle East and GCC export strategy for Indian manufacturers: where buyers are, how distributors work, compliance to prepare and how to sequence entry.",
+    heroPanel: "markets",
     h1: "Expand into the Middle East with a regional strategy, not a single-country bet",
     intro:
       "The Middle East is not one buyer market. Procurement expectations, project structures and distributor models vary across the Gulf and the wider region. For Indian industrial companies the opportunity is strongest when market selection, buyer targeting and channel design are planned together.",
@@ -318,6 +321,7 @@ export const regionFullContent: Record<string, RegionFullContent> = {
     metaTitle: "Export Opportunities in Europe for Indian Manufacturers | ExportGTM",
     metaDescription:
       "European export market strategy for Indian engineering and manufacturing companies—ICP, buyer acquisition, channel development and market-entry execution.",
+    heroPanel: "criteria",
     h1: "Build European Demand Around Quality, Compliance, Reliability and the Right Buyer Segment.",
     intro:
       "Europe can offer high-value B2B opportunities, but industrial buyers expect evidence. Technical documentation, quality systems, certifications, delivery reliability and long-term supplier credibility matter alongside price. ExportGTM helps Indian manufacturers identify where their product has a realistic fit and build a buyer acquisition motion around that fit.",
@@ -434,6 +438,7 @@ export const regionFullContent: Record<string, RegionFullContent> = {
     metaTitle: "Export Opportunities in North America for Indian Manufacturers | ExportGTM",
     metaDescription:
       "North America export strategy for Indian manufacturers—industrial buyer acquisition, market positioning, distributor development and sales execution.",
+    heroPanel: "criteria",
     h1: "Win North American Industrial Buyers With a Commercial Case Built for Their Market.",
     intro:
       "North America offers scale, but scale does not mean easy access. Buyers often expect clear supplier qualification, dependable lead times, strong documentation and market-adjusted commercial terms. ExportGTM helps Indian companies build a focused target-account strategy instead of approaching the region as one giant lead list.",
@@ -554,6 +559,7 @@ export const regionFullContent: Record<string, RegionFullContent> = {
     metaTitle: "Export Opportunities in Southeast Asia for Indian Manufacturers | ExportGTM",
     metaDescription:
       "Southeast Asia export strategy for Indian manufacturers—industrial buyers, distributors, machinery, components and regional GTM execution.",
+    heroPanel: "criteria",
     h1: "Use Southeast Asia as a Focused Industrial Growth Region, Not a Collection of Random Markets.",
     intro:
       "Southeast Asia contains diverse manufacturing ecosystems and buyer structures. The right strategy depends on product category, industrial cluster, supply-chain role and channel access. ExportGTM helps Indian companies identify the strongest commercial pockets and build a region-specific route to market.",
@@ -673,6 +679,7 @@ export const regionFullContent: Record<string, RegionFullContent> = {
     metaTitle: "Export Opportunities in Asia-Pacific for Indian Manufacturers | ExportGTM",
     metaDescription:
       "Asia-Pacific export market strategy for engineering and industrial companies from India—market selection, buyer research and international sales execution.",
+    heroPanel: "criteria",
     h1: "Find the Asia-Pacific Markets Where Your Industrial Product Has a Real Commercial Fit.",
     intro:
       "Asia-Pacific combines mature industrial procurement environments with high-growth manufacturing markets. Rather than treating the region uniformly, ExportGTM evaluates product-market fit, buyer accessibility, competitive intensity and route-to-market requirements before recommending where to focus.",
@@ -792,6 +799,7 @@ export const regionFullContent: Record<string, RegionFullContent> = {
     metaTitle: "Export Opportunities in Africa for Indian Manufacturers | ExportGTM",
     metaDescription:
       "Africa export market strategy for Indian manufacturers and engineering companies—industrial buyers, distributors, infrastructure opportunities and regional sales execution.",
+    heroPanel: "criteria",
     h1: "Build African Market Presence Through the Right Industrial Segments and Channel Partners.",
     intro:
       "Africa is not a single export market. Opportunity varies by industrial base, infrastructure investment, procurement structure, product category and local channel strength. ExportGTM helps Indian manufacturers focus on commercially relevant regions and buyer groups rather than relying on broad country lists.",

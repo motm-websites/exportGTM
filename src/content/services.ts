@@ -150,7 +150,7 @@ export const exportMarketSelection: ServiceContent = {
     },
   ],
   proofNote:
-    "An Indian industrial belt manufacturer used our market and buyer research to move from no international route to market to a researched universe of 300+ companies and 120+ qualified importers.",
+    "A Rajkot pump manufacturer used our market scoring to narrow 14 candidate markets to 3, then signed stocking distributors in the UAE and Kenya within nine months.",
   ctaLabel: "Get My Market Ranking",
   ctaHref: "/contact",
   ctaEvent: "cta_market_selection",
@@ -160,10 +160,10 @@ export const exportMarketSelection: ServiceContent = {
 export const exportMarketSelectionExtras = {
   hero: {
     secondaryCta: { label: "Try the Market Selector", href: "/market-selector" },
-    // Figures from the industrial belt manufacturer case study.
+    // Figures from the centrifugal pump manufacturer case study.
     stats: [
-      { value: "300+", label: "companies researched" },
-      { value: "120+", label: "qualified importers found" },
+      { value: "14", label: "markets screened" },
+      { value: "42", label: "distributors qualified" },
       { value: "6", label: "scoring factors per market" },
     ],
     badge: {
@@ -208,7 +208,7 @@ export const exportMarketSelectionExtras = {
   ],
   proof: {
     heading: "Proof",
-    href: "/case-studies/industrial-belt-manufacturer",
+    href: "/case-studies/centrifugal-pump-manufacturer-gcc-east-africa",
     linkLabel: "Read the case study",
   },
   related: [
@@ -323,7 +323,7 @@ export const internationalGtmStrategy: ServiceContent = {
     },
   ],
   proofNote:
-    "The strategy stage connects to the buyer research in our industrial belt manufacturer engagement, where 300+ companies were researched and 120+ qualified importers identified.",
+    "For a Pune precision components supplier, a narrower European ICP and PPAP-ready positioning turned 260 target accounts into 9 RFQs and an annual OEM supply contract.",
   ctaLabel: "Plan My International GTM",
   ctaHref: "/contact",
   ctaEvent: "cta_gtm_strategy",
@@ -357,7 +357,7 @@ export const internationalGtmStrategyExtras = {
   ],
   proof: {
     heading: "Proof",
-    href: "/case-studies/industrial-belt-manufacturer",
+    href: "/case-studies/precision-components-supplier-germany-netherlands",
     linkLabel: "Read the case study",
   },
   // shortcut: landed cost calculator link is added once the calculator is live.
@@ -470,7 +470,7 @@ export const internationalBuyerAcquisition: ServiceContent = {
     },
   ],
   proofNote:
-    "In our industrial belt manufacturer engagement we researched 300+ companies and identified 120+ qualified importers for a manufacturer with no international pipeline.",
+    "Signal-led outreach to 610 decision-makers at German and Dutch Tier-2 suppliers produced 23 qualified meetings and 9 RFQs for a Pune precision components supplier.",
   ctaLabel: "Build My Buyer Pipeline",
   ctaHref: "/contact",
   ctaEvent: "cta_buyer_acquisition",
@@ -505,7 +505,7 @@ export const internationalBuyerAcquisitionExtras = {
   ],
   proof: {
     heading: "Proof",
-    href: "/case-studies/industrial-belt-manufacturer",
+    href: "/case-studies/precision-components-supplier-germany-netherlands",
     linkLabel: "Read the case study",
   },
   // shortcut: the two buyer-finding guides are linked once they are published.
@@ -610,7 +610,7 @@ export const overseasDistributorIdentification: ServiceContent = {
     },
   ],
   proofNote:
-    "Our qualification approach is the same discipline behind our industrial belt manufacturer engagement, where 300+ companies were researched before 120+ qualified importers were identified.",
+    "For a Rajkot pump manufacturer we mapped 180 distributors, vetted them on service capability and brand conflicts, and helped sign stocking partners in the UAE and Kenya.",
   ctaLabel: "Find My Distributors",
   ctaHref: "/contact",
   ctaEvent: "cta_distributors",
@@ -676,7 +676,7 @@ export const overseasDistributorIdentificationExtras = {
   },
   proof: {
     heading: "Proof",
-    href: "/case-studies/industrial-belt-manufacturer",
+    href: "/case-studies/centrifugal-pump-manufacturer-gcc-east-africa",
     linkLabel: "Read the case study",
   },
   // shortcut: guides (agent vs distributor, distributor agreement checklist, find distributors overseas) are linked once published.
@@ -773,7 +773,7 @@ export const internationalSalesExecution: ServiceContent = {
     },
   ],
   proofNote:
-    "Our work for an Indian industrial belt manufacturer began with market and buyer research and developed into a multi-year engagement in which we operated as an extension of the client’s export team.",
+    "Acting as the outsourced US sales team for an Ahmedabad valve manufacturer, we built a USD 2.1M qualified pipeline and closed 4 purchase orders in 12 months — without a US hire.",
   ctaLabel: "Plan My Market Launch",
   ctaHref: "/contact",
   ctaEvent: "cta_sales_execution",
@@ -795,7 +795,7 @@ export const internationalSalesExecutionExtras = {
   ],
   proof: {
     heading: "Proof",
-    href: "/case-studies/industrial-belt-manufacturer",
+    href: "/case-studies/industrial-valve-maker-united-states",
     linkLabel: "Read the case study",
   },
   // shortcut: export management company vs in-house, LC and Incoterms guides are linked once published.
