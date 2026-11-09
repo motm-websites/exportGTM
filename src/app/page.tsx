@@ -3,10 +3,8 @@ import { Hero } from "@/components/sections/home/Hero";
 import { TrustStrip } from "@/components/sections/home/TrustStrip";
 import { ProblemStatement } from "@/components/sections/home/ProblemStatement";
 import { ServiceOverview } from "@/components/sections/home/ServiceOverview";
-import { HowWeWork } from "@/components/sections/home/HowWeWork";
-import { WhatSuccessLooksLike } from "@/components/sections/home/WhatSuccessLooksLike";
+import { HomeHowItWorks } from "@/components/sections/home/HomeHowItWorks";
 import { RegionsGrid } from "@/components/sections/home/RegionsGrid";
-import { IndustriesGrid } from "@/components/sections/home/IndustriesGrid";
 import { WhyExportGtm } from "@/components/sections/home/WhyExportGtm";
 import { Proof } from "@/components/sections/home/Proof";
 import { Testimonials } from "@/components/sections/home/Testimonials";
@@ -19,9 +17,9 @@ import { siteMeta } from "@/content/site";
 import { homeFaqContent } from "@/content/homepage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Export Consulting for Indian Manufacturers | ExportGTM" },
+  title: { absolute: "Export Consultant India | Find Overseas Buyers | ExportGTM" },
   description:
-    "Export consultants for Indian manufacturers: choose the right overseas markets, find verified buyers and distributors, and build an export sales pipeline.",
+    "ExportGTM helps Indian manufacturers choose the right export markets, find genuine overseas buyers and distributors, and win international orders.",
   alternates: { canonical: "/" },
 };
 
@@ -52,13 +50,12 @@ export default function Home() {
       <WhatWeDo />
       <ProblemStatement />
       <ServiceOverview />
+      {/* "What we do / do not do" goes here once the Section 1.2 table is supplied. */}
       <WhoWeWorkWith />
-      <HowWeWork />
-      <WhatSuccessLooksLike />
+      <HomeHowItWorks />
       <RegionsGrid />
-      <IndustriesGrid />
-      <WhyExportGtm />
       <Proof />
+      <WhyExportGtm />
       <Testimonials />
       <FaqAccordion
         faqs={homeFaqContent.faqs}

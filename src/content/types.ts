@@ -32,7 +32,6 @@ export interface TrustStatement {
   title: string;
   description: string;
   iconName: string;
-  image: string;
 }
 
 export interface ServiceCardData {

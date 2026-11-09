@@ -1,5 +1,5 @@
 import { regions } from "./regions";
-import { industries } from "./industries";
+import { navCta } from "./site";
 import type {
   ProcessStep,
   ProofCardData,
@@ -10,11 +10,11 @@ import type {
 
 export const heroContent = {
   eyebrow: "INDIA → WORLD",
-  heading: "Export Consulting for Indian Manufacturers: Find the Right Markets, Buyers and Distributors",
-  subhead: "Turn your export potential into international growth.",
-  body: "ExportGTM is an export consulting and buyer-development firm for Indian manufacturers and industrial B2B companies. We help you decide which overseas markets to enter, find verified buyers and distributors, and run the outreach and follow-up until you have a pipeline your leadership team can see.",
+  heading: "Export Consultants for Indian Manufacturers: Find the Right Countries, Buyers and Distributors",
+  subhead:
+    "Not sure where to sell your products abroad? We pick the best countries for you, find real buyers and distributors, and follow up until you get orders.",
   primaryCta: { label: "Find My Best Export Market", href: "/contact" },
-  secondaryCta: { label: "See how we work", href: "/services" },
+  secondaryCta: { label: "Talk to an Export Expert", href: navCta.href },
   visualAlt:
     "Indian port shipping container labelled 'From India to the World' with a cargo ship, plane and world trade map — Homepage — ExportGTM",
 };
@@ -26,24 +26,21 @@ export const trustStripContent: {
 } = {
   statements: [
     {
-      title: "One System, Not Five Vendors",
+      title: "One team, not five vendors.",
       description:
-        "Market selection, GTM strategy, buyer acquisition, distributor identification and sales execution — combined so your team always knows what needs to happen next.",
+        "Market research, buyer search, distributor search and sales support in one plan.",
       iconName: "Route",
-      image: "/images/trust/system-analytics.jpg",
     },
     {
-      title: "Built for Complex B2B Sales",
+      title: "Built for technical products.",
       description:
-        "Manufacturing, engineering, machinery, automation, fluid-handling, precision components, packaging and process equipment.",
+        "Pumps, valves, machinery, automation, engineering parts, packaging and process equipment.",
       iconName: "Building2",
-      image: "/images/trust/factory-engineer.jpg",
     },
     {
       title: "Backed by MOTM Technologies.",
-      description: "Powered by the B2B execution experience of the wider MOTM Group.",
+      description: "B2B sales experience from the wider MOTM Group.",
       iconName: "ShieldCheck",
-      image: "/images/trust/cnc-precision.jpg",
     },
   ],
   marqueeIndustries: [
@@ -67,90 +64,98 @@ export const trustStripContent: {
 
 export const problemContent = {
   eyebrow: "THE PROBLEM",
-  heading: "Stop Choosing Export Markets by Guesswork",
-  paragraphs: [
-    "A trade-fair conversation can reveal an opportunity. One inbound enquiry can prove that someone is interested. A competitor entering a market can create urgency. None of those signals, by themselves, tell you where your next meaningful revenue should come from.",
-    "For B2B manufacturing and industrial companies, market selection has to account for demand, buyer accessibility, competition, certifications, price realization, channel structure, sales-cycle length and your ability to serve the market. ExportGTM turns those variables into a practical market-priority decision.",
+  heading: "Is this you?",
+  intro: "Many Indian manufacturers tell us the same things:",
+  quotes: [
+    "We only get random export enquiries. We do not plan them.",
+    "We went to a trade fair, but nothing came of it.",
+    "We do not know which country to start with.",
+    "We found distributors, but they never sold our product.",
+    "We make a great product, but we do not know how to find buyers abroad.",
   ],
+  takeaway: "If you nodded at any of these, we can help.",
 };
 
 export const whatWeDoContent = {
-  heading: "What does ExportGTM do?",
-  body: "ExportGTM is an export consulting firm for Indian manufacturers and industrial B2B companies. We combine market selection, go-to-market strategy, international buyer acquisition, distributor identification and outsourced export sales, so your team knows which markets to pursue, who to sell to and what happens next.",
-  // Phrases from the body emphasised in the layout; each must appear in the body word for word.
-  highlights: ["which markets to pursue", "who to sell to", "what happens next"],
+  heading: "What is ExportGTM?",
+  definition: "ExportGTM is an export consulting company in India.",
+  detail: "We help manufacturers sell their products in other countries. We do four things:",
+  points: [
+    "Choose the right countries for your product.",
+    "Find real buyers and distributors there.",
+    "Contact them for you and keep following up.",
+    "Support pricing and negotiation until the order.",
+  ],
+  closing: "You always know what is happening and what comes next.",
 };
 
 // shortcut: the brief's "not a fit" sentence is held back until leadership approves it.
 export const whoWeWorkWithContent = {
-  heading: "Who ExportGTM is built for",
+  heading: "Who we work with",
   // The brief's paragraph, split into scannable parts with the wording kept.
-  lead: "We work best with Indian manufacturers and industrial B2B companies that:",
+  lead: "We work with Indian manufacturers and industrial companies that:",
   criteria: [
-    "Sell technical products",
+    "Make technical products",
     "Have order values that justify international selling effort",
-    "Can serve overseas orders reliably",
+    "Can reliably supply overseas orders",
   ],
-  industriesLead: "That includes",
+  industriesLead: "For example",
   industries: [
-    { label: "Pumps and valves", href: "/industries/pumps-valves-fluid-handling" },
-    { label: "Machinery", href: "/industries/machinery-capital-equipment" },
-    { label: "Engineering and precision components", href: "/industries/engineering-precision-components" },
-    { label: "Automation and electrical products", href: "/industries/industrial-automation-electrical" },
-    { label: "Packaging and process equipment", href: "/industries/packaging-process-equipment" },
+    { label: "Pump, valve and compressor manufacturers", href: "/industries/pumps-valves-fluid-handling" },
+    { label: "Machinery and equipment makers", href: "/industries/machinery-capital-equipment" },
+    { label: "Engineering and precision component suppliers", href: "/industries/engineering-precision-components" },
+    { label: "Automation and electrical product companies", href: "/industries/industrial-automation-electrical" },
+    { label: "Packaging and process equipment makers", href: "/industries/packaging-process-equipment" },
   ],
 };
 
 export const serviceOverviewContent: {
   eyebrow: string;
   heading: string;
-  intro: string;
   cards: ServiceCardData[];
   cta: { heading: string; text: string; label: string; href: string };
 } = {
   eyebrow: "WHAT EXPORTGTM DOES",
-  heading: "Five disciplines. One path from evidence to revenue.",
-  intro:
-    "We combine market selection, international GTM strategy, buyer acquisition, distributor identification and sales execution so your team knows which markets to pursue, which buyers to target and what needs to happen next.",
+  heading: "Our export services",
   cards: [
     {
       title: "Export Market Selection",
       href: "/services/export-market-selection",
       linkLabel: "Export market selection",
       description:
-        "Compare potential markets using product fit, demand signals, competitive intensity, buyer accessibility, channel opportunity and entry difficulty. Get a prioritized sequence instead of a long list of countries.",
+        "Which country should you sell to? We compare countries on demand, competition, price and how easy buyers are to reach. You get a ranked list of 2 to 3 countries to start with, not a list of 50.",
       image: "/images/services/export-market-selection.jpg",
     },
     {
-      title: "International GTM Strategy",
+      title: "Export Strategy (International GTM)",
       href: "/services/international-gtm-strategy",
       linkLabel: "International GTM strategy",
       description:
-        "Define the overseas ICP, target segments, positioning, pricing logic, route to market and first commercial campaigns around how buyers in the target region actually purchase.",
+        "We decide who your ideal buyer is, how to position your product, what price to quote, and whether to sell direct or through a distributor.",
       image: "/images/services/international-gtm-strategy.jpg",
     },
     {
-      title: "International Buyer Acquisition",
+      title: "Find Overseas Buyers",
       href: "/services/international-buyer-acquisition",
       linkLabel: "Buyer acquisition",
       description:
-        "Build target-account lists, identify decision-makers, research buying signals and run structured outbound to create qualified international conversations.",
+        "We research companies that actually buy products like yours, find the right person, and start the conversation by email, LinkedIn, phone and WhatsApp.",
       image: "/images/services/international-buyer-acquisition.jpg",
     },
     {
-      title: "Overseas Distributor Identification",
+      title: "Find Overseas Distributors",
       href: "/services/overseas-distributor-identification",
       linkLabel: "Overseas distributor identification",
       description:
-        "Map, qualify and engage distributors, agents and channel partners based on technical capability, customer fit, territory reach and commercial commitment—not just willingness to carry your product.",
+        "We check each distributor for product knowledge, customers, area covered and willingness to invest in your brand. We introduce only those who qualify.",
       image: "/images/services/overseas-distributor-identification.jpg",
     },
     {
-      title: "International Sales Execution",
+      title: "Export Sales Support",
       href: "/services/international-sales-execution",
       linkLabel: "Outsourced export sales",
       description:
-        "Launch the market, develop accounts, support distributor relationships, generate pipeline and maintain reporting without forcing you to build a complete overseas sales organization on day one.",
+        "We handle follow-ups, pricing guidance (including payment terms) and negotiation support, so you do not need an overseas sales team on day one.",
       image: "/images/services/international-sales-execution.jpg",
     },
   ],
@@ -195,12 +200,32 @@ export const howWeWorkContent: {
   ],
 };
 
+export const homeHowItWorksContent: typeof howWeWorkContent = {
+  eyebrow: "THE EXPORTGTM METHOD",
+  heading: "How it works, in 5 simple steps",
+  steps: [
+    { title: "Check", description: "We review your product, capacity and export experience." },
+    { title: "Choose", description: "We pick the best countries and buyer types." },
+    { title: "Plan", description: "We decide your ideal buyer, message and route to market." },
+    { title: "Start", description: "We begin finding and contacting buyers and distributors." },
+    { title: "Grow", description: "We expand only when we see real buyer interest." },
+  ],
+};
+
 export const regionsContent = {
   eyebrow: "THINK IN REGIONS",
-  heading: "Think in Regions. Sell to the Right Buyers.",
-  intro:
-    "ExportGTM's regional expansion model helps you prioritize commercial opportunities across major buying regions rather than treating every country as a separate experiment.",
+  heading: "Where we help you sell",
   regions,
+  // Homepage one-liners; region pages keep their own snapshot text.
+  snapshots: {
+    "middle-east-gcc":
+      "UAE, Saudi Arabia, Qatar and more. Industrial projects, energy, maintenance spares and distributors.",
+    europe: "Precision parts, equipment and quality-focused buyers.",
+    "north-america": "USA and Canada. Buyers looking for suppliers beyond China.",
+    "southeast-asia": "Machinery, components and electronics for regional factories.",
+    "asia-pacific": "Industrial and technology buyers across mature and growing markets.",
+    africa: "Infrastructure, equipment, energy and distributor-led growth.",
+  } as Record<string, string>,
   closingCard: {
     title: "Don't see your region?",
     description: "Talk to us →",
@@ -208,20 +233,15 @@ export const regionsContent = {
   },
 };
 
-export const industriesContent = {
-  eyebrow: "BUILT FOR COMPLEX B2B SALES",
-  heading: "Export guidance for the industries where Indian B2B companies compete",
-  intro:
-    "Manufacturing and industrial products, engineering components and assemblies, machinery and capital equipment, industrial automation and electrical products, pumps, compressors, valves and fluid-handling equipment, precision manufacturing and OEM components, and packaging and process equipment — explore export insights built for the categories where Indian B2B companies compete internationally.",
-  industries,
-};
-
+// shortcut: the PDF's "weekly progress reports" and "years of B2B sales experience" claims are held back until the client confirms them.
 export const whyExportGtmContent = {
-  eyebrow: "WHY EXPORTGTM",
-  statement:
-    "Not More Contact Lists. Commercial Pockets Where You Have a Defensible Reason to Win.",
-  supporting:
-    "We combine regional market selection, industry-specific ICP development, buyer and distributor mapping, region-aware messaging and sales execution into one commercial journey — from evidence to buyers, partners and revenue.",
+  heading: "Why ExportGTM",
+  reasons: [
+    "We tell you honestly which markets to skip.",
+    "We find real buyers, not bought contact lists.",
+    "We focus on manufacturers and industrial companies, not every business.",
+    "We are part of MOTM Technologies.",
+  ],
 };
 
 export const proofContent: {
@@ -231,31 +251,17 @@ export const proofContent: {
   href: string;
 } = {
   eyebrow: "PROOF",
-  heading: "Proof from real export engagements",
+  heading: "Real result",
   href: "/case-studies",
   cards: [
     {
       kind: "featured",
-      title: "Centrifugal Pump Manufacturer — GCC & East Africa",
+      title: "Centrifugal pump manufacturer, Rajkot",
       description:
-        "A Rajkot pump manufacturer stuck answering one-off enquiries narrowed 14 markets to 3 and signed stocking distributors in the UAE and Kenya within nine months.",
-      linkLabel: "Read the Centrifugal Pump Manufacturer case study",
-      stats: ["14 markets screened", "2 distributors signed"],
+        "The company only got occasional export enquiries. We compared 14 countries and narrowed them to 3. Within nine months, it signed stocking distributors in the UAE and Kenya.",
+      linkLabel: "Read the full case study",
+      stats: ["14 markets screened", "3 chosen", "2 distributors signed"],
       href: "/case-studies/centrifugal-pump-manufacturer-gcc-east-africa",
-    },
-    {
-      kind: "capability",
-      title: "Buyer Development across the US, Germany & UAE",
-      description:
-        "Verified importer sourcing matched to your exact product and MOQ.",
-      href: "/case-studies",
-    },
-    {
-      kind: "capability",
-      title: "Export Sales support",
-      description:
-        "Landed-cost pricing, LC/Incoterms guidance, and negotiation help to a signed order.",
-      href: "/case-studies",
     },
   ],
 };
@@ -266,7 +272,7 @@ export const testimonialsContent: {
   testimonials: Testimonial[];
 } = {
   eyebrow: "IN THEIR WORDS",
-  heading: "What Exporters Tell Us Matters Most",
+  heading: "What exporters tell us",
   testimonials: [
     {
       quote:
@@ -275,66 +281,67 @@ export const testimonialsContent: {
     },
     {
       quote:
-        "The introductions were real buyers who actually wanted our product — not a list to cold-email.",
+        "The introductions were real buyers who actually wanted our product, not a list to cold-email.",
       attribution: "Textile Manufacturer",
     },
     {
       quote:
-        "Having someone who understood LC terms and pricing in the room changed how the negotiation went.",
+        "Having someone who understood payment terms and pricing in the room changed how the negotiation went.",
       attribution: "Industrial Machinery Exporter",
     },
   ],
 };
 
-export const successContent = {
-  heading: "What Success Looks Like",
-  paragraphs: [
-    "Not more spreadsheets. Not more generic leads. Not a list of distributors who never reply.",
-    "Success means a prioritized market strategy, verified target accounts, qualified buyer conversations, credible channel partners, active opportunities and a pipeline your leadership team can see and manage.",
-  ],
-};
-
 export const closingCtaContent = {
-  heading: "Ready to Turn Your Export Ambition Into a Focused International Growth Plan?",
+  heading: "Ready to sell your products abroad?",
   supporting:
-    "Tell us what you manufacture, where you sell today and where you want to grow. We'll help you build a prioritized market strategy, verified target accounts, qualified buyer conversations and a pipeline your leadership team can see and manage.",
-  primaryCta: { label: "Find My Best Export Market", href: "/contact" },
-  secondaryCta: { label: "See how we work", href: "/services" },
+    "Tell us what you make and where you want to grow. We will show you the best countries, real buyers and a clear plan.",
+  primaryCta: heroContent.primaryCta,
+  secondaryCta: heroContent.secondaryCta,
 };
 
-// Answers marked [CONFIRM] in the brief keep only their confirmed sentences.
+// shortcut: "free" is dropped from the get-started answer until the client confirms the call is free.
 export const homeFaqContent = {
   heading: "Frequently asked questions about export consulting",
   faqs: [
     {
       question: "What does an export consultant do?",
       answer:
-        "An export consultant helps a manufacturer decide where to sell abroad, who to sell to and how to reach them. At ExportGTM that means ranking markets on evidence, building a target-account list, qualifying buyers and distributors, and running outreach and follow-up until qualified conversations and opportunities exist.",
+        "An export consultant helps a manufacturer decide which countries to sell in, who to sell to, and how to reach them. ExportGTM also finds the buyers and distributors and follows up until there are real conversations and opportunities.",
     },
     {
-      question: "How is ExportGTM different from an export house or trading company?",
+      question: "How do I find buyers for my products abroad?",
       answer:
-        "Export houses usually buy from you or take a commission on orders they place, and the end buyer often stays with them. ExportGTM works as an extension of your team: you keep your brand and the buyer relationship, and we handle market research, buyer and distributor development and outbound.",
+        "Start by choosing one or two countries where demand fits your product. Then list the companies that import or use it, and contact the right decision-maker directly. ExportGTM does this research and outreach for you.",
+    },
+    {
+      question: "How do I choose the best country to export to?",
+      answer:
+        "Compare demand, competition, the price you can get, how easily you can reach buyers, and shipping distance. One enquiry or one trade-fair chat is not enough to decide.",
+    },
+    {
+      question: "What is the difference between an export consultant and an export house?",
+      answer:
+        "An export house usually buys from you and resells, and it often owns the customer relationship. An export consultant helps you build your own buyers and distributors, so the relationship stays with you.",
+    },
+    {
+      question: "Do you find buyers, distributors, or both?",
+      answer: "Both. We recommend which route suits your product and each country, then run it.",
+    },
+    {
+      question: "Do you help with export licences, customs or government schemes?",
+      answer:
+        "No. ExportGTM focuses on market research, finding buyers and distributors, and sales support. For customs and shipping paperwork, we suggest a customs broker or freight forwarder.",
     },
     {
       question: "Which industries do you work with?",
       answer:
-        "We focus on Indian manufacturers and industrial B2B companies: pumps, valves and fluid handling, machinery and capital equipment, engineering and precision components, industrial automation and electrical products, and packaging and process equipment.",
+        "Pumps, valves and compressors, machinery and capital equipment, engineering and precision components, automation and electrical products, and packaging and process equipment.",
     },
     {
-      question: "How long before we see qualified buyer conversations?",
+      question: "How do I get started?",
       answer:
-        "It depends on the market, the product and your certification readiness. Market selection gives you a ranked shortlist first. Outreach to qualified accounts starts once the target customer profile and messaging are agreed.",
-    },
-    {
-      question: "Do you find buyers, distributors, or both?",
-      answer:
-        "Both. Whether direct buyers or distributors suit you depends on product complexity, after-sales needs and how buyers in the target market purchase. Market selection recommends a route per market, and our buyer acquisition and distributor services execute it.",
-    },
-    {
-      question: "How do we get started?",
-      answer:
-        "Book a strategy call and tell us what you manufacture, where you sell today and where you want to grow. We will recommend markets, the right service and a next step.",
+        "Book a strategy call. Tell us what you make and where you sell today. We will suggest the best markets and next steps.",
     },
   ],
 };

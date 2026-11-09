@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Cog, Droplets, Factory, Package, Wrench, Zap, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Check, Cog, Droplets, Factory, Package, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { MaskedHeading } from "@/components/animation/MaskedHeading";
 import { GsapReveal } from "@/components/animation/GsapReveal";
+import { StaggerGrid, StaggerItem } from "@/components/animation/StaggerGrid";
 import { homeHeadingClass } from "@/components/ui/SectionHeading";
 import { whoWeWorkWithContent as content } from "@/content/homepage";
 import { industries } from "@/content/industries";
+import { cn } from "@/lib/utils";
 
 // Same icon set as the /industries page, keyed by each industry's iconName.
 const icons: Record<string, LucideIcon> = { Factory, Cog, Wrench, Zap, Droplets, Package };
@@ -23,70 +25,84 @@ export function WhoWeWorkWith() {
         style={{ background: "var(--gradient-accent)" }}
       />
       <div className="relative mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-          <div>
-            <span aria-hidden className="block h-1 w-14 rounded-full" style={{ background: "var(--gradient-accent)" }} />
-            <MaskedHeading
-              as="h2"
-              text={content.heading}
-              gradientWords={2}
-              className={`mt-6 text-heading ${homeHeadingClass}`}
-            />
-            <GsapReveal as="p" className="mt-5 text-base leading-relaxed text-body md:text-lg">
-              {content.lead}
-            </GsapReveal>
-          </div>
-
-          <GsapReveal as="ul" className="flex flex-col gap-3">
-            {content.criteria.map((criterion) => (
-              <li
-                key={criterion}
-                className="flex items-center gap-4 rounded-2xl border border-black/8 bg-white px-5 py-4 shadow-[0_12px_30px_-24px_rgba(0,0,0,0.3)]"
-              >
-                <CheckCircle2 aria-hidden className="h-6 w-6 shrink-0 text-accent" strokeWidth={1.75} />
-                <span className="text-base font-medium text-heading md:text-lg">{criterion}</span>
-              </li>
-            ))}
+        <div className="mx-auto max-w-3xl text-center">
+          <span aria-hidden className="mx-auto block h-1 w-14 rounded-full" style={{ background: "var(--gradient-accent)" }} />
+          <MaskedHeading
+            as="h2"
+            text={content.heading}
+            gradientWords={2}
+            className={`mt-6 text-heading ${homeHeadingClass}`}
+          />
+          <GsapReveal as="p" className="mt-5 text-base leading-relaxed text-body md:text-lg">
+            {content.lead}
           </GsapReveal>
         </div>
 
-        <div className="mt-14 rounded-3xl border border-black/8 bg-white p-6 shadow-[0_20px_60px_-32px_rgba(0,0,0,0.2)] md:p-8">
-          <div className="flex items-center gap-3">
-            <span aria-hidden className="h-1 w-8 rounded-full" style={{ background: "var(--gradient-accent)" }} />
-            <p className="font-display text-lg font-semibold text-heading md:text-xl">{content.industriesLead}</p>
-          </div>
-          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {content.industries.map((industry) => {
-              const iconName = industries.find((i) => industry.href.endsWith(`/${i.slug}`))?.iconName;
-              const Icon = (iconName && icons[iconName]) || Cog;
-              return (
-                <li key={industry.href}>
-                  <Link
-                    href={industry.href}
-                    className="group flex h-full items-center gap-3 rounded-2xl border border-black/8 bg-panel p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-white hover:shadow-[0_18px_40px_-24px_rgba(205,62,45,0.45)] focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 lg:flex-col lg:items-start lg:gap-4 lg:p-5"
-                  >
+        {/* Fit checklist */}
+        <GsapReveal as="ul" className="mt-10 flex flex-wrap justify-center gap-3">
+          {content.criteria.map((criterion) => (
+            <li
+              key={criterion}
+              className="flex w-full items-center gap-3 rounded-full border border-black/8 bg-white py-2.5 pr-5 pl-2.5 sm:w-auto shadow-[0_12px_30px_-22px_rgba(0,0,0,0.35)]"
+            >
+              <span
+                aria-hidden
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-white"
+                style={{ background: "var(--gradient-accent)" }}
+              >
+                <Check className="h-4 w-4" strokeWidth={2.5} />
+              </span>
+              <span className="text-sm font-semibold text-heading md:text-base">{criterion}</span>
+            </li>
+          ))}
+        </GsapReveal>
+
+        <div className="mt-16 flex items-center gap-4">
+          <span aria-hidden className="h-px flex-1 bg-black/10" />
+          <p className="eyebrow text-accent">{content.industriesLead}</p>
+          <span aria-hidden className="h-px flex-1 bg-black/10" />
+        </div>
+
+        <StaggerGrid className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {content.industries.map((industry, i) => {
+            const iconName = industries.find((ind) => industry.href.endsWith(`/${ind.slug}`))?.iconName;
+            const Icon = (iconName && icons[iconName]) || Cog;
+            const last = i === content.industries.length - 1;
+            return (
+              <StaggerItem
+                key={industry.href}
+                // On the two-column tablet grid the odd last card spans the full row.
+                className={cn("h-full", last && content.industries.length % 2 === 1 && "sm:col-span-2 lg:col-span-1")}
+              >
+                <Link
+                  href={industry.href}
+                  className="group relative flex h-full flex-col sm:min-h-[11rem] justify-between overflow-hidden rounded-3xl border border-black/8 bg-white p-6 shadow-[0_18px_40px_-30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_24px_50px_-24px_rgba(205,62,45,0.55)] focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 lg:min-h-[14rem]"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{ background: "var(--gradient-accent)" }}
+                  />
+                  <span className="relative flex items-start justify-between">
                     <span
                       aria-hidden
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white"
-                      style={{ background: "var(--gradient-accent)" }}
+                      className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-white/20 group-hover:text-white"
                     >
-                      <Icon className="h-5 w-5" />
+                      <Icon className="h-6 w-6" strokeWidth={1.75} />
                     </span>
-                    <span className="flex flex-1 items-start justify-between gap-2 lg:w-full">
-                      <span className="text-sm leading-snug font-semibold text-heading transition-colors group-hover:text-accent md:text-base">
-                        {industry.label}
-                      </span>
-                      <ArrowUpRight
-                        aria-hidden
-                        className="mt-0.5 h-4 w-4 shrink-0 text-body/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                      />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                    <ArrowUpRight
+                      aria-hidden
+                      className="h-5 w-5 text-body/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                    />
+                  </span>
+                  <span className="relative mt-5 font-display sm:mt-8 text-base leading-snug font-semibold text-heading transition-colors duration-300 group-hover:text-white md:text-lg">
+                    {industry.label}
+                  </span>
+                </Link>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGrid>
       </div>
     </section>
   );

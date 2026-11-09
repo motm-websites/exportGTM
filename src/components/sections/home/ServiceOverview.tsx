@@ -16,7 +16,6 @@ export function ServiceOverview() {
           variant="home"
           eyebrow={serviceOverviewContent.eyebrow}
           heading={serviceOverviewContent.heading}
-          intro={serviceOverviewContent.intro}
         />
 
         <StaggerGrid className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

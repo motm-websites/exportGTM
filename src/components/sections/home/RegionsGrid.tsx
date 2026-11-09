@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -14,7 +14,6 @@ export function RegionsGrid() {
             variant="home"
             eyebrow={regionsContent.eyebrow}
             heading={regionsContent.heading}
-            intro={regionsContent.intro}
           />
           <Button href="/regions" variant="secondary" className="shrink-0 border-accent text-accent">
             View All Regions
@@ -22,23 +21,47 @@ export function RegionsGrid() {
         </div>
 
         <StaggerGrid className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {regionsContent.regions.map((region) => (
-            <StaggerItem key={region.slug}>
-              <Card href={`/regions/${region.slug}`} className="group h-full p-6">
-                <div className="flex items-center justify-between">
-                  <span
-                    aria-hidden
-                    className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white"
-                  >
-                    <MapPin className="h-5 w-5" strokeWidth={1.75} />
+          {regionsContent.regions.map((region, i) => (
+            <StaggerItem key={region.slug} className="h-full">
+              <Card
+                href={`/regions/${region.slug}`}
+                className="group h-full overflow-hidden p-7"
+              >
+                {/* Dark layer fades in on hover; .premium-card's own background can't be swapped with a utility. */}
+                <div
+                  aria-hidden
+                  className="absolute inset-0 -z-10 bg-moment opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+
+                {/* Card renders as a block link, so the column layout lives on this inner wrapper. */}
+                <div className="flex h-full flex-col">
+                  <div className="flex items-center justify-between">
+                    <span className="text-gradient-accent font-display text-sm font-bold tracking-wider tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="grid h-9 w-9 place-items-center rounded-full border border-black/10 text-body/50 transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-white group-hover:text-accent"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
+
+                  <h3 className="mt-8 font-display text-2xl font-semibold text-heading transition-colors duration-500 group-hover:text-white">
+                    {region.name}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-body transition-colors duration-500 group-hover:text-white/70">
+                    {regionsContent.snapshots[region.slug] ?? region.snapshot}
+                  </p>
+
+                  <span className="mt-6 flex items-center gap-1.5 border-t border-black/8 pt-5 text-sm font-semibold text-accent transition-colors duration-500 group-hover:border-white/10 group-hover:text-white">
+                    Explore region
+                    <ArrowRight
+                      aria-hidden
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                    />
                   </span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className="h-5 w-5 text-body/30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                  />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-semibold text-heading">{region.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-body">{region.snapshot}</p>
               </Card>
             </StaggerItem>
           ))}

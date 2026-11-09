@@ -97,14 +97,6 @@ export function Hero() {
           >
             {heroContent.subhead}
           </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: EASE }}
-            className="mt-4 max-w-xl text-base text-body"
-          >
-            {heroContent.body}
-          </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

@@ -51,6 +51,7 @@ export function Button({
   const content = (
     <Link
       href={href}
+      {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
       onClick={handleClick}
       className={cn(base, variants[variant], className)}
       style={variant === "primary" ? { backgroundImage: "var(--gradient-accent)" } : undefined}
