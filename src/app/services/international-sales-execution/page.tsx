@@ -57,7 +57,7 @@ export default function InternationalSalesExecutionPage() {
         }}
       />
 
-      <ServiceHero service={service} headingLeadWords={3} />
+      <ServiceHero service={service} extras={extras.hero} />
       <WhatThisCovers
         features={service.covers}
         heading={extras.coversHeading}

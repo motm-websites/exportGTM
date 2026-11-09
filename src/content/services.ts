@@ -71,7 +71,7 @@ export const exportMarketSelection: ServiceContent = {
   eyebrow: "EXPORT MARKET SELECTION",
   h1: "Export Market Selection Services for Indian Manufacturers",
   intro:
-    "Most export plans start with the wrong question: which country is growing fastest? The better question is where your specific product, at your price point, can win buyers you can actually reach.\n\nOur export market selection service screens and ranks candidate markets on demand, competition, buyer accessibility, channel options and entry difficulty, so you commit sales time, certifications and travel to the right markets first.",
+    "Most export plans start with the wrong question: which country is growing fastest?\n\nWe help Indian B2B manufacturers find where their product, at their price, can win buyers they can actually reach. Every candidate market is ranked on demand, competition, buyer access, channels and entry difficulty, so your sales time, certifications and travel go to the markets most likely to pay back first.",
   covers: [
     { title: "A ranked shortlist of markets", description: "with the scoring reasons behind each rank." },
     {
@@ -220,6 +220,13 @@ export const exportMarketSelectionExtras = {
     },
     { label: "Export to the Middle East & GCC", href: "/regions/middle-east-gcc" },
     { label: "Export to Europe", href: "/regions/europe" },
+    { label: "Export to the USA & North America", href: "/regions/north-america" },
+    { label: "Export to Southeast Asia", href: "/regions/southeast-asia" },
+    { label: "Export to Africa", href: "/regions/africa" },
+    { label: "Manufacturing", href: "/industries/manufacturing" },
+    { label: "Engineering & Precision Components", href: "/industries/engineering-precision-components" },
+    { label: "Machinery & Capital Equipment", href: "/industries/machinery-capital-equipment" },
+    { label: "Pumps, Valves & Fluid Handling", href: "/industries/pumps-valves-fluid-handling" },
     {
       label: "International GTM strategy",
       href: "/services/international-gtm-strategy",
@@ -238,7 +245,7 @@ export const internationalGtmStrategy: ServiceContent = {
   eyebrow: "INTERNATIONAL GTM STRATEGY",
   h1: "International GTM Strategy for Indian Manufacturers",
   intro:
-    "Selling abroad is not selling at home with a longer shipping time. Overseas buyers check suppliers differently, approve them more slowly and expect prices that already include freight, duties and channel margin. We help you build a go-to-market plan around how those buyers actually buy, then turn it into target accounts, outreach and real meetings, so you end up with a working launch plan instead of a slide deck.",
+    "Selling abroad is not selling at home with a longer shipping time. Overseas buyers vet suppliers harder, approve them slower and expect prices that already cover freight, duties and channel margin. We help Indian B2B manufacturers build a go-to-market plan around how those buyers buy, then turn it into target accounts, outreach and qualified meetings.",
   covers: [
     {
       title: "International ICP",
@@ -460,7 +467,7 @@ export const internationalBuyerAcquisition: ServiceContent = {
   eyebrow: "INTERNATIONAL BUYER ACQUISITION",
   h1: "Find International Buyers for Your Industrial Products",
   intro:
-    "A list of importers is not a pipeline. International buyer acquisition means finding the companies that actually buy what you make, reaching the right people inside them, and following up until there is a qualified conversation.\n\nWe build a focused target-account universe around your product, region and ideal customer profile, then run buyer research and multichannel outreach to create qualified commercial conversations.",
+    "A list of importers is not a pipeline.\n\nWe help Indian B2B manufacturers find the overseas companies that actually buy what they make, reach the decision-makers inside them and follow up until there is a qualified sales conversation.",
   covers: [
     {
       title: "Target-account mapping",
@@ -552,6 +559,22 @@ export const internationalBuyerAcquisition: ServiceContent = {
 // Page-only sections for /services/international-buyer-acquisition (brief Section 6).
 // shortcut: "Engagement and timeline" is entirely [CONFIRM] (length, team, scope), so it is not rendered yet.
 export const internationalBuyerAcquisitionExtras = {
+  hero: {
+    secondaryCta: {
+      label: "See the Europe OEM Case Study",
+      href: "/case-studies/precision-components-supplier-germany-netherlands",
+    },
+    // Figures from the precision components supplier Germany & Netherlands case study.
+    stats: [
+      { value: "260", label: "target accounts mapped" },
+      { value: "23", label: "qualified buyer meetings" },
+      { value: "€380K", label: "annual OEM contract won" },
+    ],
+    badge: {
+      title: "From list to pipeline",
+      items: ["Target accounts defined", "Decision-makers mapped", "Multichannel outreach", "Qualified and reported"],
+    },
+  },
   coversHeading: "What you receive",
   steps: [
     {
@@ -891,7 +914,7 @@ export const internationalSalesExecution: ServiceContent = {
   eyebrow: "INTERNATIONAL SALES EXECUTION",
   h1: "Outsourced Export Sales: Enter New Markets Without Building an Overseas Team",
   intro:
-    "A market strategy is only useful when someone executes it. Our international sales execution service gives Indian B2B companies market presence and pipeline without hiring a full local team on day one.\n\nWe run the launch, buyer outreach, account development and channel activity needed to prove a market before you commit to larger fixed investment.",
+    "A market strategy is only useful when someone executes it.\n\nWe act as the overseas sales team for Indian B2B manufacturers, running buyer outreach, account development and channel activity so you build pipeline and prove a market before hiring locally.",
   covers: [
     {
       title: "Market launch",
@@ -971,6 +994,22 @@ export const internationalSalesExecution: ServiceContent = {
 // Page-only sections for /services/international-sales-execution (brief Section 8).
 // shortcut: "Compared with the alternatives" and "Engagement and timeline" are [CONFIRM] and not rendered yet.
 export const internationalSalesExecutionExtras = {
+  hero: {
+    secondaryCta: {
+      label: "See the US Valve Case Study",
+      href: "/case-studies/industrial-valve-maker-united-states",
+    },
+    // Figures from the industrial valve maker US case study.
+    stats: [
+      { value: "$2.1M", label: "qualified US pipeline" },
+      { value: "4", label: "purchase orders closed" },
+      { value: "0", label: "US sales hires needed" },
+    ],
+    badge: {
+      title: "Every week we run",
+      items: ["Buyer outreach", "Qualification and follow-up", "Distributor support", "Pipeline reporting"],
+    },
+  },
   coversHeading: "What you receive",
   // Launch period and reporting cadence are [CONFIRM]; only the confirmed sentences are kept.
   steps: [

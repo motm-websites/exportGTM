@@ -47,7 +47,7 @@ export default function ExportMarketSelectionPage() {
         }}
       />
 
-      <ServiceHero service={service} headingLeadWords={3} />
+      <ServiceHero service={service} extras={extras.hero} />
       <WhatThisCovers features={service.covers} heading={extras.coversHeading} variant="bento" />
       <ProcessTimeline
         variant="flow"
