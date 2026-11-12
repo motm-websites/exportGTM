@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Globe2 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { StaggerGrid, StaggerItem } from "@/components/animation/StaggerGrid";
 import { GsapReveal } from "@/components/animation/GsapReveal";
 import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -42,67 +40,66 @@ export default function RegionsPage() {
           as="h1"
         />
 
-        <StaggerGrid className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {regions.map((region) => (
-            <StaggerItem key={region.slug}>
-              <Card href={`/regions/${region.slug}`} className="h-full">
-                <div
-                  className="flex h-11 w-11 items-center justify-center rounded-xl"
-                  style={{ backgroundImage: "var(--gradient-accent)" }}
-                >
-                  <Globe2 className="h-5 w-5 text-white" />
-                </div>
-                <h2 className="mt-4 font-display text-lg font-semibold text-heading">
-                  {region.name}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-body">{region.snapshot}</p>
-              </Card>
-            </StaggerItem>
-          ))}
-          <StaggerItem>
-            <Card href="/contact" className="flex h-full flex-col justify-center bg-panel p-6">
-              <h2 className="font-display text-base font-semibold text-heading">
-                Don&apos;t see your region?
-              </h2>
-              <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
-                Talk to us <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </Card>
-          </StaggerItem>
-        </StaggerGrid>
-
         <GsapReveal
           as="div"
-          className="mt-16 overflow-x-auto rounded-3xl border border-black/8 bg-white shadow-[0_20px_60px_-28px_rgba(0,0,0,0.18)]"
+          className="mt-16 overflow-x-auto rounded-3xl border border-black/8 bg-white p-2 shadow-[0_20px_60px_-28px_rgba(0,0,0,0.18)]"
         >
-          <table className="w-full min-w-[560px] border-collapse text-left">
+          <table className="w-full min-w-[640px] border-separate border-spacing-0 text-left">
             <caption className="sr-only">Compare the six export regions</caption>
-            <thead className="bg-moment text-white">
+            <thead>
               <tr>
-                <th scope="col" className="eyebrow px-6 py-4 text-white/80">Region</th>
-                <th scope="col" className="eyebrow px-6 py-4 text-white/80">Buyers, channels and compliance</th>
+                {["Region", "Buyers, channels and compliance"].map((label) => (
+                  <th
+                    key={label}
+                    scope="col"
+                    className="eyebrow border-b-2 border-accent/30 px-5 py-4 text-heading/60"
+                  >
+                    {label}
+                  </th>
+                ))}
+                <th scope="col" className="border-b-2 border-accent/30 px-5 py-4">
+                  <span className="sr-only">Open region</span>
+                </th>
               </tr>
             </thead>
             <tbody>
-              {regions.map((region) => (
+              {regions.map((region, i) => (
                 <tr
                   key={region.slug}
-                  className="group border-t border-black/8 align-top transition-colors duration-300 hover:bg-accent/[0.03]"
+                  className="group align-top transition-colors duration-300 even:bg-panel hover:bg-accent/[0.04] [&>*]:border-b [&>*]:border-black/6 last:[&>*]:border-b-0"
                 >
-                  <th scope="row" className="px-6 py-5 font-normal whitespace-nowrap">
+                  <th scope="row" className="w-[32%] rounded-l-2xl px-5 py-6 font-normal">
+                    <div className="flex items-start gap-4">
+                      <div
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                        style={{ backgroundImage: "var(--gradient-accent)" }}
+                      >
+                        <Globe2 aria-hidden className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <span className="font-display text-xs font-semibold tabular-nums text-accent">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <Link
+                          href={`/regions/${region.slug}`}
+                          className="block font-display text-base font-semibold leading-snug text-heading transition-colors hover:text-accent md:text-lg"
+                        >
+                          {region.name}
+                        </Link>
+                      </div>
+                    </div>
+                  </th>
+                  <td className="px-5 py-6 text-sm leading-relaxed text-heading md:text-base">
+                    {hub.comparison[region.slug] ?? region.snapshot}
+                  </td>
+                  <td className="rounded-r-2xl px-5 py-6 text-right">
                     <Link
                       href={`/regions/${region.slug}`}
-                      className="inline-flex items-center gap-2 font-display text-base font-semibold text-heading transition-colors hover:text-accent md:text-lg"
+                      aria-label={`Open ${region.name} guide`}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-accent transition-all duration-300 group-hover:border-transparent group-hover:bg-accent group-hover:text-white"
                     >
-                      {region.name}
-                      <ArrowUpRight
-                        aria-hidden
-                        className="h-4 w-4 shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
+                      <ArrowUpRight aria-hidden className="h-4 w-4" />
                     </Link>
-                  </th>
-                  <td className="px-6 py-5 text-sm leading-relaxed text-body md:text-base">
-                    {hub.comparison[region.slug] ?? region.snapshot}
                   </td>
                 </tr>
               ))}

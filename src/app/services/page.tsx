@@ -46,40 +46,63 @@ export default function ServicesPage() {
 
           <GsapReveal
             as="div"
-            className="mt-14 overflow-x-auto rounded-3xl border border-black/8 bg-white shadow-[0_20px_60px_-28px_rgba(0,0,0,0.18)]"
+            className="mt-14 overflow-x-auto rounded-3xl border border-black/8 bg-white p-2 shadow-[0_20px_60px_-28px_rgba(0,0,0,0.18)]"
           >
-            <table className="w-full min-w-[640px] border-collapse text-left">
+            <table className="w-full min-w-[760px] border-separate border-spacing-0 text-left">
               <caption className="sr-only">Compare ExportGTM&apos;s five export consulting services</caption>
-              <thead className="bg-moment text-white">
+              <thead>
                 <tr>
-                  <th scope="col" className="eyebrow px-6 py-4 text-white/80">Service</th>
-                  <th scope="col" className="eyebrow px-6 py-4 text-white/80">What it does</th>
-                  <th scope="col" className="eyebrow px-6 py-4 text-white/80">Best fit</th>
+                  {["Service", "What it does", "Best fit"].map((label) => (
+                    <th
+                      key={label}
+                      scope="col"
+                      className="eyebrow border-b-2 border-accent/30 px-5 py-4 text-heading/60"
+                    >
+                      {label}
+                    </th>
+                  ))}
+                  <th scope="col" className="border-b-2 border-accent/30 px-5 py-4">
+                    <span className="sr-only">Open service</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {comparison.map((s, i) => (
                   <tr
                     key={s.slug}
-                    className="group border-t border-black/8 align-top transition-colors duration-300 hover:bg-accent/[0.03]"
+                    className="group align-top transition-colors duration-300 even:bg-panel hover:bg-accent/[0.04] [&>*]:border-b [&>*]:border-black/6 last:[&>*]:border-b-0"
                   >
-                    <th scope="row" className="px-6 py-5 font-normal">
+                    <th scope="row" className="w-[30%] rounded-l-2xl px-5 py-6 font-normal">
+                      <div className="flex items-start gap-4">
+                        <span
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-sm font-semibold tabular-nums text-white"
+                          style={{ backgroundImage: "var(--gradient-accent)" }}
+                        >
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <Link
+                          href={`/services/${s.slug}`}
+                          className="pt-2 font-display text-base font-semibold leading-snug text-heading transition-colors hover:text-accent md:text-lg"
+                        >
+                          {s.name}
+                        </Link>
+                      </div>
+                    </th>
+                    <td className="px-5 py-6 text-sm leading-relaxed text-heading md:text-base">{s.does}</td>
+                    <td className="px-5 py-6">
+                      <p className="border-l-2 border-accent/40 pl-3 text-sm leading-relaxed text-body">
+                        {s.bestFit}
+                      </p>
+                    </td>
+                    <td className="rounded-r-2xl px-5 py-6 text-right">
                       <Link
                         href={`/services/${s.slug}`}
-                        className="inline-flex items-start gap-3 font-display text-base font-semibold text-heading transition-colors hover:text-accent md:text-lg"
+                        aria-label={`Open ${s.name}`}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-accent transition-all duration-300 group-hover:border-transparent group-hover:bg-accent group-hover:text-white"
                       >
-                        <span className="font-display text-sm font-semibold text-gradient-accent tabular-nums md:text-base">
-                          0{i + 1}
-                        </span>
-                        <span>{s.name}</span>
-                        <ArrowUpRight
-                          aria-hidden
-                          className="mt-1 h-4 w-4 shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        />
+                        <ArrowUpRight aria-hidden className="h-4 w-4" />
                       </Link>
-                    </th>
-                    <td className="px-6 py-5 text-sm leading-relaxed text-body md:text-base">{s.does}</td>
-                    <td className="px-6 py-5 text-sm leading-relaxed text-body md:text-base">{s.bestFit}</td>
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Factory, Cog, Wrench, Zap, Droplets, Package, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Card } from "@/components/ui/Card";
-import { StaggerGrid, StaggerItem } from "@/components/animation/StaggerGrid";
 import { GsapReveal } from "@/components/animation/GsapReveal";
 import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -42,68 +40,97 @@ export default function IndustriesPage() {
         </p>
         <p className="mt-5 max-w-2xl text-base text-body md:text-lg">{hub.intro}</p>
 
-        <StaggerGrid className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {industries.map((industry) => {
-            const Icon = icons[industry.iconName] ?? Cog;
-            return (
-              <StaggerItem key={industry.slug}>
-                <Card href={`/industries/${industry.slug}`} className="h-full">
-                  <div
-                    className="flex h-11 w-11 items-center justify-center rounded-xl"
-                    style={{ backgroundImage: "var(--gradient-accent)" }}
-                  >
-                    <Icon className="h-5 w-5 text-white" />
-                  </div>
-                  <h2 className="mt-4 font-display text-lg font-semibold text-heading">
-                    {industry.name}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-body">{industry.snapshot}</p>
-                </Card>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGrid>
-
         <GsapReveal
           as="div"
-          className="mt-16 overflow-x-auto rounded-3xl border border-black/8 bg-white shadow-[0_20px_60px_-28px_rgba(0,0,0,0.18)]"
+          className="mt-16 overflow-x-auto rounded-3xl border border-black/8 bg-white p-2 shadow-[0_20px_60px_-28px_rgba(0,0,0,0.18)]"
         >
-          <table className="w-full min-w-[760px] border-collapse text-left">
+          <table className="w-full min-w-[900px] border-separate border-spacing-0 text-left">
             <caption className="sr-only">Compare industries by typical products, buyers and priority regions</caption>
-            <thead className="bg-moment text-white">
+            <thead>
               <tr>
-                <th scope="col" className="eyebrow px-6 py-4 text-white/80">Industry</th>
-                <th scope="col" className="eyebrow px-6 py-4 text-white/80">Typical products</th>
-                <th scope="col" className="eyebrow px-6 py-4 text-white/80">Typical buyers</th>
-                <th scope="col" className="eyebrow px-6 py-4 text-white/80">Priority regions</th>
+                {["Industry", "Typical products", "Typical buyers", "Priority regions"].map((label) => (
+                  <th
+                    key={label}
+                    scope="col"
+                    className="eyebrow border-b-2 border-accent/30 px-5 py-4 text-heading/60"
+                  >
+                    {label}
+                  </th>
+                ))}
+                <th scope="col" className="border-b-2 border-accent/30 px-5 py-4">
+                  <span className="sr-only">Open guide</span>
+                </th>
               </tr>
             </thead>
             <tbody>
-              {hub.comparison.map((row) => {
+              {hub.comparison.map((row, index) => {
                 const industry = industries.find((i) => i.slug === row.slug);
                 if (!industry) return null;
+                const Icon = icons[industry.iconName] ?? Cog;
+                const buyers = row.buyers?.split(", ");
+                const regions = row.regions?.split(", ");
+                const empty = <span aria-label="Not yet listed" className="text-body/40">—</span>;
                 return (
                   <tr
                     key={row.slug}
-                    className="group border-t border-black/8 align-top transition-colors duration-300 hover:bg-accent/[0.03]"
+                    className="group align-top transition-colors duration-300 even:bg-panel hover:bg-accent/[0.04] [&>*]:border-b [&>*]:border-black/6 last:[&>*]:border-b-0"
                   >
-                    <th scope="row" className="px-6 py-5 font-normal">
+                    <th scope="row" className="w-[34%] rounded-l-2xl px-5 py-6 font-normal">
+                      <div className="flex items-start gap-4">
+                        <div
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                          style={{ backgroundImage: "var(--gradient-accent)" }}
+                        >
+                          <Icon aria-hidden className="h-5 w-5 text-white" />
+                        </div>
+                        <div>
+                          <span className="font-display text-xs font-semibold tabular-nums text-accent">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <Link
+                            href={`/industries/${industry.slug}`}
+                            className="block font-display text-base font-semibold leading-snug text-heading transition-colors hover:text-accent"
+                          >
+                            {industry.name}
+                          </Link>
+                          <p className="mt-1.5 text-sm leading-relaxed text-body">{industry.snapshot}</p>
+                        </div>
+                      </div>
+                    </th>
+                    <td className="px-5 py-6 text-sm leading-relaxed text-heading">
+                      {row.products ?? empty}
+                    </td>
+                    <td className="px-5 py-6">
+                      {buyers ? (
+                        <ul className="flex flex-wrap gap-1.5">
+                          {buyers.map((b) => (
+                            <li key={b} className="rounded-full border border-black/10 bg-white px-2.5 py-1 text-xs text-body">
+                              {b}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : empty}
+                    </td>
+                    <td className="px-5 py-6">
+                      {regions ? (
+                        <ul className="flex flex-wrap gap-1.5">
+                          {regions.map((r) => (
+                            <li key={r} className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+                              {r}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : empty}
+                    </td>
+                    <td className="rounded-r-2xl px-5 py-6 text-right">
                       <Link
                         href={`/industries/${industry.slug}`}
-                        className="inline-flex items-center gap-2 font-display text-base font-semibold text-heading transition-colors hover:text-accent"
+                        aria-label={`Open ${industry.name} guide`}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-accent transition-all duration-300 group-hover:border-transparent group-hover:bg-accent group-hover:text-white"
                       >
-                        {industry.name}
-                        <ArrowUpRight
-                          aria-hidden
-                          className="h-4 w-4 shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        />
+                        <ArrowUpRight aria-hidden className="h-4 w-4" />
                       </Link>
-                    </th>
-                    {[row.products, row.buyers, row.regions].map((cell, i) => (
-                      <td key={i} className="px-6 py-5 text-sm leading-relaxed text-body">
-                        {cell ?? <span aria-label="Not yet listed">—</span>}
-                      </td>
-                    ))}
+                    </td>
                   </tr>
                 );
               })}
