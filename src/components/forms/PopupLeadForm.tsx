@@ -1,9 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { MessageSquarePlus } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
-import { PopupLeadFormFields } from "@/components/forms/PopupLeadFormFields";
+
+// Form (react-hook-form + zod) only renders inside the open modal; load it on demand, not on every page.
+const PopupLeadFormFields = dynamic(() =>
+  import("@/components/forms/PopupLeadFormFields").then((m) => m.PopupLeadFormFields)
+);
 
 export function PopupLeadForm() {
   const [open, setOpen] = useState(false);

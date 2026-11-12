@@ -1,8 +1,11 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { Modal } from "@/components/ui/Modal";
-import { LeadForm } from "@/components/forms/LeadForm";
+
+// Form (react-hook-form + zod) only renders inside the open modal; load it on demand, not on every page.
+const LeadForm = dynamic(() => import("@/components/forms/LeadForm").then((m) => m.LeadForm));
 
 interface ContactModalContextValue {
   openContactModal: () => void;

@@ -37,13 +37,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Google Tag Manager */}
+        {/* Google Tag Manager — dataLayer is created immediately (early pushes queue up);
+            gtm.js itself is injected after window load so it doesn't compete with the LCP image. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+new Date().getTime(),event:'gtm.js'});function g(){var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}
+d.readyState==='complete'?g():w.addEventListener('load',g,{once:true});
 })(window,document,'script','dataLayer','GTM-P4VV4SCQ');`,
           }}
         />
@@ -96,7 +98,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-NHX8J5SRK9"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
       <Script id="google-analytics" strategy="afterInteractive">
         {`

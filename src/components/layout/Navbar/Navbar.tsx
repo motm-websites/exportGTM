@@ -20,9 +20,9 @@ export function Navbar() {
             <Image
               src="/images/blog/logo-mark.png"
               alt=""
-              width={1020}
-              height={749}
-              priority
+              width={49}
+              height={36}
+              loading="eager"
               className="h-9 w-auto shrink-0"
             />
             <span className="whitespace-nowrap font-display text-lg font-bold text-heading">

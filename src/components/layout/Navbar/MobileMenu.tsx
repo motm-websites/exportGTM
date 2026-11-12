@@ -26,8 +26,8 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               <Image
                 src="/images/blog/logo-mark.png"
                 alt=""
-                width={1020}
-                height={749}
+                width={44}
+                height={32}
                 className="h-8 w-auto shrink-0"
               />
               <span className="whitespace-nowrap font-display text-lg font-bold">

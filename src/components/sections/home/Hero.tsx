@@ -1,61 +1,41 @@
-"use client";
-
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { useMotionPreference } from "@/components/animation/MotionPreferenceProvider";
 import { Button } from "@/components/ui/Button";
 import { DriftingOrbs } from "@/components/animation/DriftingOrbs";
 import { heroContent } from "@/content/homepage";
-import { EASE } from "@/lib/motion";
 
-const word = {
-  hidden: { y: "110%", opacity: 0, filter: "blur(8px)" },
-  visible: {
-    y: "0%",
-    opacity: 1,
-    filter: "blur(0px)",
-    transition: { duration: 0.8, ease: EASE },
-  },
-};
+// Entrance motion runs in CSS (@starting-style) so the hero is visible and animating from first paint,
+// instead of sitting at opacity 0 until framer-motion hydrates. Same timing/easing as before.
+const enter =
+  "transition-[translate,opacity,filter] duration-800 ease-premium delay-(--d) motion-reduce:delay-0";
+const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 /** One H1 in two lines: the keyword phrase, then the promise after the colon in the accent gradient. */
 function HeroHeading({ text }: { text: string }) {
-  const { prefersReducedMotion } = useMotionPreference();
   const cut = text.indexOf(":") + 1;
   const lines = cut > 0 ? [text.slice(0, cut), text.slice(cut).trim()] : [text];
+  let n = 0;
 
   const renderLine = (line: string, accent: boolean) =>
-    prefersReducedMotion ? (
-      <span className={accent ? "text-gradient-accent" : undefined}>
-        {line}
-      </span>
-    ) : (
-      line.split(" ").map((w, i, all) => (
-        // The space sits outside the inline-block word box; inside it, browsers drop it.
-        <Fragment key={i}>
-          <span className="inline-block overflow-hidden pb-[0.15em] -mb-[0.1em] align-bottom">
-            <motion.span
-              variants={word}
-              className={`inline-block will-change-transform ${accent ? "text-gradient-accent" : ""}`}
-            >
-              {w}
-            </motion.span>
+    line.split(" ").map((w, i, all) => (
+      // The space sits outside the inline-block word box; inside it, browsers drop it.
+      <Fragment key={i}>
+        <span className="inline-block overflow-hidden pb-[0.15em] -mb-[0.1em] align-bottom">
+          <span
+            style={delay(0.07 * n++)}
+            className={`inline-block ${enter} starting:translate-y-[110%] starting:opacity-0 starting:blur-sm ${accent ? "text-gradient-accent" : ""}`}
+          >
+            {w}
           </span>
-          {i < all.length - 1 ? " " : ""}
-        </Fragment>
-      ))
-    );
+        </span>
+        {i < all.length - 1 ? " " : ""}
+      </Fragment>
+    ));
 
   return (
-    <motion.h1
-      initial={prefersReducedMotion ? false : "hidden"}
-      animate="visible"
-      transition={{ staggerChildren: 0.07 }}
-      className="mt-4 font-display font-semibold tracking-tight text-balance"
-    >
+    <h1 className="mt-4 font-display font-semibold tracking-tight text-balance">
       <span className="block text-[1.75rem] leading-[1.12] text-heading sm:text-[2.25rem] lg:text-[2.625rem]">
         {renderLine(lines[0], false)}
       </span>{" "}
@@ -64,7 +44,7 @@ function HeroHeading({ text }: { text: string }) {
           {renderLine(lines[1], true)}
         </span>
       )}
-    </motion.h1>
+    </h1>
   );
 }
 
@@ -76,7 +56,8 @@ export function Hero() {
           src="/images/blog/WhatsApp Image 2026-08-22 at 11.08.52 (1).jpeg"
           alt={heroContent.visualAlt}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
         />
@@ -89,19 +70,15 @@ export function Hero() {
         <div>
           <Eyebrow>{heroContent.eyebrow}</Eyebrow>
           <HeroHeading text={heroContent.heading} />
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
-            className="mt-7 max-w-xl text-lg text-body"
+          <p
+            style={delay(0.6)}
+            className={`mt-7 max-w-xl text-lg text-body ${enter} starting:translate-y-4 starting:opacity-0`}
           >
             {heroContent.subhead}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8, ease: EASE }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+          </p>
+          <div
+            style={delay(0.8)}
+            className={`mt-9 flex flex-wrap items-center gap-4 ${enter} starting:translate-y-4 starting:opacity-0`}
           >
             <Button
               href={heroContent.primaryCta.href}
@@ -113,7 +90,7 @@ export function Hero() {
             <Button href={heroContent.secondaryCta.href} variant="secondary">
               {heroContent.secondaryCta.label}
             </Button>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
