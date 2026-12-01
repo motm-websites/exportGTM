@@ -1,7 +1,22 @@
+import Link from "next/link";
 import { StaggerGrid, StaggerItem } from "@/components/animation/StaggerGrid";
 import type { BlogBlock } from "@/content/types";
 
 const headingId = (i: number) => `section-${i + 1}`;
+
+function LinkedText({ text, link }: { text: string; link: { text: string; href: string } }) {
+  const at = text.indexOf(link.text);
+  if (at === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <Link href={link.href} className="text-accent underline-offset-2 hover:underline">
+        {link.text}
+      </Link>
+      {text.slice(at + link.text.length)}
+    </>
+  );
+}
 
 export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
   const headings = blocks.flatMap((block) => (block.kind === "h2" ? [block.text] : []));
@@ -37,9 +52,45 @@ export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
                 {block.text}
               </h2>
             </StaggerItem>
+          ) : block.kind === "ul" ? (
+            <StaggerItem key={i}>
+              <ul className="flex list-disc flex-col gap-2 pl-6 text-base leading-relaxed text-body md:text-lg">
+                {block.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </StaggerItem>
+          ) : block.kind === "table" ? (
+            <StaggerItem key={i}>
+              <div className="overflow-x-auto rounded-2xl border border-black/8">
+                <table className="w-full text-left text-sm text-body md:text-base">
+                  <thead className="bg-panel">
+                    <tr>
+                      {block.columns.map((col) => (
+                        <th key={col} scope="col" className="px-4 py-3 font-semibold text-heading">
+                          {col}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map(([label, value]) => (
+                      <tr key={label} className="border-t border-black/8">
+                        <th scope="row" className="px-4 py-3 align-top font-medium text-heading">
+                          {label}
+                        </th>
+                        <td className="px-4 py-3 align-top">{value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </StaggerItem>
           ) : (
             <StaggerItem key={i}>
-              <p className="text-base leading-relaxed text-body md:text-lg">{block.text}</p>
+              <p className="text-base leading-relaxed text-body md:text-lg">
+                {block.link ? <LinkedText text={block.text} link={block.link} /> : block.text}
+              </p>
             </StaggerItem>
           )
         )}

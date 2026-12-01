@@ -15,7 +15,7 @@ export const blogArticles: BlogArticle[] = [
       "The UAE is fast and forgiving; Germany is slow and durable. Here's how to actually choose between them for your first export market.",
     coverImage: "/images/blog/uae-vs-germany-first-export-market.png",
     reviewer: "ExportGTM Editorial Team",
-    publishDate: "2026-02-10",
+    publishDate: "2026-11-10",
     serviceLinks: [{ label: "Export market selection", href: "/services/export-market-selection" }],
     body: [
       {
@@ -69,7 +69,7 @@ export const blogArticles: BlogArticle[] = [
       "A signed order isn't a shipped order. These five documentation mistakes are why so many export deals stall between the two.",
     coverImage: "/images/blog/documentation-mistakes-that-delay-export-deals.png",
     reviewer: "ExportGTM Editorial Team",
-    publishDate: "2026-02-17",
+    publishDate: "2026-11-15",
     serviceLinks: [{ label: "International sales execution", href: "/services/international-sales-execution" }],
     body: [
       {
@@ -119,7 +119,7 @@ export const blogArticles: BlogArticle[] = [
       "\"Direct is more profitable\" isn't the whole answer. Here's how to actually decide between direct buyers and distributors, market by market.",
     coverImage: "/images/blog/direct-buyers-vs-distributors-founders-guide.png",
     reviewer: "ExportGTM Editorial Team",
-    publishDate: "2026-02-24",
+    publishDate: "2026-11-22",
     serviceLinks: [{ label: "International GTM strategy", href: "/services/international-gtm-strategy" }],
     body: [
       {
@@ -160,6 +160,213 @@ export const blogArticles: BlogArticle[] = [
       {
         kind: "p",
         text: "Our Buyer Development service is built around mapping the realistic route to market for your specific product and target country, rather than defaulting to whichever model is easier to pitch. Sometimes the honest recommendation is \"distributor first, direct later\" — and we tell clients that plainly, because a route-to-market decision that matches your actual capacity closes more deals than one that matches your ambition alone.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-price-your-product-for-export",
+    title: "How to Price Your Product for Export: From Ex-Factory Price to Landed Cost",
+    topics: ["Export Sales"],
+    metaTitle: "How to Price Your Product for Export: Landed Cost Guide | ExportGTM Blog",
+    metaDescription:
+      "Step-by-step export pricing for Indian manufacturers: build from ex-factory cost to FOB and landed price, include hidden costs, and protect your margin.",
+    excerpt:
+      "Step-by-step export pricing for Indian manufacturers: build from ex-factory cost to FOB and landed price, include hidden costs, and protect your margin.",
+    coverImage: "/images/blog/how-to-price-your-product-for-export.png",
+    reviewer: "ExportGTM Editorial Team",
+    publishDate: "2026-12-01",
+    serviceLinks: [
+      { label: "International GTM strategy", href: "/services/international-gtm-strategy" },
+      { label: "Export market selection", href: "/services/export-market-selection" },
+    ],
+    faqs: [
+      {
+        question: "What is the difference between FOB price and landed cost?",
+        answer:
+          "FOB covers your costs up to loading the goods on board at the Indian port. Landed cost is the total the buyer pays to receive the goods in their country, including freight, insurance, import duty, taxes and local handling.",
+      },
+      {
+        question: "Should I quote export prices in rupees or a foreign currency?",
+        answer:
+          "Most buyers expect US dollars, euros or the destination currency. Quote in the currency the buyer prefers, add a currency buffer, and set a validity period so exchange-rate movement does not erase your margin.",
+      },
+      {
+        question: "Is GST charged on exports from India?",
+        answer:
+          "Exports are generally treated as zero-rated supplies, with the option of exporting under a Letter of Undertaking or claiming a refund of IGST paid. Confirm the current rules and procedure with your CA or the GST portal.",
+      },
+    ],
+    body: [
+      {
+        kind: "p",
+        text: "Most Indian manufacturers price their first export order by taking the domestic price, subtracting GST, and adding a little for shipping. It feels sensible and it is how margins quietly disappear. Export pricing is not a domestic price with a freight line added. It is a chain of costs and decisions, and your buyer's price in their market is built from the other end.",
+      },
+      {
+        kind: "p",
+        text: "The reliable way to price is to work in both directions: build up from your costs so you know your floor, and work back from the buyer's market so you know your ceiling. The space between the two is your negotiating room.",
+      },
+      { kind: "h2", text: "Step 1: Start With a True Ex-Factory Cost" },
+      {
+        kind: "p",
+        text: "Begin with materials, labour, overheads and your target margin, exactly as you would for a domestic order. Then add the costs that exist only because the order is going abroad: export-grade packaging (stronger, moisture-protected, often palletized), marking and labelling, extra quality inspection or third-party testing the buyer asks for, and the certificates and documentation work behind the shipment.",
+      },
+      { kind: "h2", text: "Step 2: Add the Cost of Getting It to the Port" },
+      {
+        kind: "p",
+        text: "From the factory gate to the vessel there are several lines people forget: inland transport to the port or container freight station, port and terminal handling, customs clearance and forwarder fees, and any container stuffing or sealing charges. Together with the ex-factory cost, this gives you your FOB price.",
+      },
+      { kind: "h2", text: "Step 3: Layer on Freight, Insurance and Finance" },
+      {
+        kind: "p",
+        text: "If you quote CIF or CIP, add main freight and cargo insurance. Freight rates move, so get a current quote from your forwarder and give your quotation a validity date. Then price your payment terms: if you offer 60 days of credit, you are financing the buyer for 60 days, and that has a real cost. Add bank charges for letters of credit or collections, and a buffer for currency movement if you quote in US dollars, euros or dirhams.",
+      },
+      {
+        kind: "table",
+        columns: ["Cost layer", "What to include"],
+        rows: [
+          ["Ex-factory", "Materials, labour, overheads, margin, export-grade packaging, testing and certification"],
+          ["To FOB / FCA", "Inland transport, port handling, customs clearance, forwarder fees, documentation"],
+          ["To CIF / CIP", "Main freight and cargo insurance to destination"],
+          ["Commercial", "Bank charges, cost of credit period, currency buffer, agent or distributor commission"],
+          [
+            "Incentives (offset)",
+            "GST treatment on exports and export scheme benefits applicable to your HS code; verify current eligibility and rates",
+          ],
+        ],
+      },
+      { kind: "h2", text: "Step 4: Work Backwards From the Buyer's Market" },
+      {
+        kind: "p",
+        text: "Your floor tells you what you must charge. Your ceiling tells you what the market will bear. Find what comparable products sell for in the destination market, then subtract the buyer's import duty and taxes, local logistics and warehousing, and the distributor or retailer margin. What remains is the most the buyer can pay you and still compete. If your floor sits above that number, the market is a poor fit at current costs, which is exactly the kind of insight a structured market selection exercise surfaces before you spend months chasing buyers.",
+        link: { text: "structured market selection exercise", href: "/services/export-market-selection" },
+      },
+      { kind: "h2", text: "Step 5: Use Government Schemes Carefully" },
+      {
+        kind: "p",
+        text: "Exports are generally zero-rated for GST, either through a refund of IGST paid or by exporting under a Letter of Undertaking without paying tax. Schemes such as the Remission of Duties and Taxes on Exported Products (RoDTEP) and duty drawback may also apply, depending on your product and HS code. Treat them as upside rather than the basis of your price: rates and eligibility change, so confirm the current position with the DGFT and customs sources or your CA before building them in.",
+      },
+      { kind: "h2", text: "Common Export Pricing Mistakes" },
+      {
+        kind: "ul",
+        items: [
+          "Copying the domestic price list and adding freight.",
+          "Quoting without a validity date, then absorbing a freight spike.",
+          "Ignoring the cost of credit terms and bank charges.",
+          "Giving one flat price regardless of order size; instead publish quantity-based price breaks.",
+          "Letting the buyer's currency risk quietly become yours.",
+        ],
+      },
+      { kind: "h2", text: "How We Help You Price for the Market, Not Just the Factory" },
+      {
+        kind: "p",
+        text: "Our International GTM Strategy service builds pricing and positioning around the market you are entering: where your product sits against local competition, what each route to market costs you, and where your margin is safest.",
+        link: { text: "International GTM Strategy service", href: "/services/international-gtm-strategy" },
+      },
+    ],
+  },
+  {
+    slug: "how-to-verify-an-overseas-buyer-before-shipping",
+    title: "How to Verify an Overseas Buyer Before Your First Shipment",
+    topics: ["Buyer Development"],
+    metaTitle: "How to Verify an Overseas Buyer Before You Ship | ExportGTM Blog",
+    metaDescription:
+      "A practical checklist for Indian exporters to verify a new overseas buyer: registry checks, bank and trade references, credit reports, red flags and safe terms.",
+    excerpt:
+      "A practical checklist for Indian exporters to verify a new overseas buyer: registry checks, bank and trade references, credit reports, red flags and safe terms.",
+    coverImage: "/images/blog/how-to-verify-an-overseas-buyer-before-shipping.png",
+    reviewer: "ExportGTM Editorial Team",
+    publishDate: "2026-12-01",
+    serviceLinks: [
+      { label: "International buyer acquisition", href: "/services/international-buyer-acquisition" },
+    ],
+    faqs: [
+      {
+        question: "How do I check if an overseas buyer is genuine?",
+        answer:
+          "Verify the company in the official registry of its country, cross-check its website, address and contacts, request and call bank and trade references, and buy a credit report for larger orders.",
+      },
+      {
+        question: "Which payment terms are safest for a new buyer?",
+        answer:
+          "Advance payment or a confirmed letter of credit gives the strongest protection for a first order. Move to open-account or deferred terms only after the buyer has a proven payment record.",
+      },
+      {
+        question: "Can export credit insurance protect me against a buyer not paying?",
+        answer:
+          "Export credit insurance, such as that offered by ECGC in India, can cover certain non-payment risks. Coverage, premium and eligibility vary, so confirm the current terms with the insurer.",
+      },
+    ],
+    body: [
+      {
+        kind: "p",
+        text: "Finding a buyer who says yes is exciting. Finding out after you have shipped that they cannot or will not pay is a different experience entirely. For a manufacturer exporting for the first time, one unpaid shipment can wipe out the margin on many good orders. The good news is that most buyer risk is visible long before the container leaves, if you know what to check and treat verification as a standard step rather than an insult to the buyer.",
+      },
+      {
+        kind: "p",
+        text: "Serious buyers expect to be checked. A reluctant or evasive response to basic verification questions is itself useful information.",
+      },
+      { kind: "h2", text: "Step 1: Confirm the Company Exists and Matches the Story" },
+      {
+        kind: "p",
+        text: "Start with the official company registry in the buyer's country, which in many markets can be searched online. Check the registered name, registration number, address, date of incorporation and directors, and compare them with what the buyer told you and what appears on their website and emails. Mismatched names, a very new registration for a buyer claiming years of trade, or a virtual-office address are all reasons to dig deeper.",
+      },
+      { kind: "h2", text: "Step 2: Check the Digital Footprint" },
+      {
+        kind: "p",
+        text: "Look at how long the website has existed, whether the business has a verifiable phone number and physical address, and whether the people you are talking to appear on professional networks with a consistent history. Be cautious of buyers who only use free email addresses, avoid video calls, or cannot be tied to a real business address. Search the company and contact names together with words like \"fraud\" or \"scam\".",
+      },
+      { kind: "h2", text: "Step 3: Ask for References, Then Actually Call Them" },
+      {
+        kind: "p",
+        text: "Request a bank reference and two or three trade references, such as suppliers they currently buy from. A reference you never contact is worthless, so speak to them. Ask how long they have traded, whether payments arrived on time, and what order sizes were normal.",
+      },
+      { kind: "h2", text: "Step 4: Use a Credit Report or Credit Insurance" },
+      {
+        kind: "p",
+        text: "For meaningful order values, buy a credit report on the buyer from a recognized credit-information provider. You can also ask whether a buyer-wise credit limit is available through export credit insurance. In India, ECGC offers export credit insurance, which can both protect you against non-payment and add a layer of checking on the buyer. Ask for the current product and eligibility details.",
+      },
+      { kind: "h2", text: "Step 5: Screen for Sanctions and Restrictions" },
+      {
+        kind: "p",
+        text: "Check the buyer and the destination against the sanctions and restricted-party lists relevant to your trade, and confirm that your product is not subject to export controls. Your bank or freight forwarder can usually help, and may carry out their own checks anyway.",
+      },
+      { kind: "h2", text: "Red Flags That Should Slow You Down" },
+      {
+        kind: "ul",
+        items: [
+          "Pressure to ship urgently before payment terms or documents are agreed.",
+          "A request to use only the buyer's nominated forwarder, with no way for you to verify them.",
+          "Overpayment followed by a request to refund the difference.",
+          "Payment from a third party or a different country than the buyer's.",
+          "Reluctance to share registration details, references or a bank contact.",
+          "Terms that are unusually generous for an unverified first order.",
+        ],
+      },
+      { kind: "h2", text: "Match Your Terms to What You Know" },
+      {
+        kind: "p",
+        text: "Verification does not end with a yes or no; it decides your payment terms. Unverified first-time buyers belong on the safest terms available, such as advance payment or a confirmed letter of credit. As the buyer proves reliable over several orders, you can move toward more flexible terms. Also decide whether this buyer should be direct or through a distributor, a choice we explore in our founder's guide to direct buyers versus distributors.",
+        link: {
+          text: "founder's guide to direct buyers versus distributors",
+          href: "/blog/direct-buyers-vs-distributors-founders-guide",
+        },
+      },
+      {
+        kind: "p",
+        text: "Finally, keep your own documentation tight. Many payment disputes begin with a mismatch between contract, invoice and shipping documents, which is covered in our piece on the documentation mistakes that delay export deals.",
+        link: {
+          text: "documentation mistakes that delay export deals",
+          href: "/blog/documentation-mistakes-that-delay-export-deals",
+        },
+      },
+      { kind: "h2", text: "How We Help You Find Buyers Worth Shipping To" },
+      {
+        kind: "p",
+        text: "Our International Buyer Acquisition service identifies and qualifies overseas buyers before you invest sales time, so the leads you receive have already passed basic verification and fit your product and capacity.",
+        link: {
+          text: "International Buyer Acquisition service",
+          href: "/services/international-buyer-acquisition",
+        },
       },
     ],
   },

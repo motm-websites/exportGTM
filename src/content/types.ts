@@ -82,7 +82,12 @@ export type BlogTopic =
   | "Country Insights"
   | "Trade Policy";
 
-export type BlogBlock = { kind: "h2"; text: string } | { kind: "p"; text: string };
+export type BlogBlock =
+  | { kind: "h2"; text: string }
+  /** `link.text` must appear verbatim in `text`; its first occurrence becomes the link. */
+  | { kind: "p"; text: string; link?: { text: string; href: string } }
+  | { kind: "ul"; items: string[] }
+  | { kind: "table"; columns: [string, string]; rows: [string, string][] };
 
 export interface BlogArticle {
   slug: string;
