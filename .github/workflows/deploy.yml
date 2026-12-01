@@ -29,12 +29,24 @@ jobs:
             APP_DIR="/var/www/exportGTM"
             PM2_NAME="exportGTM"
 
+            # Only one deploy of this site at a time on the server, whatever
+            # started it. A second one waits here (up to 30 min) instead of
+            # running npm/git in the same folder at the same time, which is
+            # what broke builds with "ENOTEMPTY" and "cannot lock ref".
+            exec 9>"/tmp/deploy-$PM2_NAME.lock"
+            flock -w 1800 9 || { echo "Another deploy of $PM2_NAME is still running after 30 min — giving up."; exit 1; }
+
             cd "$APP_DIR"
 
             PREV_COMMIT="$(git rev-parse HEAD)"
             echo "Current commit before deploy: $PREV_COMMIT"
 
-            git fetch origin main
+            for attempt in 1 2 3; do
+              git fetch origin main && break
+              [ "$attempt" -eq 3 ] && exit 1
+              echo "git fetch failed — retrying in 5s"
+              sleep 5
+            done
             git reset --hard origin/main
 
             # Back up the currently-serving build so we can restore it if the new build fails.
@@ -44,9 +56,30 @@ jobs:
             fi
 
             DEPLOY_OK=1
-            npm ci || DEPLOY_OK=0
-            if [ "$DEPLOY_OK" -eq 1 ]; then
-              npm run build || DEPLOY_OK=0
+
+            # New pages never change dependencies: reinstall only when
+            # package-lock.json changed (or node_modules is missing). Faster,
+            # and node_modules is not torn down on every page publish.
+            LOCK_HASH="$(sha256sum package-lock.json | cut -d' ' -f1)"
+            INSTALLED=0
+            if [ ! -d node_modules ] || [ "$(cat .deploy-lock-hash 2>/dev/null || true)" != "$LOCK_HASH" ]; then
+              rm -f .deploy-lock-hash
+              if npm ci; then echo "$LOCK_HASH" > .deploy-lock-hash; INSTALLED=1; else DEPLOY_OK=0; fi
+            else
+              echo "Dependencies unchanged — skipping npm ci"
+            fi
+
+            if [ "$DEPLOY_OK" -eq 1 ] && ! npm run build; then
+              DEPLOY_OK=0
+              if [ "$INSTALLED" -eq 0 ]; then
+                # node_modules may be damaged: reinstall once and build again.
+                echo "Build failed — reinstalling dependencies and retrying once"
+                rm -f .deploy-lock-hash
+                if npm ci && npm run build; then
+                  echo "$LOCK_HASH" > .deploy-lock-hash
+                  DEPLOY_OK=1
+                fi
+              fi
             fi
 
             if [ "$DEPLOY_OK" -eq 0 ]; then
