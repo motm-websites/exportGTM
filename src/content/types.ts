@@ -87,7 +87,10 @@ export type BlogBlock =
   /** `link.text` must appear verbatim in `text`; its first occurrence becomes the link. */
   | { kind: "p"; text: string; link?: { text: string; href: string } }
   | { kind: "ul"; items: string[] }
-  | { kind: "table"; columns: [string, string]; rows: [string, string][] };
+  /** First cell of each row is the row header; rows must have one cell per column. */
+  | { kind: "table"; columns: string[]; rows: string[][] }
+  /** Verbatim block such as an email template; one entry per line, "" for a blank line. */
+  | { kind: "template"; lines: string[] };
 
 export interface BlogArticle {
   slug: string;

@@ -8,15 +8,22 @@ interface StaggerGridProps {
   children: React.ReactNode;
   className?: string;
   staggerDelay?: number;
+  /** Share of the grid that must be visible to reveal it; use "some" for grids taller than the viewport. */
+  viewportAmount?: number | "some" | "all";
 }
 
-export function StaggerGrid({ children, className, staggerDelay = 0.1 }: StaggerGridProps) {
+export function StaggerGrid({
+  children,
+  className,
+  staggerDelay = 0.1,
+  viewportAmount = 0.2,
+}: StaggerGridProps) {
   return (
     <motion.div
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: viewportAmount }}
       variants={{
         hidden: {},
         visible: { transition: { staggerChildren: staggerDelay } },

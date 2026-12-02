@@ -41,7 +41,12 @@ export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
           </ol>
         </nav>
       )}
-      <StaggerGrid className="mx-auto flex max-w-3xl flex-col gap-6" staggerDelay={0.05}>
+      {/* "some": long articles are taller than 5 viewports, so the default 20% threshold never fires */}
+      <StaggerGrid
+        className="mx-auto flex max-w-3xl flex-col gap-6"
+        staggerDelay={0.05}
+        viewportAmount="some"
+      >
         {blocks.map((block, i) =>
           block.kind === "h2" ? (
             <StaggerItem key={i}>
@@ -74,16 +79,34 @@ export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {block.rows.map(([label, value]) => (
+                    {block.rows.map(([label, ...cells]) => (
                       <tr key={label} className="border-t border-black/8">
                         <th scope="row" className="px-4 py-3 align-top font-medium text-heading">
                           {label}
                         </th>
-                        <td className="px-4 py-3 align-top">{value}</td>
+                        {cells.map((cell, c) => (
+                          <td key={c} className="px-4 py-3 align-top">
+                            {cell}
+                          </td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>
                 </table>
+              </div>
+            </StaggerItem>
+          ) : block.kind === "template" ? (
+            <StaggerItem key={i}>
+              <div className="rounded-2xl border border-black/8 bg-panel p-6 text-base leading-relaxed text-body md:text-lg">
+                {block.lines.map((line, l) =>
+                  line ? (
+                    <p key={l} className={l === 0 ? "font-semibold text-heading" : undefined}>
+                      {line}
+                    </p>
+                  ) : (
+                    <div key={l} className="h-4" aria-hidden />
+                  )
+                )}
               </div>
             </StaggerItem>
           ) : (

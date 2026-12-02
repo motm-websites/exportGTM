@@ -370,6 +370,179 @@ export const blogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "cold-email-to-overseas-buyers-framework",
+    title: "Cold Email to Overseas Buyers: A Framework for Indian Manufacturers",
+    topics: ["Buyer Development"],
+    metaTitle: "Cold Email to Overseas Buyers: A Framework | ExportGTM Blog",
+    metaDescription:
+      "A five-part cold email framework for Indian manufacturers: subject lines, a template, a follow-up sequence and sender-reputation basics that get buyer replies.",
+    excerpt:
+      "Most cold emails to overseas buyers are about the sender. Here is a five-part framework, a template and a follow-up plan that get replies.",
+    coverImage: "/images/blog/cold-email-to-overseas-buyers-framework.png",
+    reviewer: "ExportGTM Editorial Team",
+    publishDate: "2026-12-02",
+    serviceLinks: [
+      { label: "International buyer acquisition", href: "/services/international-buyer-acquisition" },
+    ],
+    faqs: [
+      {
+        question: "How long should a cold email to an overseas buyer be?",
+        answer:
+          "Aim for under about 120 words: who you are, why you are writing to them, one proof point and one easy question.",
+      },
+      {
+        question: "How many follow-ups should I send?",
+        answer:
+          "A sequence of three to four messages over several weeks is common. Add something new in each one and finish with a polite close-out.",
+      },
+      {
+        question: "Should I attach my catalogue to the first email?",
+        answer:
+          "It is better not to. Offer to send a capability sheet or catalogue if they are interested, which keeps the email light and more likely to reach the inbox.",
+      },
+    ],
+    body: [
+      {
+        kind: "p",
+        text: "Most cold emails from Indian manufacturers to overseas buyers fail for the same reason: they are about the sender. They open with the company's history, list every product in the catalogue, and end with \"kindly revert\". A buyer who receives a dozen of these a week deletes them in seconds. The emails that get replies do something different: they are short, specific to the buyer and easy to answer.",
+      },
+      {
+        kind: "p",
+        text: "The framework below is simple enough to use today. It has five parts: a relevant subject line, a one-line reason you are writing to this buyer, a single proof point, one clear ask, and a follow-up plan.",
+      },
+      { kind: "h2", text: "Start With the Right Buyer, Not the Right Words" },
+      {
+        kind: "p",
+        text: "No email can rescue a message sent to the wrong person. Before writing, define who you are targeting: the type of company, the country, and the role that actually decides on suppliers (procurement, sourcing or technical head, depending on the product). Build a small, well-researched list rather than a large, generic one. Fifty carefully chosen buyers will outperform five hundred scraped addresses, and they are far less likely to damage your sender reputation.",
+      },
+      { kind: "h2", text: "Subject Lines That Get Opened" },
+      {
+        kind: "p",
+        text: "Keep subject lines short, specific and plain. Name the product or the buyer's need, not your company. Avoid capital letters, exclamation marks and phrases like \"business proposal\" or \"cooperation\", which read as mass mail.",
+      },
+      {
+        kind: "ul",
+        items: [
+          "Precision-machined components for your [product line]",
+          "Supplier question: [specific part or material]",
+          "Indian manufacturer, [certification or capability], quick question",
+        ],
+      },
+      { kind: "h2", text: "The Five-Part Structure" },
+      {
+        kind: "table",
+        columns: ["Part", "What to write"],
+        rows: [
+          [
+            "1. Why them",
+            "One sentence showing you know their business, such as a product line, a recent expansion or a market they serve",
+          ],
+          [
+            "2. What you do",
+            "One sentence on what you make, for whom, and the one capability that matters to them",
+          ],
+          [
+            "3. Proof",
+            "One concrete credential: a relevant certification, years supplying a similar customer type, or a specific capability such as tolerance or capacity",
+          ],
+          [
+            "4. The ask",
+            "A single, low-effort question: a call, a sample, or whether they are open to a quote on a specific item",
+          ],
+          ["5. Sign-off", "Name, role, company, website and a phone or messaging contact"],
+        ],
+      },
+      { kind: "h2", text: "A Template You Can Adapt" },
+      {
+        kind: "template",
+        lines: [
+          "Subject: Question about your [product] sourcing",
+          "",
+          "Hi [Name],",
+          "",
+          "I noticed [Company] supplies [product or sector] to [market or customer type]. We are a manufacturer in [city, India] producing [product] for [similar customers], with [one proof point, for example ISO 9001 certification or a named capability].",
+          "",
+          "Are you currently looking at additional suppliers for [specific item]? If it helps, I can send a short capability sheet and a sample quote for one item.",
+          "",
+          "Best regards,",
+          "[Name], [Role], [Company] · [Website] · [Phone or WhatsApp]",
+        ],
+      },
+      {
+        kind: "p",
+        text: "The ask is small on purpose. \"Can we set up a 30-minute call next week?\" asks a stranger for a commitment. \"Would a short capability sheet be useful?\" asks for almost nothing.",
+      },
+      { kind: "h2", text: "Follow-Up: Where Most Replies Come From" },
+      {
+        kind: "p",
+        text: "Most replies arrive after the first follow-up, not the first email, so plan a short sequence in advance. Space messages out, add something new each time, and stop after a few attempts.",
+      },
+      {
+        kind: "table",
+        columns: ["Touch", "Timing", "Content"],
+        rows: [
+          ["Email 1", "Day 1", "The five-part message above"],
+          [
+            "Email 2",
+            "Day 4 to 5",
+            "Short reminder with one new detail, such as a relevant application or a customer type you serve",
+          ],
+          [
+            "Email 3",
+            "Day 10 to 12",
+            "A useful asset: capability sheet, a short case description or a relevant question about their needs",
+          ],
+          ["Email 4", "Day 20 or later", "A polite close-out: \"Should I check back later in the year?\""],
+        ],
+      },
+      { kind: "h2", text: "Time Zones, Language and Format" },
+      {
+        kind: "p",
+        text: "Send emails to land in the buyer's morning, not yours. Write in plain business English, with short sentences and no flowery greetings. Keep the message under about 120 words, avoid attachments in the first email, and use one link at most. Large attachments and several links can push messages into spam folders.",
+      },
+      { kind: "h2", text: "Protect Your Sender Reputation" },
+      {
+        kind: "p",
+        text: "Send from a business domain, not a free email address, and ask your IT or email provider to set up standard email authentication (SPF, DKIM and DMARC) so your messages are trusted. Warm up a new domain gradually, keep volumes modest, and remove addresses that bounce. If buyers consistently mark your emails as spam, even good messages will stop reaching inboxes.",
+      },
+      { kind: "h2", text: "Common Mistakes to Avoid" },
+      {
+        kind: "ul",
+        items: [
+          "Sending the same message to hundreds of buyers without any personalization.",
+          "Listing your entire product range instead of one relevant item.",
+          "Opening with the company's history instead of the buyer's need.",
+          "Attaching a heavy catalogue to the first email.",
+          "Giving up after one message.",
+          "Asking for a big commitment in the first email.",
+        ],
+      },
+      { kind: "h2", text: "When a Buyer Replies" },
+      {
+        kind: "p",
+        text: "A reply is the start of a qualification process, not a signed order. Respond within a day, answer exactly what was asked, and before you invest heavily, run the checks in our guide on how to verify an overseas buyer.",
+        link: {
+          text: "how to verify an overseas buyer",
+          href: "/blog/how-to-verify-an-overseas-buyer-before-shipping",
+        },
+      },
+      {
+        kind: "p",
+        text: "It also helps to know in advance whether you are looking for direct buyers or distributors, a choice we cover in our founder's guide.",
+        link: { text: "founder's guide", href: "/blog/direct-buyers-vs-distributors-founders-guide" },
+      },
+      { kind: "h2", text: "How We Help You Reach the Right Buyers" },
+      {
+        kind: "p",
+        text: "Our International Buyer Acquisition service handles the groundwork behind this framework: identifying and qualifying overseas buyers, managing outreach and follow-up, and handing you conversations that are ready for your team.",
+        link: {
+          text: "International Buyer Acquisition service",
+          href: "/services/international-buyer-acquisition",
+        },
+      },
+    ],
+  },
 ];
 
 export const blogTopics = [
