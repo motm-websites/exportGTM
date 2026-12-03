@@ -10,6 +10,10 @@ concurrency:
   group: production-deploy
   cancel-in-progress: false
 
+# The deploy only reads this repo.
+permissions:
+  contents: read
+
 jobs:
   deploy:
     name: Deploy exportGTM to VPS
@@ -17,11 +21,20 @@ jobs:
     steps:
       - name: Deploy over SSH
         uses: appleboy/ssh-action@v1.2.5
+        env:
+          # GitHub creates this token for each run: read-only, and it expires
+          # when the run ends. The VPS uses it for git fetch, so the server
+          # needs no saved GitHub login (that login is what kept vanishing).
+          GH_FETCH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
           port: ${{ secrets.VPS_SSH_PORT }}
+          envs: GH_FETCH_TOKEN
+          # The default is 10 min. A build that needs a dependency reinstall,
+          # or waits for the lock below, takes longer and was cut off.
+          command_timeout: 45m
           script_stop: true
           script: |
             set -euo pipefail
@@ -41,12 +54,22 @@ jobs:
             PREV_COMMIT="$(git rev-parse HEAD)"
             echo "Current commit before deploy: $PREV_COMMIT"
 
+            # Log in to GitHub for this fetch only, with the run's token. It is
+            # passed as environment config: never on the command line, never
+            # written to .git/config, never printed.
+            if [ -n "${GH_FETCH_TOKEN:-}" ]; then
+              export GIT_CONFIG_COUNT=1
+              export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+              export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_FETCH_TOKEN" | base64 -w0)"
+            fi
+
             for attempt in 1 2 3; do
               git fetch origin main && break
               [ "$attempt" -eq 3 ] && exit 1
               echo "git fetch failed — retrying in 5s"
               sleep 5
             done
+            unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
             git reset --hard origin/main
 
             # Back up the currently-serving build so we can restore it if the new build fails.
