@@ -26,12 +26,14 @@ export function BlogCoverArt({
   topic,
   title,
   src,
+  alt,
   className,
   sizes,
 }: {
   topic: BlogTopic;
   title: string;
   src?: string;
+  alt?: string;
   className?: string;
   sizes?: string;
 }) {
@@ -50,7 +52,7 @@ export function BlogCoverArt({
       {showImage ? (
         <Image
           src={src!}
-          alt={`${title} — ExportGTM`}
+          alt={alt ?? `${title} — ExportGTM`}
           fill
           sizes={sizes ?? "(min-width: 768px) 33vw, 100vw"}
           className="object-cover"

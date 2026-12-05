@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import { StaggerGrid, StaggerItem } from "@/components/animation/StaggerGrid";
 import type { BlogBlock } from "@/content/types";
 
@@ -94,6 +96,19 @@ export function ArticleBody({ blocks }: { blocks: BlogBlock[] }) {
                   </tbody>
                 </table>
               </div>
+            </StaggerItem>
+          ) : block.kind === "callout" ? (
+            <StaggerItem key={i}>
+              <aside className="rounded-2xl border border-accent/25 bg-panel p-6 md:p-8">
+                <p className="font-display text-xl font-semibold text-heading">{block.heading}</p>
+                <p className="mt-3 text-base leading-relaxed text-body md:text-lg">{block.text}</p>
+                <div className="mt-6">
+                  <Button href={block.cta.href}>
+                    {block.cta.label}
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+              </aside>
             </StaggerItem>
           ) : block.kind === "template" ? (
             <StaggerItem key={i}>

@@ -53,7 +53,12 @@ export function BlogFilterGrid({
                   href={`/blog/${article.slug}`}
                   className="premium-card flex h-full flex-col focus:outline-none"
                 >
-                  <BlogCoverArt topic={primaryTopic} title={article.title} src={article.coverImage} />
+                  <BlogCoverArt
+                    topic={primaryTopic}
+                    title={article.title}
+                    src={article.coverImage}
+                    alt={article.coverAlt}
+                  />
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">

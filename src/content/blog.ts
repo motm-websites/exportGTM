@@ -543,6 +543,514 @@ export const blogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "why-export-enquiries-dont-convert-to-orders",
+    title: "From Trade Fair to First Order: Why Most Export Enquiries Never Convert (and How to Fix It)",
+    topics: ["Buyer Development", "Export Sales"],
+    metaTitle: "Why Export Enquiries Don't Convert (and How to Fix It) | ExportGTM Blog",
+    metaDescription:
+      "Getting enquiries but no orders? Learn how to find genuine overseas buyers, qualify them, follow up well and set safe payment terms.",
+    excerpt:
+      "Trade fair cards and \"best price\" emails rarely turn into orders. Here is how to find real overseas buyers, qualify them and follow up until they buy.",
+    coverImage: "/images/blog/why-export-enquiries-dont-convert-to-orders.png",
+    coverAlt: "Indian manufacturer reviewing overseas buyer enquiries and a follow-up plan",
+    reviewer: "ExportGTM Editorial Team",
+    publishDate: "2026-12-05",
+    serviceLinks: [
+      { label: "International buyer acquisition", href: "/services/international-buyer-acquisition" },
+      { label: "International sales execution", href: "/services/international-sales-execution" },
+    ],
+    faqs: [
+      {
+        question: "How do I find genuine overseas buyers for industrial products?",
+        answer:
+          "Start by listing the types of companies that actually buy products like yours, then find the right person at each one, such as a purchase manager, project engineer or operations head. Contact them by email and LinkedIn, then follow up by phone or WhatsApp. Avoid bought contact lists, because they give you names but not real buyer interest.",
+      },
+      {
+        question: "Are trade fairs still worth it for exporters?",
+        answer:
+          "Yes, but only with preparation. Book meetings with qualified buyers before the fair, and have a follow-up plan ready for the day you return. A fair without pre-booked meetings and follow-up usually produces visiting cards, not orders.",
+      },
+      {
+        question: "How many follow-ups should I send to an overseas buyer?",
+        answer:
+          "Plan for four to six touches over about a month, across email, LinkedIn and phone or WhatsApp. Each message should add something new, such as a spec sheet, a short case example or a specific question. Stop politely if there is no interest after the sequence.",
+      },
+      {
+        question: "What payment terms are safest for a first order with a new buyer?",
+        answer:
+          "For a first order with an unknown buyer, stricter terms are usual, such as a meaningful advance with the balance against shipping documents. Relax terms only as the buyer proves reliable. Choose terms based on the buyer's track record and your own risk, and take professional advice for large orders.",
+      },
+    ],
+    body: [
+      {
+        kind: "p",
+        text: "You came back from the trade fair with 80 visiting cards. Three months later, two people replied and nobody ordered. Or your inbox keeps filling with messages that say \"please send best price\" from addresses you have never heard of, and none of them go anywhere.",
+      },
+      {
+        kind: "p",
+        text: "If this sounds familiar, you are not alone. We hear it from Indian manufacturers all the time: \"We only get random export enquiries. We do not plan them.\" The problem is not your product. The problem is that you are waiting for buyers instead of finding them.",
+      },
+      {
+        kind: "p",
+        text: "This guide explains how to find overseas buyers for your products, how to tell a real buyer from a price-checker, how to follow up so people reply, and how pricing and payment terms decide whether a deal closes.",
+      },
+      { kind: "h2", text: "The Enquiry Trap: Why Passive Leads Fail" },
+      {
+        kind: "p",
+        text: "Waiting for enquiries feels safe because it costs nothing. But it fails for four reasons:",
+      },
+      {
+        kind: "ul",
+        items: [
+          "You do not control who contacts you. The country, the industry and the timing are random, so you cannot build a plan around them.",
+          "Many enquiries are not real buying intent. Some senders are collecting quotes to compare, some are traders with no end customer, and some are just testing the market.",
+          "Replies are usually one-shot. You send a price, the buyer goes quiet, and nobody follows up.",
+          "There is no pipeline. An export business needs a steady flow of qualified conversations, not a lucky month.",
+        ],
+      },
+      {
+        kind: "p",
+        text: "The same trap catches trade fairs. A fair gives you a few days of attention. Without a plan to meet the right buyers before the event and follow up after it, most of that attention disappears.",
+      },
+      { kind: "h2", text: "Enquiry vs. Qualified Buyer: What Is the Difference?" },
+      {
+        kind: "table",
+        columns: ["", "Random enquiry", "Qualified buyer"],
+        rows: [
+          ["Who started it", "The sender, with no context", "You, after research on the company"],
+          [
+            "What you know",
+            "Little: a name, an email, a product list",
+            "Their business, products, markets and likely need",
+          ],
+          ["Who you speak to", "Often unclear", "A purchase, engineering or operations decision-maker"],
+          ["Intent", "Price comparison is common", "A real need, project or replacement cycle"],
+          ["Repeat potential", "Unknown", "Clear: you know what they buy and how often"],
+        ],
+      },
+      { kind: "h2", text: "Where Genuine Overseas Buyers Are Found Today" },
+      {
+        kind: "p",
+        text: "Buyers now research suppliers online much more than they used to, and that includes small and mid-sized Indian manufacturers. That is good news, because you no longer need a large stand at an expensive fair to be found. It also means you need to be present and active in the right places.",
+      },
+      {
+        kind: "ul",
+        items: [
+          "LinkedIn. Search for purchase managers, project engineers and operations heads at companies that use products like yours. Send a short, specific connection request, not a sales pitch.",
+          "Email. Keep it short. Say who you are, what you make, why it fits their business and one clear next step.",
+          "Phone and WhatsApp. In many markets, especially the Middle East, Africa and Southeast Asia, a quick WhatsApp message or call after an email gets a faster answer than a second email.",
+          "B2B marketplaces. Use them as one source of leads, not the only one. They are open to every supplier, so buyers compare many quotes.",
+          "Trade fairs. Use them to meet people you have already contacted, not to hope for walk-ins.",
+        ],
+      },
+      {
+        kind: "p",
+        text: "One warning: avoid bought contact lists. A list gives you names, not interest. It leads to lots of outreach and few real conversations, and it can harm your sender reputation. The goal is to find real companies that actually buy products like yours.",
+      },
+      {
+        kind: "p",
+        text: "Before you build your list, decide whether you are targeting end users or local stockists. Our guide on direct buyers vs. distributors explains how to choose.",
+        link: { text: "direct buyers vs. distributors", href: "/blog/direct-buyers-vs-distributors-founders-guide" },
+      },
+      { kind: "h2", text: "A Simple Buyer-Qualification Checklist" },
+      { kind: "p", text: "Before you spend time on a quote, ask five questions:" },
+      {
+        kind: "table",
+        columns: ["Check", "Why it matters", "Red flag"],
+        rows: [
+          [
+            "Does this company actually buy or use products like yours?",
+            "It confirms a real need",
+            "They sell something unrelated, or only trade without end customers",
+          ],
+          [
+            "Are you speaking to someone who can influence the decision?",
+            "It avoids long loops with the wrong person",
+            "The contact cannot name who approves purchases",
+          ],
+          [
+            "Is there a real project, replacement or ongoing need?",
+            "It shows timing and urgency",
+            "Vague \"just checking prices\" language",
+          ],
+          [
+            "Can they pay on terms you can accept?",
+            "It protects your cash flow",
+            "Pressure for unusually relaxed terms on a first order",
+          ],
+          [
+            "Is the order size worth the effort?",
+            "It protects your time and sample costs",
+            "Many small requests with no sign of repeat orders",
+          ],
+        ],
+      },
+      {
+        kind: "p",
+        text: "If a lead fails two or more checks, send a polite, short reply and move on. Your time is better spent on buyers who pass.",
+      },
+      { kind: "h2", text: "A Follow-Up Routine That Gets Replies" },
+      {
+        kind: "p",
+        text: "Most replies do not come from the first message. They often come after the second or third touch, which is why follow-up matters so much. Here is a simple four-week routine you can adapt:",
+      },
+      {
+        kind: "table",
+        columns: ["When", "Channel", "What to send"],
+        rows: [
+          [
+            "Day 1",
+            "Email",
+            "A short introduction: who you are, what you make, why it fits them, one clear question.",
+          ],
+          ["Day 3", "LinkedIn", "A connection request with a one-line note. No pitch yet."],
+          [
+            "Day 7",
+            "Email",
+            "A follow-up with something useful: a one-page spec sheet or a short example of a similar customer.",
+          ],
+          [
+            "Day 10–12",
+            "Phone or WhatsApp",
+            "A brief message or call that refers to your email and asks a simple question.",
+          ],
+          [
+            "Day 17",
+            "Email",
+            "A different angle, such as a common problem you solve or a recent improvement.",
+          ],
+          ["Day 28", "Email", "A polite close-the-loop message that leaves the door open."],
+        ],
+      },
+      {
+        kind: "p",
+        text: "The rule is simple: every message must add something new. \"Just following up\" is the fastest way to be ignored. Stay respectful, keep each message short and stop politely when the sequence ends.",
+      },
+      { kind: "h2", text: "Where Pricing and Payment Terms Decide the Deal" },
+      {
+        kind: "p",
+        text: "Many deals die after a buyer shows interest, because the price or terms do not work. Three points help.",
+      },
+      {
+        kind: "p",
+        text: "1. Know your price position before you quote. Find out what competing products cost in that market. State clearly what your price includes, such as ex-works, FOB or CIF, so the buyer can compare it fairly with other quotes.",
+      },
+      {
+        kind: "p",
+        text: "2. Choose payment terms by buyer risk. A new buyer with no track record should get stricter terms, for example a meaningful advance with the balance against shipping documents. As the buyer proves reliable, you can offer easier terms. Common options range from advance payment to letters of credit to open account, and the right choice depends on the buyer, the order size and your own cash position. For large orders, take professional advice.",
+      },
+      {
+        kind: "p",
+        text: "3. Negotiate by trading, not just discounting. If a buyer asks for a lower price, do not simply cut it. Ask for something in return, such as a larger quantity, faster payment or a longer-term commitment. This protects your margin and shows the buyer you take the deal seriously.",
+      },
+      {
+        kind: "p",
+        text: "Once the order is signed, make sure the paperwork is clean. A signed order is not a shipped order, and our guide on documentation mistakes that delay export deals shows how to avoid the most common delays.",
+        link: {
+          text: "documentation mistakes that delay export deals",
+          href: "/blog/documentation-mistakes-that-delay-export-deals",
+        },
+      },
+      { kind: "h2", text: "What to Do This Month" },
+      {
+        kind: "table",
+        columns: ["Step", "What to do"],
+        rows: [
+          [
+            "1. Pick one product line and two target countries",
+            "Do not spread your effort across ten markets.",
+          ],
+          [
+            "2. List 30 companies",
+            "Choose companies in those countries that actually buy products like yours, and find one decision-maker at each.",
+          ],
+          [
+            "3. Write one short email and one LinkedIn note",
+            "Keep both specific to the buyer's business.",
+          ],
+          ["4. Run the four-week follow-up routine", "Use it on every company on your list."],
+          [
+            "5. Qualify every reply",
+            "Use the five-question checklist before you send a detailed quote.",
+          ],
+        ],
+      },
+      {
+        kind: "p",
+        text: "If you are not sure which two countries to start with, our Market Selector is a good place to compare options.",
+        link: { text: "Market Selector", href: "/market-selector" },
+      },
+      {
+        kind: "p",
+        text: "If you do this consistently for a month, you will have more real conversations than a year of waiting for enquiries. Doing it well also takes time, which is why many manufacturers prefer to hand the outreach and follow-up to a team that does it every day.",
+      },
+      { kind: "h2", text: "How We Help You Turn Enquiries Into Orders" },
+      {
+        kind: "p",
+        text: "Our international buyer acquisition service researches companies that actually buy products like yours, finds the right person and starts the conversation by email, LinkedIn, phone and WhatsApp.",
+        link: {
+          text: "international buyer acquisition service",
+          href: "/services/international-buyer-acquisition",
+        },
+      },
+      {
+        kind: "p",
+        text: "Our outsourced export sales support then handles follow-up, pricing guidance and negotiation until the order.",
+        link: {
+          text: "outsourced export sales support",
+          href: "/services/international-sales-execution",
+        },
+      },
+      {
+        kind: "p",
+        text: "Where a local stockist is the better route, our overseas distributor identification service finds and vets partners who will hold stock and promote your product.",
+        link: {
+          text: "overseas distributor identification",
+          href: "/services/overseas-distributor-identification",
+        },
+      },
+      {
+        kind: "callout",
+        heading: "Tired of random enquiries?",
+        text: "Tell us what you make and where you want to grow. We will show you the best countries, real buyers and a clear plan.",
+        cta: { label: "Talk to an Export Expert", href: "/contact" },
+      },
+    ],
+  },
+  {
+    slug: "africa-export-market-indian-industrial-manufacturers",
+    title: "Why Africa Is the Next Big Market for Indian Pump, Valve and Machinery Exporters",
+    topics: ["Country Insights", "Market Selection"],
+    metaTitle: "Export to Africa from India: A Guide for Manufacturers | ExportGTM Blog",
+    metaDescription:
+      "Why Africa suits Indian pump, valve and machinery exporters, how to choose countries, and why distributors often work better than direct selling.",
+    excerpt:
+      "Africa needs exactly what Indian industrial companies make. Here is how its sub-regions differ, why distributors usually win, and how to shortlist two or three countries.",
+    coverImage: "/images/blog/africa-export-market-indian-industrial-manufacturers.png",
+    coverAlt: "Indian pump and valve exports arriving at an East African port for local distributors",
+    reviewer: "ExportGTM Editorial Team",
+    publishDate: "2026-12-05",
+    serviceLinks: [
+      {
+        label: "Overseas distributor identification",
+        href: "/services/overseas-distributor-identification",
+      },
+      { label: "Export market selection", href: "/services/export-market-selection" },
+    ],
+    faqs: [
+      {
+        question: "Which African countries are best for Indian industrial exporters to start with?",
+        answer:
+          "It depends on your product. Kenya is often a practical starting point for distributor-led selling in East Africa. South Africa suits quality-focused products for mining and heavy industry. Nigeria and Ghana offer large demand but need stricter buyer checks and payment terms. Compare two or three countries on demand, competition, price and ease of reaching buyers before you choose.",
+      },
+      {
+        question: "Should I sell directly to buyers in Africa or use a distributor?",
+        answer:
+          "For most technical products, a good local distributor works better, especially for pumps, valves and machinery that need spares and quick service. Direct selling can work for large, one-off projects. Whichever route you choose, check the buyer or distributor before you commit.",
+      },
+      {
+        question: "How long does it take to sign a first distributor in Africa?",
+        answer:
+          "It varies by product and country. In one ExportGTM case, a Rajkot pump manufacturer signed stocking distributors in the UAE and Kenya within nine months of starting a structured plan. Expect several months of research, outreach and vetting rather than a few weeks.",
+      },
+      {
+        question: "Do I need an office or staff in Africa to start exporting there?",
+        answer:
+          "No. A strong distributor or local partner can act as your presence on the ground. Many manufacturers start with outsourced outreach and sales support, then add their own people only after they see steady buyer interest.",
+      },
+    ],
+    body: [
+      {
+        kind: "p",
+        text: "Most Indian manufacturers start their export plan with the same three names: the UAE, the USA and Germany. These are good markets. They are also crowded, and the buyers there already have suppliers they have worked with for years. If you are weighing two of them, read our UAE vs. Germany first export market comparison.",
+        link: { text: "UAE vs. Germany first export market", href: "/blog/uae-vs-germany-first-export-market" },
+      },
+      {
+        kind: "p",
+        text: "Meanwhile, Africa has been one of the faster-growing destinations for Indian exports, and its buyers need exactly what Indian industrial companies make: pumps, valves, machinery, electrical equipment, spares and process equipment. If you want to export to Africa from India, the opportunity is real. So are the mistakes that waste a year.",
+      },
+      {
+        kind: "p",
+        text: "This guide explains why Africa deserves a serious look, how its sub-regions differ, why distributors usually work better than direct selling, and how to shortlist the right two or three countries.",
+      },
+      { kind: "h2", text: "Why Africa Is Worth a Serious Look Now" },
+      { kind: "p", text: "Five reasons stand out:" },
+      {
+        kind: "ul",
+        items: [
+          "Steady demand for equipment. Water supply, power, agriculture, mining, construction and food processing all keep buying pumps, valves, motors and machinery, and they keep needing spares.",
+          "A strong fit on price and performance. Indian products often sit between premium European brands and the cheapest alternatives. Many African buyers want reliable equipment at a fair price, not the most expensive brand.",
+          "Less crowded for technical products. Far fewer Indian manufacturers actively sell to African industrial buyers than to the Middle East or Europe. A supplier who shows up with a clear offer stands out.",
+          "Long-standing trade links. India and East Africa in particular have traded for a long time, so buyers are often familiar with Indian products and suppliers.",
+          "Distributor-led buying. End users usually buy from local stockists who hold inventory and offer quick service. Once you win a good distributor, you gain access to many end customers at once.",
+        ],
+      },
+      { kind: "h2", text: "Africa Is Not One Market" },
+      {
+        kind: "p",
+        text: "The biggest mistake is treating Africa as a single country. Each sub-region buys differently, pays differently and expects different things from a supplier.",
+      },
+      {
+        kind: "table",
+        columns: ["Sub-region", "Example countries", "Typical demand", "What to know"],
+        rows: [
+          [
+            "East Africa",
+            "Kenya, Tanzania, Uganda, Ethiopia",
+            "Water and irrigation pumps, motors, agro-processing and construction equipment",
+            "Kenya often works as a regional hub. Distributor-led selling is common, and a good stockist can cover neighbouring countries.",
+          ],
+          [
+            "West Africa",
+            "Nigeria, Ghana, Côte d'Ivoire",
+            "Oil and gas, power, food processing, general industrial supply",
+            "Large demand and larger orders, but buyer checks and payment terms matter more.",
+          ],
+          [
+            "Southern Africa",
+            "South Africa, Zambia, Botswana, Mozambique",
+            "Mining, power, heavy industry, process equipment",
+            "More formal and quality-conscious. Buyers expect documentation, service and spares support.",
+          ],
+          [
+            "North Africa",
+            "Egypt, Morocco",
+            "Industrial equipment, packaging, building materials",
+            "Closer in style to Middle East and Europe sales, with a mix of direct buyers and distributors.",
+          ],
+        ],
+      },
+      {
+        kind: "p",
+        text: "Pick one sub-region first. It is far easier to build a distributor network in two neighbouring countries than in six countries spread across the continent.",
+      },
+      { kind: "h2", text: "Why Distributors Usually Work Better Than Direct Selling in Africa" },
+      {
+        kind: "p",
+        text: "\"Direct is more profitable\" is true on paper. In Africa, it often fails in practice, for four reasons:",
+      },
+      {
+        kind: "ul",
+        items: [
+          "Buyers want spares and fast service. A local stockist who holds your product solves this. A factory several thousand kilometres away cannot.",
+          "Trust takes time. A new buyer is more comfortable ordering from a local company they can visit than from an overseas supplier they have never met.",
+          "Follow-up needs a local face. Quotes, site visits and payment reminders move faster with someone on the ground.",
+          "The first orders are often small. A distributor can combine orders from many small end users into a stocking order that makes sense for you.",
+        ],
+      },
+      {
+        kind: "p",
+        text: "The catch is that a distributor who does not invest in your brand never sells your product. We hear this complaint often: \"We found distributors, but they never sold our product.\" The fix is to check each distributor before you sign. Look at their product knowledge, their existing customers, the area they cover and their willingness to hold stock and promote your brand. Do not give exclusive rights without minimum purchase commitments.",
+      },
+      {
+        kind: "p",
+        text: "Our guide on choosing between direct buyers and distributors explains how to decide market by market.",
+        link: {
+          text: "choosing between direct buyers and distributors",
+          href: "/blog/direct-buyers-vs-distributors-founders-guide",
+        },
+      },
+      {
+        kind: "p",
+        text: "If you want help finding and vetting partners, see our overseas distributor identification service.",
+        link: {
+          text: "overseas distributor identification service",
+          href: "/services/overseas-distributor-identification",
+        },
+      },
+      { kind: "h2", text: "A Real Example: How a Rajkot Pump Manufacturer Chose Its Markets" },
+      {
+        kind: "p",
+        text: "A centrifugal pump manufacturer in Rajkot was getting only occasional export enquiries. There was no plan, and the owner did not know which country to start with.",
+      },
+      {
+        kind: "p",
+        text: "Instead of trying everywhere, the company compared 14 countries on demand, competition, price and how easy buyers were to reach. It narrowed the list to 3. Within nine months, it signed stocking distributors in the UAE and Kenya.",
+      },
+      {
+        kind: "p",
+        text: "The lesson is simple. The company did not win by being everywhere. It won by choosing a few markets, going deep, and finding partners who would actually hold stock. You can read the full case study here.",
+        link: { text: "full case study", href: "/case-studies/centrifugal-pump-manufacturer-gcc-east-africa" },
+      },
+      { kind: "h2", text: "Five Mistakes Indian Exporters Make in Africa" },
+      {
+        kind: "table",
+        columns: ["Mistake", "What to know"],
+        rows: [
+          [
+            "1. Treating Africa as one market",
+            "A plan for Kenya will not work unchanged in Nigeria or South Africa.",
+          ],
+          [
+            "2. Chasing the biggest enquiry from an unknown buyer",
+            "Large orders from companies you cannot verify are the most risky. Check the company, the contact person and their track record first.",
+          ],
+          [
+            "3. Quoting without knowing local prices",
+            "Know what competing products sell for in that market, and what your product costs after freight, before you send a quote.",
+          ],
+          [
+            "4. Giving exclusivity too early",
+            "Offer exclusive rights only against clear targets and a stocking commitment, and review them every year.",
+          ],
+          [
+            "5. Having no after-sales plan",
+            "Buyers will ask about spares, manuals, response time and training. A clear answer wins the deal.",
+          ],
+        ],
+      },
+      { kind: "h2", text: "How to Shortlist Two or Three African Countries" },
+      {
+        kind: "p",
+        text: "You do not need a 50-country report. Use this simple five-step approach:",
+      },
+      {
+        kind: "table",
+        columns: ["Step", "What to check"],
+        rows: [
+          [
+            "1. Start with end use",
+            "Who buys your product in Africa and for what job: irrigation, mining, power, food processing, packaging?",
+          ],
+          ["2. Check demand", "Look for countries where those industries are active and growing."],
+          [
+            "3. Check competition",
+            "See which brands are already there, and where your product can win on price, quality or service.",
+          ],
+          [
+            "4. Check your price position",
+            "Make sure you can quote a competitive price after freight and still keep a healthy margin.",
+          ],
+          [
+            "5. Check how easy buyers are to reach",
+            "A country with many reachable distributors and buyers is better than a larger country where you know nobody.",
+          ],
+        ],
+      },
+      {
+        kind: "p",
+        text: "Then pick two or three countries, not ten. Our Market Selector is a good place to start comparing options.",
+        link: { text: "Market Selector", href: "/market-selector" },
+      },
+      { kind: "h2", text: "The Bottom Line" },
+      {
+        kind: "p",
+        text: "Africa will not replace the UAE or Europe in your export plan, and it does not need to. For pump, valve, machinery and engineering component makers, it can be a strong second or third market, with less competition and room for distributor-led growth. The manufacturers who succeed there pick their countries carefully, vet their partners and follow up until orders arrive.",
+      },
+      {
+        kind: "p",
+        text: "For an overview of the markets we cover across the continent, see our Africa region page.",
+        link: { text: "Africa region page", href: "/regions/africa" },
+      },
+      {
+        kind: "callout",
+        heading: "Not sure which African countries suit your product?",
+        text: "ExportGTM compares countries on demand, competition, price and how easy buyers are to reach. You get a ranked list of two to three markets to start with, not a list of 50.",
+        cta: { label: "Find My Best Export Market", href: "/contact" },
+      },
+    ],
+  },
 ];
 
 export const blogTopics = [

@@ -90,7 +90,9 @@ export type BlogBlock =
   /** First cell of each row is the row header; rows must have one cell per column. */
   | { kind: "table"; columns: string[]; rows: string[][] }
   /** Verbatim block such as an email template; one entry per line, "" for a blank line. */
-  | { kind: "template"; lines: string[] };
+  | { kind: "template"; lines: string[] }
+  /** Boxed call-to-action inside the article body. */
+  | { kind: "callout"; heading: string; text: string; cta: { label: string; href: string } };
 
 export interface BlogArticle {
   slug: string;
@@ -100,6 +102,8 @@ export interface BlogArticle {
   metaDescription: string;
   excerpt: string;
   coverImage?: string;
+  /** Descriptive alt text for the cover image; falls back to the title. */
+  coverAlt?: string;
   reviewer: string;
   publishDate: string;
   body: BlogBlock[];

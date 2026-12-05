@@ -8,6 +8,7 @@ export function getReadTimeMinutes(article: BlogArticle): number {
       block.kind === "ul" ? block.items.join(" ")
       : block.kind === "table" ? [...block.columns, ...block.rows.flat()].join(" ")
       : block.kind === "template" ? block.lines.join(" ")
+      : block.kind === "callout" ? `${block.heading} ${block.text}`
       : block.text;
     return count + text.trim().split(/\s+/).length;
   }, 0);
