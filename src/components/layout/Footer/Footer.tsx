@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#0E0E0E] text-white">
       <div className="absolute inset-0 bg-blueprint-grid-dark opacity-60" aria-hidden />
-      <div className="relative mx-auto max-w-6xl px-6 py-20">
+      <div className="relative mx-auto max-w-6xl py-20 pl-6 pr-24 xl:pr-6">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
           <div className="md:col-span-1">
             <div className="flex items-center gap-2">
