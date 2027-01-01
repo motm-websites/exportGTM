@@ -885,8 +885,6 @@ export const overseasDistributorIdentificationExtras = {
       },
       { label: "Result", text: "120+ qualified importers identified." },
     ],
-    href: "/case-studies/industrial-belt-manufacturer",
-    linkLabel: "Read the full case study",
   },
   finalCta: {
     heading: "Ready to find the right distributors for your product?",

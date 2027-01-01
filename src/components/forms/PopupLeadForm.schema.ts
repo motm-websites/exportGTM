@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { revenueRangeOptions } from "./LeadForm.schema";
+import { phoneSchema, revenueRangeOptions } from "./LeadForm.schema";
 
 export const popupLeadFormSchema = z.object({
   name: z.string().min(2, "Enter your full name"),
   company: z.string().min(2, "Enter your company name"),
   email: z.string().email("Enter a valid email"),
-  phone: z.string().min(7, "Enter a valid phone number"),
+  phone: phoneSchema,
   industry: z.string().min(2, "Tell us your industry"),
   productCategory: z.string().min(2, "Tell us your product category"),
   targetRegion: z.string().min(2, "Tell us your target region"),

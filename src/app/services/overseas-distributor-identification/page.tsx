@@ -537,7 +537,7 @@ export default function OverseasDistributorIdentificationPage() {
       <section className="bg-panel px-6 py-20 md:py-28">
         <div className="mx-auto max-w-3xl">
           <SectionHeading eyebrow="Proof" heading={extras.proof.heading} />
-          <Card href={extras.proof.href} className="mt-10 text-left">
+          <Card className="mt-10 text-left">
             <span className="eyebrow text-gradient-accent">Featured Case</span>
             <h3 className="mt-3 font-display text-xl font-semibold text-heading">{extras.proof.title}</h3>
             <ul className="mt-5 space-y-3">
@@ -550,10 +550,6 @@ export default function OverseasDistributorIdentificationPage() {
                 </li>
               ))}
             </ul>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-              {extras.proof.linkLabel}
-              <ArrowRight className="h-4 w-4" />
-            </span>
           </Card>
         </div>
       </section>

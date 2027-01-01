@@ -29,6 +29,7 @@ export function BlogCoverArt({
   alt,
   className,
   sizes,
+  preload,
 }: {
   topic: BlogTopic;
   title: string;
@@ -36,6 +37,8 @@ export function BlogCoverArt({
   alt?: string;
   className?: string;
   sizes?: string;
+  /** Preload the image; only for a cover that is the page's main (LCP) image. */
+  preload?: boolean;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const Icon = blogTopicIcons[topic] ?? Target;
@@ -55,6 +58,7 @@ export function BlogCoverArt({
           alt={alt ?? `${title} — ExportGTM`}
           fill
           sizes={sizes ?? "(min-width: 768px) 33vw, 100vw"}
+          preload={preload}
           className="object-cover"
           onError={() => setImageFailed(true)}
         />

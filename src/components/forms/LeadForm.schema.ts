@@ -9,12 +9,18 @@ export const revenueRangeOptions = [
   "$10M+",
 ] as const;
 
+// 7–15 digits, optionally separated by spaces, + - ( ) or dots. Shared by every lead form and the API.
+export const phoneSchema = z
+  .string()
+  .max(30, "Enter a valid phone number")
+  .regex(/^(?:[\s+().-]*\d){7,15}[\s+().-]*$/, "Enter a valid phone number");
+
 export const leadFormSchema = z.object({
   name: z.string().min(2, "Enter your full name"),
   company: z.string().min(2, "Enter your company name"),
   role: z.string().min(2, "Enter your role"),
   email: z.string().email("Enter a valid email"),
-  phone: z.string().min(7, "Enter a valid phone number"),
+  phone: phoneSchema,
   industry: z.string().min(2, "Tell us your industry"),
   productCategory: z.string().min(2, "Tell us your product category"),
   currentExportRegions: z.string().optional().or(z.literal("")),

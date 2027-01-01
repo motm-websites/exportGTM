@@ -42,6 +42,7 @@ export function ArticleHero({ article }: { article: BlogArticle }) {
           src={article.coverImage}
           alt={article.coverAlt}
           sizes="(min-width: 1024px) 768px, 100vw"
+          preload
           className="mt-10 rounded-2xl shadow-[0_20px_60px_-28px_rgba(0,0,0,0.25)]"
         />
       </div>
